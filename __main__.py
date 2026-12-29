@@ -17,7 +17,10 @@ def lesson(engine, text, source):
 
 def print_answer(answer):
     if answer.text:
-        print(f"[{answer.state}] {answer.text}")
+        if answer.attention and answer.trial:
+            print(f"[exploración {answer.trial}] ¿{answer.text}?")
+        else:
+            print(f"[{answer.state}] {answer.text}")
     else:
         print(f"[{answer.state}]")
         for gap in answer.gaps[:3]:

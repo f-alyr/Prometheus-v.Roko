@@ -50,6 +50,7 @@ class Answer:
     cost: int = 0
     decisions: tuple[tr.Jump, ...] = ()
     trial: int | None = None
+    attention: tuple[tr.Focus, ...] = ()
 
 
 def bind(pattern: str, row: tuple[str, ...]):
@@ -360,6 +361,7 @@ class AssociativeEngine:
                 meter.take(len(model["meta"]))
                 joins = {tuple(item[:3]) for item in model["meta"]}
                 conflicts = set()
+                opened = None
                 plans = {(i,j,side):n for i,j,side,n in model.get("plans",())}
                 meter.take(len(plans))
 
@@ -379,7 +381,7 @@ class AssociativeEngine:
                     alternatives = {}
                     if jumps and analogy and not strict and remaining:
                         if parent and parent[1]==1:
-                            alternatives = tr.bridge(node,role,model,overlay,meter,decisions,threshold)
+                            alternatives = tr.bridge(node,role,model,overlay,meter,decisions,threshold,opened)
                         for other,proof in model.get("projections",{}).get(role,()):
                             meter.take()
                             known = model["edges"].get(node,{}).get(other,{})
@@ -388,7 +390,7 @@ class AssociativeEngine:
                             values = {**known,**current}
                             if len(values)!=1:
                                 continue
-                            if tr.accept(decisions,"projection",role,other,len(proof),threshold):
+                            if tr.accept(decisions,"projection",role,other,len(proof),threshold,node,opened):
                                 b,ref = next(iter(values.items()))
                                 alternatives[b] = ("project",node,other,b,ref,len(decisions)-1)
                         if len(alternatives)>1:
@@ -413,7 +415,7 @@ class AssociativeEngine:
                                 if strict or not jumps or key not in plans:
                                     continue
                                 if not tr.accept(decisions,"join",model["rules"][parent[0]][0],
-                                                 target,plans[key],threshold):
+                                                 target,plans[key],threshold,node,opened):
                                     continue
                                 jump_id = len(decisions)-1
                         mids = search(node,left,remaining-1,branch,(index,0))
@@ -428,16 +430,63 @@ class AssociativeEngine:
                         conflicts.add((node,role))
                     return result
 
-                conclusions = {}
-                for start,goal in sorted(matches):
-                    for end,proof in search(start,goal,depth,frozenset()).items():
-                        sentence = goal.format(start,end)
-                        if sentence not in conclusions or proof[0]=="fact":
-                            conclusions[sentence] = proof
+                def conclude():
+                    nonlocal goal
+                    found = {}
+                    for start,goal in sorted(matches):
+                        for end,proof in search(start,goal,depth,frozenset()).items():
+                            sentence = goal.format(start,end)
+                            if sentence not in found or proof[0]=="fact":
+                                found[sentence] = proof
+                    return found
+
+                def store(answer,keys):
+                    trace = json.dumps(dict(asdict(answer),credit=list(keys)),ensure_ascii=False)
+                    trial = self.db.execute("""INSERT INTO m9_trial(ctx,scene,question,prediction,trace)
+                            VALUES(?,?,?,?,?)""",(self.ctx,situation,q,answer.text,trace)).lastrowid
+                    return replace(answer,trial=trial)
+
+                goal = ""
+                conclusions = conclude()
                 if conflicts or len(conclusions)>1:
                     return Answer("conflict",cost=meter.used,decisions=tuple(decisions))
                 if not conclusions:
-                    return Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used,decisions=tuple(decisions))
+                    answer = Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used,
+                                    decisions=tuple(decisions))
+                    if not record or acceptance is not None:
+                        return answer
+                    inhibited = [d for d in decisions if tr.NEUTRAL <= d.score < d.threshold]
+                    if not inhibited:
+                        return answer
+                    self.db.execute("SAVEPOINT probe")
+                    try:
+                        # A blocked step can conceal contradictory premises from the first search.
+                        for node in {d.node for d in inhibited}:
+                            for role,values in overlay.get(node,{}).items():
+                                saved = model["edges"].get(node,{}).get(role,{})
+                                meter.take(1+len(values)+len(saved))
+                                if len(values.keys() | saved.keys())>1:
+                                    return replace(answer,state="conflict",cost=meter.used)
+                        field = tr.activation({start for start,_ in matches},overlay,model["edges"],meter)
+                        focus = tr.reconsider(self.db,self.ctx,inhibited,field,meter)
+                        if focus:
+                            opened = focus[0].key
+                            decisions.clear()
+                            conclusions = conclude()
+                            if conflicts or len(conclusions)>1:
+                                answer = Answer("conflict",decisions=tuple(decisions))
+                            elif conclusions:
+                                sentence,proof = next(iter(conclusions.items()))
+                                if tr.credit(proof,decisions)=={opened} and (not literal or sentence in literal):
+                                    answer = store(Answer("hypothesis",sentence,proof,cost=meter.used,
+                                        decisions=tuple(decisions),attention=focus),{opened})
+                            tr.spend(self.db,self.ctx,opened,answer.trial)
+                        return replace(answer,cost=meter.used,attention=focus)
+                    except Exhausted:
+                        self.db.execute("ROLLBACK TO probe")
+                        return replace(answer,cost=meter.used)
+                    finally:
+                        self.db.execute("RELEASE probe")
                 sentence,proof = next(iter(conclusions.items()))
                 if literal and sentence not in literal:
                     return Answer("conflict",cost=meter.used)
@@ -445,10 +494,7 @@ class AssociativeEngine:
                 answer = Answer(state,sentence,proof,cost=meter.used,decisions=tuple(decisions))
                 keys = tr.credit(proof,decisions) if record else set()
                 if len(keys)==1:
-                    trace = json.dumps(dict(asdict(answer),credit=list(keys)),ensure_ascii=False)
-                    trial = self.db.execute("""INSERT INTO m9_trial(ctx,scene,question,prediction,trace)
-                            VALUES(?,?,?,?,?)""",(self.ctx,situation,q,sentence,trace)).lastrowid
-                    answer = replace(answer,trial=trial)
+                    answer = store(answer,keys)
                 return answer
         except Exhausted:
             return Answer("budget",cost=meter.used)

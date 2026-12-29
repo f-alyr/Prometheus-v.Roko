@@ -4,6 +4,28 @@ El motor aprende marcos y composiciones en SQLite. El usuario puede revisar
 cada salto y corregir una predicción sin penalizar otras operaciones.
 El motor de conversación con reglas manuales sigue bajo --legacy.
 
+## Atención y recuperación con --record
+
+La [auditoría del prototipo](HISTORY_MCE.md) distingue el respaldo original de
+la primera versión en Git. Se recuperó su función de combinación de señales
+`_smooth_score`. Aquí opera sobre nodos aprendidos. La selección competitiva
+y el registro persistente de activación son nuevos.
+
+Si la búsqueda se abstiene, un salto inhibido que aún alcanza el umbral
+neutro puede recuperar acceso. La pregunta y las observaciones activan nodos
+y sus vecinos a un paso. La misma función de atención selecciona hasta cuatro
+focos y arbitra entre saltos. Cada política acumula activación multiplicada
+por su cuota relativa al líder. Tras una primera inhibición se compara
+`peso × (1 + 0,045 × activación acumulada)` con su umbral local. La capacidad,
+la temperatura de 0,25 y la ganancia de 0,045 son parámetros experimentales.
+
+Se ensaya una sola política por consulta, dentro del presupuesto restante.
+El diálogo muestra una pregunta exploratoria y el identificador del ensayo.
+La API conserva `hypothesis` e indica `reconsidered` en el salto.
+Un ensayo exploratorio pendiente bloquea otro para la misma política.
+Solo un resultado observado puede cambiar la confianza. Sin --record o
+con --acceptance explícito no hay reconsideración automática.
+
 ## Experimento guiado
 
 Desde la raíz del repositorio en PowerShell, con Python 3.12 y una base nueva
@@ -68,6 +90,26 @@ D. Controles reproducibles
 py -3.12 -m pytest -q
 py -3.12 -m micro_cognitive_engine.examples.evaluate_contextual
 ```
+
+Comparación del modo adaptativo con rho=1 en las semillas 90417 a 90421.
+Cada celda muestra aciertos / errores / abstenciones en 100 consultas.
+Las exploraciones cuentan como predicciones, incluso cuando se presentan como preguntas.
+
+| Entorno | 0.9 (1a7f736) | Con atención |
+|---|---|---|
+| Favorable | 50/0/50 | 50/0/50 |
+| Adverso | 0/10/90 | 0/30/70 |
+| Favorable a adverso | 25/25/50 | 25/25/50 |
+| Adverso a favorable | 0/10/90 | 25/15/60 |
+
+La recuperación aumenta los errores si persiste el contexto adverso.
+La búsqueda indexada coincidió con la lineal en las 300 consultas.
+En la cadena de tres relaciones de tests/test_attention.py, una consulta
+ordinaria costó 59 unidades en ambas versiones. Tras un error, la abstención
+registrada pasó de 53 a 69 y el reintento costó 81. Son unidades del contador
+interno, sin equivalencia demostrada con energía.
+
+### Referencia histórica de 1a7f736
 
 Cinco semillas, 20 pruebas por condición. Con sueño y saltos, 100/100
 uniones y 100/100 puentes sintéticos correctos, 100/100 abstenciones ante

@@ -7,6 +7,8 @@ from .memory.reasoner import label
 
 class Conversation:
     def __init__(self, engine, budget: int = 64):
+        from .turns import Turns
+        self.turns = Turns(engine,budget)
         self.engine = engine
         self.budget = budget
         self.subject = ""
@@ -16,6 +18,10 @@ class Conversation:
         self.explanation = ""
 
     def reply(self, text: str) -> str:
+        handled = self.turns.handle(text)
+        if handled is not None:
+            self.explanation = ""
+            return handled
         message = label(text).strip(" ¿?¡!.")
         if message=="por qué" and self.explanation:
             return self.explanation
@@ -28,6 +34,10 @@ class Conversation:
         if message in {"cambia de tema","otro tema","olvida el tema"}:
             self.subject = self.relation = self.cue = self.topic = ""
             return "¿Qué tema te interesa?"
+        if message.startswith("hablemos del "):
+            self.subject = message[len("hablemos del "):]
+            self.relation = self.cue = self.topic = ""
+            return f"De acuerdo. Hablemos del {self.subject}."
         for prefix in ("hablemos de ","estamos hablando de ","volvamos a "):
             if message.startswith(prefix):
                 self.topic = message[len(prefix):]
@@ -37,7 +47,9 @@ class Conversation:
         follow = follow and "." not in message and len(message.split())<=7 and bool(self.subject or "?" in text)
         request = message.startswith(("háblame de ","cuéntame sobre ","qué sabes de ",
                                       "qué hace ","qué pasa con ","dónde ","cómo ","qué ","quién "))
-        if not (text.endswith("?") or text.startswith("¿") or follow or request):
+        if not (("?" in text or "¿" in text) or follow or request):
+            if message.startswith(("dime ","recuerdas ","sabes ","en qué ","cuál ","cuándo ","por qué ")):
+                return "¿Podrías reformular la pregunta?"
             self.engine.assimilate(text,source="dialogue")
             return "Observación registrada."
         try:

@@ -10,9 +10,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Prometheus MCE")
     parser.add_argument("--context", default="", help="Memoria independiente por contexto")
     parser.add_argument("--db", default="prometheus.sqlite")
-    parser.add_argument("--learn", type=Path, help="Documento UTF-8")
+    ingest = parser.add_mutually_exclusive_group()
+    ingest.add_argument("--read", type=Path, help="Lectura por lotes de texto UTF-8")
+    ingest.add_argument("--learn", type=Path, help="Documento UTF-8")
     parser.add_argument("--source", help="Identificador estable del documento")
     actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--index-history", action="store_true")
     actions.add_argument("--segment", nargs=2, metavar=("ENTRENAMIENTO","PRUEBA"))
     actions.add_argument("--discover", action="store_true")
     actions.add_argument("--recall", metavar="SUJETO")
@@ -48,7 +51,7 @@ def main() -> None:
     parser.add_argument("--depth", type=int, default=3)
     parser.add_argument("--rho", type=float, default=1)
     args = parser.parse_args()
-    if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
+    if not any((args.read,args.index_history,args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
                 args.concepts,args.teach,args.solve,args.observe,
                 args.forecast,args.feedback,args.hierarchy,args.retire,
                 args.segment,args.discover,args.recall,args.compose,args.dialogue,args.episodes,args.rest,args.say,args.distinguish)):
@@ -60,6 +63,10 @@ def main() -> None:
     if args.apply and not args.retire:
         parser.error("--apply requiere --retire")
     with MicroCognitiveEngine(db_path=args.db, max_depth=args.depth, context=args.context) as engine:
+        if args.read:
+            print("Fragmentos leídos:", engine.read_text(args.read,args.source))
+        if args.index_history:
+            print("Episodios indexados:",engine.semantics.world.backfill(args.budget))
         if args.learn:
             data = args.learn.read_text(encoding="utf-8-sig")
             chunks = engine.assimilate(data, source=args.source or args.learn.name)
@@ -120,7 +127,9 @@ def main() -> None:
         except ValueError as exc:
             parser.error(str(exc))
         if args.ask:
-            print(engine.ask(args.ask, budget=args.budget, focus=args.focus, regulate=args.regulate))
+            from .turns import Turns
+            reply = Turns(engine,args.budget).handle(args.ask.rstrip("?")+"?")
+            print(reply or engine.ask(args.ask, budget=args.budget, focus=args.focus, regulate=args.regulate))
         elif args.predict:
             result = engine.predict(*args.predict, focus=args.focus, budget=args.budget, record=True, regulate=args.regulate)
             print(result.render())

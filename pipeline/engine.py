@@ -89,6 +89,34 @@ class MicroCognitiveEngine:
         )
         return processed
 
+    def read_text(self, path: str | Path, source: str | None = None) -> int:
+        """Stream UTF-8 sentence blocks to the language indexes without the full operator pipeline."""
+        path = Path(path)
+        operator = InputOperator(max_chunk_chars=self.config.max_chunk_chars, source=source or path.name)
+        count = 0
+        block = []
+        def commit():
+            with self.language.db:
+                self.language.index(block)
+            self.language.reconcile(block)
+            block.clear()
+        with path.open(encoding="utf-8-sig") as stream:
+            while True:
+                line = stream.readline(8193)
+                if not line:
+                    break
+                if len(line)>8192:
+                    raise ValueError("Línea superior a 8192 caracteres. Se conservan los lotes anteriores.")
+                for obj in operator.run(line):
+                    block.append(obj)
+                    count += 1
+                    if len(block)>=32:
+                        commit()
+        if block:
+            commit()
+        self.semantics.rest()
+        return count
+
     def predict(self, subject: str, category: str, *, focus: str = "",
                 budget: int = 64, record: bool = False, regulate: bool = False) -> Prediction:
         return self.reasoner.predict(subject, category, depth=self.config.max_depth,

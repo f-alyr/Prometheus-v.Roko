@@ -30,6 +30,8 @@ class Contrast:
 
 class Semantics:
     def __init__(self, db: sqlite3.Connection):
+        from .world import World
+        self.world = World(db)
         self.db = db
         db.executescript("""
             CREATE TABLE IF NOT EXISTS episode(
@@ -72,6 +74,9 @@ class Semantics:
             if not changed:
                 self.db.execute("""INSERT INTO episode(source,observed,text)
                     VALUES(?,strftime('%Y-%m-%dT%H:%M:%fZ','now'),?)""", (source,obj.raw_text))
+                if not obj.metadata.get("continued_start") and not obj.metadata.get("continued_end"):
+                    episode = self.db.execute("SELECT last_insert_rowid()").fetchone()[0]
+                    self.world.index(episode,obj.raw_text)
             clauses = re.split(r"[.;]+",obj.raw_text)
             if obj.metadata.get("continued_start"):
                 clauses = clauses[1:]
@@ -84,6 +89,12 @@ class Semantics:
                 if active:
                     a,neg,r,b = active.groups()
                     anchor = (a,r,b) if not neg and a != b and not {a,r,b} & STOP and r != "tiene" else None
+                    continue
+                from .world import parse
+                direct = parse(text)
+                if len(direct)==1 and direct[0].who!="yo" and direct[0].positive and not direct[0].correction:
+                    claim = direct[0]
+                    anchor = (claim.who,claim.role,claim.value)
                     continue
                 tokens = text.split()
                 if not 4 <= len(tokens) <= 10 or not all(re.fullmatch(WORD,t) for t in tokens):

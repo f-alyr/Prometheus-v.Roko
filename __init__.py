@@ -1,12 +1,15 @@
-"""Ultra-light textual inference engine based on minimal cognitive operators."""
+"""The 0.8 public kernel never imports legacy linguistic operators."""
+from .associative import AssociativeEngine, Answer
 
-from micro_cognitive_engine.operators import InputOperator
-from micro_cognitive_engine.pipeline import CognitiveEngine, EngineConfig, EngineMetrics, MicroCognitiveEngine
+__all__ = ["AssociativeEngine", "Answer"]
 
-__all__ = [
-    "CognitiveEngine",
-    "EngineConfig",
-    "EngineMetrics",
-    "InputOperator",
-    "MicroCognitiveEngine",
-]
+
+def __getattr__(name):
+    # Compatibility for applications using the explicit 0.7 API.
+    if name == "InputOperator":
+        from .operators import InputOperator
+        return InputOperator
+    if name in ("CognitiveEngine","EngineConfig","EngineMetrics","MicroCognitiveEngine"):
+        from . import pipeline
+        return getattr(pipeline,name)
+    raise AttributeError(name)

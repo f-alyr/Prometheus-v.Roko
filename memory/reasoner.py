@@ -58,7 +58,9 @@ class Prediction:
 
 class Reasoner:
     def __init__(self, connection: sqlite3.Connection):
+        from .skills import Skills
         self.db = connection
+        self.skills = Skills(connection)
         self.cache: OrderedDict[tuple, Prediction] = OrderedDict()
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS mc_state (
@@ -88,6 +90,7 @@ class Reasoner:
 
     def index(self, objects: list[CognitiveObject]) -> None:
         """Participates in the same transaction as the original objects."""
+        self.skills.index(objects)
         before = self.db.total_changes
         for obj in objects:
             for sentence in re.split(r"[.\n;]+", obj.raw_text):
@@ -104,12 +107,12 @@ class Reasoner:
             self._changed()
 
     def retract(self, source: str) -> int:
-        """Withdraw from classification only. Preserve raw archive and trials."""
+        """Withdraw from classification and role graphs. Preserve raw archive and trials."""
         with self.db:
             count = self.db.execute("DELETE FROM mc_fact WHERE source=?", (source,)).rowcount
             if count:
                 self._changed()
-            return count
+            return count + self.skills.retract(source)
 
     def predict(self, a: str, b: str, *, depth: int = 3, budget: int = 64,
                 focus: str = "", record: bool = False, cold: bool = False,

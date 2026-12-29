@@ -5,6 +5,9 @@ Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
 Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
 es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
 
+La versión 0.3 añade conceptos por rasgos compartidos, transferencia de
+procedimientos y selección bajo presupuesto. [Ejemplo y resultados](PROCEDURES.md).
+
 La versión 0.2 incorpora clasificación multietapa, predicciones registradas,
 corrección y abstención opcional. [Guía de uso y evaluación](ROUTES.md).
 

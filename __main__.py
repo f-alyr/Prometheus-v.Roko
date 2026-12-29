@@ -1,5 +1,6 @@
 """Local document memory and question answering."""
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 from . import MicroCognitiveEngine
@@ -15,14 +16,22 @@ def main() -> None:
     actions.add_argument("--predict", nargs=2, metavar=("SUJETO", "CLASE"))
     actions.add_argument("--resolve", nargs=2, metavar=("ID", "si|no|ausente"))
     actions.add_argument("--trials", action="store_true")
-    actions.add_argument("--retract", help="Retirar fuente solo del grafo de clasificación")
+    actions.add_argument("--retract", help="Retirar fuente de ambos grafos")
+    actions.add_argument("--concepts", action="store_true")
+    actions.add_argument("--teach", nargs=3, metavar=("TAREA", "INICIO", "META"))
+    actions.add_argument("--solve", nargs=2, metavar=("TAREA", "INICIO"))
+    actions.add_argument("--observe", nargs=2, metavar=("ENSAYO", "RESULTADO"))
+    parser.add_argument("--probe", default="", help="Excluir y contrastar un objeto")
+    parser.add_argument("--policy", choices=("adaptive", "cheap", "explore"), default="adaptive")
+    parser.add_argument("--expanded", action="store_true")
     parser.add_argument("--regulate", action="store_true", help="Abstención según errores recientes")
     parser.add_argument("--focus", default="")
     parser.add_argument("--budget", type=int, default=64)
     parser.add_argument("--depth", type=int, default=3)
     parser.add_argument("--rho", type=float, default=1)
     args = parser.parse_args()
-    if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract)):
+    if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
+                args.concepts,args.teach,args.solve,args.observe)):
         parser.error("Selecciona una acción")
     if args.depth < 1 or args.budget < 1 or not 0 <= args.rho <= 1:
         parser.error("Límites positivos y rho entre 0 y 1")
@@ -31,6 +40,21 @@ def main() -> None:
             data = args.learn.read_text(encoding="utf-8-sig")
             chunks = engine.assimilate(data, source=args.source or args.learn.name)
             print(f"Fragmentos asimilados: {len(chunks)}")
+        try:
+            if args.concepts:
+                concepts = engine.skills.concepts(args.budget, probe=args.probe)
+                print(json.dumps([asdict(c) for c in concepts], indent=2))
+            elif args.teach:
+                print("Demostraciones nuevas:", engine.skills.teach(
+                    *args.teach, source=args.source or "demo", depth=args.depth, budget=args.budget))
+            elif args.solve:
+                plan = engine.skills.solve(*args.solve, policy=args.policy, budget=args.budget,
+                                           expanded=args.expanded, record=True)
+                print(json.dumps(asdict(plan), indent=2))
+            elif args.observe:
+                print("Acierto:", engine.skills.resolve(int(args.observe[0]), args.observe[1]))
+        except ValueError as exc:
+            parser.error(str(exc))
         if args.ask:
             print(engine.ask(args.ask, budget=args.budget, focus=args.focus, regulate=args.regulate))
         elif args.predict:

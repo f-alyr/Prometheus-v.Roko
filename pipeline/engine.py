@@ -51,6 +51,7 @@ class MicroCognitiveEngine:
         self.config = base_config
         self.memory = SQLiteMemoryStore(db_path)
         self.reasoner = self.memory.reasoner
+        self.skills = self.reasoner.skills
         self.last_metrics: EngineMetrics | None = None
         self.pattern_recognition = PatternRecognitionOperator()
         self.cognitive_recognition = CognitiveRecognitionOperator()

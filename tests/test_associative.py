@@ -91,7 +91,7 @@ def test_unobserved_join_and_multiword():
     with AssociativeEngine() as m:
         train(m,False)
         assert m.sleep()["meta"]==0
-        assert not m.ask("ku ral u?",context=CASE).text
+        assert not m.ask("ku ral u?",context=CASE,strict=True).text
         assert m.ask("ku ral u?",context=CASE,meta=False).text=="u ral z"
         assert m.ask("ku sor san luis?",context=["san luis sor costa norte"]).text=="san luis sor costa norte"
 

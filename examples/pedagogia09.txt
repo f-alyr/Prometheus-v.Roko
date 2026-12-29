@@ -1,0 +1,39 @@
+¿De qué color es la taza de Irene? => La taza de Irene es verde.
+¿De qué color es la taza de Bruno? => La taza de Bruno es blanca.
+La taza de Celia es roja.
+La taza de Darío es negra.
+
+¿Dónde se encuentra Elena en este momento? => En este momento, Elena se encuentra en la cocina.
+¿Dónde se encuentra Fabián en este momento? => En este momento, Fabián se encuentra en la biblioteca.
+En este momento, Gloria se encuentra en la terraza.
+En este momento, Héctor se encuentra en la bodega.
+
+¿Qué oficio identifica a Inés dentro del pueblo? => Dentro del pueblo, a Inés se la conoce como panadera.
+¿Qué oficio identifica a Julia dentro del pueblo? => Dentro del pueblo, a Julia se la conoce como herrera.
+Dentro del pueblo, a Karina se la conoce como cartógrafa.
+Dentro del pueblo, a Lucía se la conoce como relojera.
+
+¿Cuándo regresará Mateo de su viaje? => Mateo regresará de su viaje el lunes.
+¿Cuándo regresará Nora de su viaje? => Nora regresará de su viaje el miércoles.
+Óscar regresará de su viaje el viernes.
+Paula regresará de su viaje el domingo.
+
+¿Qué recogió Quintín después de la lluvia? => Después de la lluvia, Quintín recogió leña.
+¿Qué recogió Rosa después de la lluvia? => Después de la lluvia, Rosa recogió setas.
+Después de la lluvia, Samuel recogió caracoles.
+Después de la lluvia, Teresa recogió manzanas.
+
+¿Qué quiere decir que Úrsula guarda silencio? => Que Úrsula guarda silencio quiere decir que calla.
+¿Qué quiere decir que Víctor alza el vuelo? => Que Víctor alza el vuelo quiere decir que despega.
+Que Wendy toma asiento quiere decir que se sienta.
+Que Ximena rompe en llanto quiere decir que llora.
+
+Si todo lumo brilla y Yago es un lumo, ¿qué hace Yago? => Como todo lumo brilla y Yago es un lumo, Yago brilla.
+Si todo tarvo flota y Zoe es un tarvo, ¿qué hace Zoe? => Como todo tarvo flota y Zoe es un tarvo, Zoe flota.
+Como todo nerpo gira y Abel es un nerpo, Abel gira.
+Como todo sibo canta y Berta es un sibo, Berta canta.
+
+¿Qué señal registro en mí al procesar el caso Ciro? => Al procesar el caso Ciro, registro en mí una señal de duda.
+¿Qué señal registro en mí al procesar el caso Delia? => Al procesar el caso Delia, registro en mí una señal de certeza.
+Al procesar el caso Efraín, registro en mí una señal de conflicto.
+Al procesar el caso Fátima, registro en mí una señal de novedad.

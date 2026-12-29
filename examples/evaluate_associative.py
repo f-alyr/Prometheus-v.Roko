@@ -38,7 +38,7 @@ def experiment(seed, mode):
         for _ in range(20):
             a,b,c,d = [fresh() for _ in range(4)]
             context = [fact(a,r,b),fact(b,s,c),fact(c,v,d)]
-            opts = dict(analogy=mode!="no_transfer",meta=mode!="unguarded",
+            opts = dict(strict=True,analogy=mode!="no_transfer",meta=mode!="unguarded",
                         inquiry=mode!="no_inquiry",budget=512)
             q = query(a,w)
             result = m.ask(q,context=context,**opts)

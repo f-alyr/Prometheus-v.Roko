@@ -1,0 +1,29 @@
+¿En qué cofre descansa el mapa? => El mapa descansa en el cofre Ámbar.
+¿Quién custodia el cofre Ámbar? => El cofre Ámbar lo custodia Nadia.
+¿Quién responde por el mapa? => Por el mapa responde Nadia.
+¿En qué cofre descansa el sello? => El sello descansa en el cofre Marfil.
+¿Quién custodia el cofre Marfil? => El cofre Marfil lo custodia Gaspar.
+¿Quién responde por el sello? => Por el sello responde Gaspar.
+El compás descansa en el cofre Jade.
+El cofre Jade lo custodia Leonor.
+Por el compás responde Leonor.
+
+¿Qué río riega la aldea de Luma? => A la aldea de Luma la riega el río Sarto.
+¿En qué lago muere el río Sarto? => El río Sarto muere en el lago Brena.
+¿Adónde llegan las barcas que zarpan de Luma? => Las barcas que zarpan de Luma llegan al lago Brena.
+¿Qué río riega la aldea de Tejar? => A la aldea de Tejar la riega el río Olmedo.
+¿En qué lago muere el río Olmedo? => El río Olmedo muere en el lago Cirial.
+¿Adónde llegan las barcas que zarpan de Tejar? => Las barcas que zarpan de Tejar llegan al lago Cirial.
+A la aldea de Pinar la riega el río Vado.
+El río Vado muere en el lago Nerval.
+Las barcas que zarpan de Pinar llegan al lago Nerval.
+
+¿Con qué maestra estudia Tadeo? => Tadeo estudia con la maestra Olga.
+¿Qué instrumento enseña la maestra Olga? => La maestra Olga enseña a tocar el laúd.
+¿Qué instrumento aprende Tadeo? => Tadeo aprende a tocar el laúd.
+¿Con qué maestra estudia Mirta? => Mirta estudia con la maestra Renata.
+¿Qué instrumento enseña la maestra Renata? => La maestra Renata enseña a tocar el oboe.
+¿Qué instrumento aprende Mirta? => Mirta aprende a tocar el oboe.
+Simón estudia con la maestra Adela.
+La maestra Adela enseña a tocar el violín.
+Simón aprende a tocar el violín.

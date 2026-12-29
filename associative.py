@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
+from . import trajectory as tr
 import json
 from pathlib import Path
 import re
@@ -47,6 +48,8 @@ class Answer:
     proof: tuple = ()
     gaps: tuple = ()
     cost: int = 0
+    decisions: tuple[tr.Jump, ...] = ()
+    trial: int | None = None
 
 
 def bind(pattern: str, row: tuple[str, ...]):
@@ -167,6 +170,7 @@ class AssociativeEngine:
         """)
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO m8_state(ctx) VALUES(?)",(self.ctx,))
+        tr.install(self.db)
         self._cache = None
 
     def __enter__(self):
@@ -177,6 +181,38 @@ class AssociativeEngine:
 
     def close(self):
         self.db.close()
+
+    def educate(self, text: str, source: str = "input") -> int:
+        """Accept short accounts or adjacent question and answer turns."""
+        count = 0
+        pending = ""
+        items = []
+        lines = (part for line in text.splitlines() for part in
+                 ([line] if "=>" in line else re.split(r"(?<=[.!?])\s+",line.strip())))
+        for sentence in lines:
+            if not sentence.strip():
+                continue
+            if "=>" in sentence:
+                if pending:
+                    raise ValueError("Pregunta sin respuesta")
+                q,a = sentence.split("=>",1)
+                items.append((norm(q),norm(a)))
+            elif sentence.endswith("?"):
+                if pending:
+                    raise ValueError("Pregunta sin respuesta")
+                pending = norm(sentence)
+            else:
+                items.append((pending,norm(sentence)))
+                pending = ""
+        if pending:
+            raise ValueError("Pregunta sin respuesta")
+        with self.db:
+            for q,a in items:
+                count += self.db.execute("INSERT OR IGNORE INTO m8_memory(ctx,source,q,a) VALUES(?,?,?,?)",
+                                         (self.ctx,source,q,a)).rowcount
+            if count:
+                self._invalidate()
+        return count
 
     def _invalidate(self):
         self.db.execute("UPDATE m8_state SET revision=revision+1,model=NULL WHERE ctx=?", (self.ctx,))
@@ -213,9 +249,9 @@ class AssociativeEngine:
         try:
             with self.db:
                 self.db.execute("BEGIN IMMEDIATE")
-                rev,old = self.db.execute("SELECT revision,model FROM m8_state WHERE ctx=?",
+                rev,old = self.db.execute("SELECT revision,json_extract(model,'$.version') FROM m8_state WHERE ctx=?",
                                           (self.ctx,)).fetchone()
-                if old is not None:
+                if old == 9:
                     return dict(state="current",cost=0,revision=rev)
                 rows = []
                 for row in self.db.execute("SELECT id,q,a FROM m8_memory WHERE ctx=? ORDER BY id",
@@ -242,10 +278,12 @@ class AssociativeEngine:
                             if min(len({p[k] for p in bridges}) for k in (0,1))>=2:
                                 meta.append([i,j,side,[known[p] for p in sorted(bridges)]])
                 model = dict(patterns=patterns,rules=rules,meta=meta,edges=graph)
+                model.update(tr.crystallize(graph,rules,meta,meter))
                 self.db.execute("UPDATE m8_state SET model=? WHERE ctx=?",
                                 (json.dumps(model,ensure_ascii=False),self.ctx))
                 return dict(state="ready",revision=rev,cost=meter.used,frames=len(patterns),
-                            rules=len(rules),meta=len(meta))
+                            rules=len(rules),meta=len(meta),plans=len(model["plans"]),
+                            projections=len(model["projections"]))
         except Exhausted:
             return dict(state="budget",cost=meter.used)
 
@@ -263,16 +301,32 @@ class AssociativeEngine:
             self._cache = rev,self.inspect()
         return self._cache[1]
 
+    def threshold(self, situation=""):
+        return tr.baseline(self.db,self.ctx,situation.strip().casefold())
+
+    def resolve(self, trial: int, actual: str, rho: float = 1.0):
+        return tr.resolve(self.db,self.ctx,trial,norm(actual),rho)
+
     def ask(self, question: str, *, context=(), budget: int = 512, depth: int = 4,
-            analogy: bool = True, meta: bool = True, inquiry: bool = True) -> Answer:
+            analogy: bool = True, meta: bool = True, inquiry: bool = True,
+            situation: str = "", acceptance: float | None = None, jumps: bool = True,
+            strict: bool = False, indexed: bool = True, record: bool = False) -> Answer:
         """Read a consistent snapshot. Only observations enter the temporary graph."""
         if not 1<=depth<=8 or not 1<=budget<=100000:
             raise ValueError("Límites de consulta inválidos")
+        situation = situation.strip().casefold()
+        if acceptance is not None and not 0<=acceptance<=1:
+            raise ValueError("Umbral fuera de rango")
         meter = Meter(budget)
+        decisions = []
         q = norm(question)
         try:
             with self.db:
-                self.db.execute("BEGIN")
+                self.db.execute("BEGIN IMMEDIATE" if record else "BEGIN")
+                def threshold(kind,origin,destination):
+                    meter.take()
+                    key = json.dumps([situation,goal,kind,origin,destination],ensure_ascii=False)
+                    return (acceptance if acceptance is not None else tr.local_threshold(self.db,self.ctx,key)),key
                 literal = {}
                 for ref,a in self.db.execute("SELECT id,a FROM m8_memory WHERE ctx=? AND q=?",
                                              (self.ctx,q)):
@@ -306,6 +360,8 @@ class AssociativeEngine:
                 meter.take(len(model["meta"]))
                 joins = {tuple(item[:3]) for item in model["meta"]}
                 conflicts = set()
+                plans = {(i,j,side):n for i,j,side,n in model.get("plans",())}
+                meter.take(len(plans))
 
                 def search(node,role,remaining,seen,parent=None):
                     meter.take()
@@ -320,18 +376,46 @@ class AssociativeEngine:
                         return {}
                     if edges:
                         return {b:("fact",node,role,b,ref) for b,ref in edges.items()}
-                    if inquiry and (parent is not None or not any(rule[0]==role for rule in model["rules"])):
+                    alternatives = {}
+                    if jumps and analogy and not strict and remaining:
+                        if parent and parent[1]==1:
+                            alternatives = tr.bridge(node,role,model,overlay,meter,decisions,threshold)
+                        for other,proof in model.get("projections",{}).get(role,()):
+                            meter.take()
+                            known = model["edges"].get(node,{}).get(other,{})
+                            current = overlay.get(node,{}).get(other,{})
+                            meter.take(len(known)+len(current))
+                            values = {**known,**current}
+                            if len(values)!=1:
+                                continue
+                            if tr.accept(decisions,"projection",role,other,len(proof),threshold):
+                                b,ref = next(iter(values.items()))
+                                alternatives[b] = ("project",node,other,b,ref,len(decisions)-1)
+                        if len(alternatives)>1:
+                            conflicts.add((node,role))
+                    if inquiry and (parent is not None or role not in model.get("index",{})):
                         gaps.add(prompts[role].format(node))
                     if not analogy or not remaining:
                         return {}
-                    result = {}
+                    result = alternatives
                     branch = seen | {(node,role)}
-                    for index,(target,left,right,witnesses) in enumerate(model["rules"]):
+                    indices = (model["index"].get(role,()) if indexed and "index" in model
+                               else range(len(model["rules"])))
+                    for index in indices:
+                        target,left,right,witnesses = model["rules"][index]
                         meter.take()
                         if target!=role:
                             continue
-                        if parent is not None and meta and (parent[0],index,parent[1]) not in joins:
-                            continue
+                        jump_id = None
+                        if parent is not None and meta:
+                            key = (parent[0],index,parent[1])
+                            if key not in joins:
+                                if strict or not jumps or key not in plans:
+                                    continue
+                                if not tr.accept(decisions,"join",model["rules"][parent[0]][0],
+                                                 target,plans[key],threshold):
+                                    continue
+                                jump_id = len(decisions)-1
                         mids = search(node,left,remaining-1,branch,(index,0))
                         for mid,p1 in mids.items():
                             if mid==node:
@@ -339,7 +423,7 @@ class AssociativeEngine:
                             for end,p2 in search(mid,right,remaining-1,branch,(index,1)).items():
                                 if end in (node,mid):
                                     continue
-                                result[end] = ("compose",index,p1,p2)
+                                result[end] = ("compose",index,p1,p2,jump_id)
                     if len(result)>1:
                         conflicts.add((node,role))
                     return result
@@ -351,13 +435,20 @@ class AssociativeEngine:
                         if sentence not in conclusions or proof[0]=="fact":
                             conclusions[sentence] = proof
                 if conflicts or len(conclusions)>1:
-                    return Answer("conflict",cost=meter.used)
+                    return Answer("conflict",cost=meter.used,decisions=tuple(decisions))
                 if not conclusions:
-                    return Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used)
+                    return Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used,decisions=tuple(decisions))
                 sentence,proof = next(iter(conclusions.items()))
                 if literal and sentence not in literal:
                     return Answer("conflict",cost=meter.used)
                 state = "observed" if proof[0]=="fact" else "hypothesis"
-                return Answer(state,sentence,proof,cost=meter.used)
+                answer = Answer(state,sentence,proof,cost=meter.used,decisions=tuple(decisions))
+                keys = tr.credit(proof,decisions) if record else set()
+                if len(keys)==1:
+                    trace = json.dumps(dict(asdict(answer),credit=list(keys)),ensure_ascii=False)
+                    trial = self.db.execute("""INSERT INTO m9_trial(ctx,scene,question,prediction,trace)
+                            VALUES(?,?,?,?,?)""",(self.ctx,situation,q,sentence,trace)).lastrowid
+                    answer = replace(answer,trial=trial)
+                return answer
         except Exhausted:
             return Answer("budget",cost=meter.used)

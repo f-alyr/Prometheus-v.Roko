@@ -293,9 +293,8 @@ class AssociativeEngine:
                         matches.add((slots[X],role))
                 if not matches and len(literal)==1:
                     return Answer("memory",next(iter(literal)),tuple(literal.values()),cost=meter.used)
-                if len(matches)!=1 or len(literal)>1:
+                if not matches or len(literal)>1:
                     return Answer("conflict" if matches or len(literal)>1 else "unknown",cost=meter.used)
-                start,goal = matches.pop()
                 local = []
                 for i,line in enumerate(context):
                     meter.take()
@@ -345,13 +344,17 @@ class AssociativeEngine:
                         conflicts.add((node,role))
                     return result
 
-                answers = search(start,goal,depth,frozenset())
-                if conflicts or len(answers)>1:
+                conclusions = {}
+                for start,goal in sorted(matches):
+                    for end,proof in search(start,goal,depth,frozenset()).items():
+                        sentence = goal.format(start,end)
+                        if sentence not in conclusions or proof[0]=="fact":
+                            conclusions[sentence] = proof
+                if conflicts or len(conclusions)>1:
                     return Answer("conflict",cost=meter.used)
-                if not answers:
+                if not conclusions:
                     return Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used)
-                end,proof = next(iter(answers.items()))
-                sentence = goal.format(start,end)
+                sentence,proof = next(iter(conclusions.items()))
                 if literal and sentence not in literal:
                     return Answer("conflict",cost=meter.used)
                 state = "observed" if proof[0]=="fact" else "hypothesis"

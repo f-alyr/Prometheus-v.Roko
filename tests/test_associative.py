@@ -104,3 +104,13 @@ def test_cold_budget_before_deserialization(tmp_path):
     with AssociativeEngine(path) as m:
         assert m.ask("ku ral u?",budget=1).state=="budget"
         assert m._cache is None
+
+
+def test_multiple_paths_can_agree_without_overriding_conflicts():
+    with AssociativeEngine() as m:
+        for who in ("yara","zora"):
+            for role in ("flin","tram"):
+                m.teach(f"ku {role} {who}",f"{who} {role} {role}{who}")
+        m.sleep()
+        assert m.ask("ku flin yara").text=="yara flin flinyara"
+        assert m.ask("ku flin yara",context=["yara flin different"]).state=="conflict"

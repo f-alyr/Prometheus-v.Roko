@@ -28,6 +28,7 @@ class MicroCognitiveEngine:
         config: EngineConfig | None = None,
         max_chunk_chars: int | None = None,
         max_depth: int | None = None,
+        *, context: str = "",
     ) -> None:
         base_config = config or EngineConfig()
         if max_chunk_chars is not None:
@@ -49,10 +50,13 @@ class MicroCognitiveEngine:
                 enable_metrics=base_config.enable_metrics,
             )
         self.config = base_config
-        self.memory = SQLiteMemoryStore(db_path)
+        from micro_cognitive_engine.memory.semantics import context_path
+        self.context = label(context)
+        self.memory = SQLiteMemoryStore(context_path(db_path, self.context))
         self.reasoner = self.memory.reasoner
         self.skills = self.reasoner.skills
         self.language = self.reasoner.language
+        self.semantics = self.language.semantics
         self.last_metrics: EngineMetrics | None = None
         self.pattern_recognition = PatternRecognitionOperator()
         self.cognitive_recognition = CognitiveRecognitionOperator()

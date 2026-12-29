@@ -51,6 +51,9 @@ class Language:
             INSERT OR IGNORE INTO nl_clock VALUES(1,0);
         """)
 
+        from .semantics import Semantics
+        self.semantics = Semantics(db)
+
     @staticmethod
     def _facts(obj):
         clauses = re.split(r"[.;]+", obj.raw_text)
@@ -69,6 +72,7 @@ class Language:
             yield a, role, b, int(not neg), obj.metadata["source"]
 
     def index(self, objects) -> None:
+        self.semantics.observe(objects)
         facts = [fact for obj in objects for fact in self._facts(obj)]
         if facts:
             self.db.execute("UPDATE nl_clock SET tick=tick+1")
@@ -128,7 +132,7 @@ class Language:
     def _snapshot(self, budget: int):
         if budget < 1:
             raise ValueError("Presupuesto inválido")
-        rows = self.db.execute("SELECT a,r,b,sign,source FROM nl_fact LIMIT ?", (budget+1,)).fetchall()
+        rows = self.db.execute("SELECT a,r,b,sign,source FROM semantic_fact LIMIT ?", (budget+1,)).fetchall()
         if len(rows) > budget:
             return None
         graph = {}
@@ -148,14 +152,14 @@ class Language:
         return Reading("observación", positive[0], sources, (a,role,positive[0]))
 
     def recognizes(self, role: str) -> bool:
-        return bool(self.db.execute("SELECT 1 FROM nl_fact WHERE r=? LIMIT 1",
+        return bool(self.db.execute("SELECT 1 FROM semantic_fact WHERE r=? LIMIT 1",
                                     (label(role),)).fetchone())
 
     def read(self, a: str, role: str, budget: int = 64) -> Reading:
         a, role = label(a), label(role)
         if budget < 1:
             raise ValueError("Presupuesto inválido")
-        rows = self.db.execute("SELECT b,sign,source FROM nl_fact WHERE a=? AND r=? LIMIT ?",
+        rows = self.db.execute("SELECT b,sign,source FROM semantic_fact WHERE a=? AND r=? LIMIT ?",
                                (a,role,budget+1)).fetchall()
         if len(rows)>budget:
             return Reading("presupuesto agotado", inspected=budget)
@@ -163,30 +167,41 @@ class Language:
         for b,sign,source in rows:
             graph[a,role].setdefault(b,{}).setdefault(sign,[]).append(source)
         result = self._read(graph,a,role)
-        return Reading(result.status,result.answer,result.sources,result.route,len(rows))
+        status = result.status
+        if result.answer and not self.db.execute(
+            "SELECT 1 FROM nl_fact WHERE a=? AND r=? AND b=? AND sign=1 LIMIT 1",
+            (a,role,result.answer)).fetchone():
+            status = "paráfrasis aprendida"
+        return Reading(status,result.answer,result.sources,result.route,len(rows))
 
     def _local(self, a, role, budget, assume):
         """Read only demonstration subjects and one layer of intermediates."""
         if budget < 1:
             raise ValueError("Presupuesto inválido")
-        roots = self.db.execute("SELECT a FROM nl_fact WHERE r=? LIMIT ?",(role,budget+1)).fetchall()
+        table = "semantic_fact" if self.db.execute("SELECT 1 FROM grammar LIMIT 1").fetchone() else "nl_fact"
+        roots = self.db.execute(f"SELECT a FROM {table} WHERE r=? LIMIT ?",(role,budget+1)).fetchall()
         used = len(roots)
         subjects = {a, *(row[0] for row in roots)}
         graph = {}
         seen = set()
         for level in range(2):
             pending = set()
-            for x in sorted(subjects-seen):
-                used += 1
-                if used > budget:
-                    return None, budget
-                seen.add(x)
-                edges = self.db.execute("SELECT r,b,sign,source FROM nl_fact WHERE a=? LIMIT ?",
-                                        (x,budget-used+1)).fetchall()
+            keys = sorted(subjects-seen)
+            if used+len(keys)>budget:
+                return None, budget
+            seen.update(keys)
+            used += len(keys)
+            stride = 1 if len(keys)<=4 else 128
+            for start in range(0,len(keys),stride):
+                batch = keys[start:start+stride]
+                clause = "a=?" if stride==1 else "a IN (" + ",".join("?" for _ in batch) + ")"
+                edges = self.db.execute(
+                    f"SELECT a,r,b,sign,source FROM {table} WHERE {clause} LIMIT ?",
+                    (*batch,budget-used+1)).fetchall()
                 used += len(edges)
                 if used > budget:
                     return None, budget
-                for r,b,sign,source in edges:
+                for x,r,b,sign,source in edges:
                     graph.setdefault((x,r),{}).setdefault(b,{}).setdefault(sign,[]).append(source)
                     if sign and r != role:
                         pending.add(b)

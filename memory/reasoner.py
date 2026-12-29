@@ -115,6 +115,7 @@ class Reasoner:
             count = self.db.execute("DELETE FROM mc_fact WHERE source=?", (source,)).rowcount
             if count:
                 self._changed()
+            self.language.semantics.retract(source)
             removed = self.db.execute("DELETE FROM nl_fact WHERE source=?", (source,)).rowcount
             return count + self.skills.retract(source) + removed
 

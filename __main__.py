@@ -8,10 +8,16 @@ from . import MicroCognitiveEngine
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Prometheus MCE")
+    parser.add_argument("--context", default="", help="Memoria independiente por contexto")
     parser.add_argument("--db", default="prometheus.sqlite")
     parser.add_argument("--learn", type=Path, help="Documento UTF-8")
     parser.add_argument("--source", help="Identificador estable del documento")
     actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--dialogue", action="store_true")
+    actions.add_argument("--episodes", action="store_true")
+    actions.add_argument("--rest", action="store_true")
+    actions.add_argument("--say", nargs=2, metavar=("SUJETO","RELACION"))
+    actions.add_argument("--distinguish", nargs="+", metavar="NOMBRE")
     actions.add_argument("--ask")
     actions.add_argument("--predict", nargs=2, metavar=("SUJETO", "CLASE"))
     actions.add_argument("--resolve", nargs=2, metavar=("ID", "si|no|ausente"))
@@ -39,7 +45,8 @@ def main() -> None:
     args = parser.parse_args()
     if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
                 args.concepts,args.teach,args.solve,args.observe,
-                args.forecast,args.feedback,args.hierarchy,args.retire)):
+                args.forecast,args.feedback,args.hierarchy,args.retire,
+                args.dialogue,args.episodes,args.rest,args.say,args.distinguish)):
         parser.error("Selecciona una acción")
     if args.depth < 1 or args.budget < 1 or not 0 <= args.rho <= 1:
         parser.error("Límites positivos y rho entre 0 y 1")
@@ -47,13 +54,27 @@ def main() -> None:
         parser.error("--assume requiere --forecast")
     if args.apply and not args.retire:
         parser.error("--apply requiere --retire")
-    with MicroCognitiveEngine(db_path=args.db, max_depth=args.depth) as engine:
+    with MicroCognitiveEngine(db_path=args.db, max_depth=args.depth, context=args.context) as engine:
         if args.learn:
             data = args.learn.read_text(encoding="utf-8-sig")
             chunks = engine.assimilate(data, source=args.source or args.learn.name)
             print(f"Fragmentos asimilados: {len(chunks)}")
+            if not args.rest and not args.dialogue:
+                engine.semantics.rest(min(args.budget,8))
         try:
-            if args.forecast:
+            if args.dialogue:
+                from .dialogue import dialogue
+                dialogue(engine,args.budget)
+            elif args.episodes:
+                print(json.dumps(engine.semantics.episodes(args.budget), indent=2))
+            elif args.rest:
+                print("Patrones revisados:",engine.semantics.rest(args.budget))
+            elif args.say:
+                print(engine.semantics.say(*args.say) or "Sin proposición inequívoca.")
+            elif args.distinguish:
+                contrast = engine.semantics.distinguish(args.distinguish[0],args.distinguish[1:],args.budget)
+                print(json.dumps(asdict(contrast),indent=2))
+            elif args.forecast:
                 if args.assume:
                     reading = engine.language.infer(*args.forecast, args.budget, assume=tuple(args.assume))
                 else:

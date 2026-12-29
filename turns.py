@@ -248,7 +248,10 @@ class Turns:
             if self.ambiguous or not self.focus:
                 return "¿A quién te refieres?"
             msg = re.sub(r"^(ella|él|esa persona) ",self.focus+" ",msg)
+        extra = ""
         if CORRECT.match(msg):
+            msg,_,extra = msg.partition(";")
+            msg = re.sub(r", no en [^,]+$","",msg)
             rest = CORRECT.sub("",msg)
             if re.match(rf"(?:no )?(?:{VERBS}) ",rest):
                 if not self.focus or self.ambiguous:
@@ -264,6 +267,7 @@ class Turns:
         claims = parse(msg)
         if not claims:
             if CORRECT.match(msg):
+                self.unresolved = self.role
                 return "¿Puedes indicar el sujeto y el dato que quieres corregir?"
             self.focus = self.role = ""
             self.ambiguous = True
@@ -275,7 +279,8 @@ class Turns:
         self.proof = ""
         if last.correction:
             self.unresolved = None
-            return "He actualizado el dato de "+title(last.who)+"."
+            suffix = " La otra cláusula queda sin confirmar." if extra else ""
+            return "He actualizado el dato de "+title(last.who)+"."+suffix
         if not last.positive:
             return "Anoté la negación."
         return "Entendido. "+render(last.who,last.role,last.value)

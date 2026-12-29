@@ -59,7 +59,13 @@ class Conversation:
             if follow or message.startswith(("háblame de ","cuéntame sobre ")):
                 return str(exc)
             self.subject = self.relation = self.cue = ""
-            return self.engine.ask(text,budget=self.budget)
+            return self._fallback(text)
+
+    def _fallback(self, text):
+        answer = self.engine.ask(text,budget=self.budget)
+        if answer.startswith("No puedo responder con la evidencia disponible"):
+            return "No he podido relacionar esa pregunta con mis recuerdos. ¿Puedes nombrar la persona y el dato que buscas?"
+        return answer
 
     def _answer(self, view, message, follow, original):
         padded = " "+" ".join(words(message))+" "
@@ -73,7 +79,7 @@ class Conversation:
             if follow:
                 return "¿Sobre qué tema?"
             self.subject = self.relation = self.cue = ""
-            return self.engine.ask(original,budget=self.budget)
+            return self._fallback(original)
         links = view.links[subject]
         relations = {edge.relation for edge in links}
         explicit = [r for r in relations if " "+r+" " in padded]
@@ -108,7 +114,7 @@ class Conversation:
             if not message.startswith("qué hace ") or any(
                 " "+" ".join(frame)+" " in padded for frame in view.frames if len(frame)>1
             ):
-                return self.engine.ask(original,budget=self.budget)
+                return self._fallback(original)
         self.subject,self.relation,self.cue = subject,relation,cue
         result = view.recall(subject,cue,relation)
         if not result.choices:

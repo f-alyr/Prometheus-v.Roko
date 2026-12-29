@@ -5,6 +5,9 @@ Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
 Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
 es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
 
+La versión 0.7 incorpora memoria de diálogo, rectificaciones y lectura por
+lotes. [Prueba conversacional y evaluación a ciegas](CONVERSATION.md).
+
 La versión 0.6 explora unidades recurrentes, relaciones y preguntas de
 seguimiento. [Prueba de diálogo, evaluación y límites](DISCOVERY.md).
 

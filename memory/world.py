@@ -11,7 +11,7 @@ ART = r"(?:(?:el|la|las|los|una?|unos|unas) )?"
 WORD = r"[^\W\d_]\w*(?:-\w+)?"
 RISK = re.compile(r"\b(si|según|quizás?|tal vez|ojalá|supón|supongamos|dijo|dicen|cree|creo|"
                   r"imagina|podría|habría|probablemente|parece|sería|asegura|pregunta|duda)\b")
-CORRECT = re.compile(r"^(?:(?:me equivoqué|rectifico|corrección|perdón|en realidad|quise decir|corrijo|disculpa)[,:]? +)+")
+CORRECT = re.compile(r"^(?:(?:digo, no|me equivoqué|rectifico|corrección|perdón|en realidad|quise decir|corrijo|disculpa)[,:]? +)+")
 ROLES = {"reside":"vive", "habita":"vive", "labora":"trabaja", "nació":"nació",
          "se llama":"nombre", "se encuentra":"está", "queda":"está", "se dedica":"trabaja"}
 VERBS = r"se llama|se encuentra|se dedica|vive|reside|habita|trabaja|labora|nació|está|queda|estudia|produce|usa|visita|come|bebe|prefiere|cuida|dirige|ayuda|conoce|admira|busca|viaja|lee|cultiva|fabrica|compra|vende|renta|tiene|toca|practica|enseña|prepara|diseña|construye|escribe|interpreta|habla|viste"

@@ -146,3 +146,22 @@ def test_no_guess_on_multiple_people_and_indirect_query():
         assert "refieres" in c.reply("Ella trabaja en un banco.")
         c.reply("Gala trabaja en un banco.")
         assert "gato" in c.reply("¿Qué animal tiene la persona que trabaja en el banco?")
+
+
+def test_corrected_name_survives_restart(tmp_path):
+    path = tmp_path/"episode.sqlite"
+    with Engine(path) as m:
+        c = Conversation(m)
+        c.reply("Mi jefa se llama Teresa.")
+        c.reply("Digo, no, se llama Beatriz; Teresa es la contadora.")
+    with Engine(path) as m:
+        reply = Conversation(m).reply("¿Cómo se llama mi jefa?")
+        assert "Beatriz" in reply and "Teresa" not in reply
+
+
+def test_correction_with_old_location():
+    with Engine() as m:
+        c = Conversation(m)
+        c.reply("Alicia vive en Veracruz.")
+        c.reply("Perdón, me equivoqué: Alicia vive en Linares, no en Veracruz.")
+        assert c.reply("¿Dónde vive Alicia?") == "Alicia vive en Linares."

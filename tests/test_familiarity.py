@@ -117,7 +117,7 @@ def test_familiarity_only_decides_comparable_competition():
 def test_join_path_coverage_is_graded_local_and_charged():
     jump = tr.Jump("join","w","t",2,.75,.8,False,"k","x")
     model = dict(rules=[["t","r","s",[]]],edges={})
-    full = {"x":{"r":{"y":1}},"y":{"s":{"z":1}}}
+    full = {"x":{"r":{"y":1}},"y":{"s":{"z":2}}}
     cases = [({},0.),({"x":{"r":{"y":1}}},.5),(full,1.),
              ({"y":{"r":{"x":1}},"z":{"s":{"y":1}}},0.)]
     for overlay,expected in cases:
@@ -137,7 +137,7 @@ def test_join_path_coverage_is_graded_local_and_charged():
 def test_bridge_uses_the_shared_roles():
     policy = '["", "w", "bridge", "v", ["p", "r"]]'
     jump = tr.Jump("bridge","x","other",2,.75,.8,False,policy,"x")
-    overlay = {"x":{"r":{"y":1}},"y":{"s":{"z":1}}}
+    overlay = {"x":{"r":{"y":1}},"y":{"s":{"z":2}}}
     model = dict(rules=[["t","r","s",[]]],edges={})
     assert tr.familiarity([jump],model,overlay,Meter(20))=={(policy,"x"):1.}
 

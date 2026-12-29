@@ -26,20 +26,51 @@ Un ensayo exploratorio pendiente bloquea otro para la misma política.
 Solo un resultado observado puede cambiar la confianza. Sin --record o
 con --acceptance explícito no hay reconsideración automática.
 
-## Familiaridad entre trayectorias rivales
+## Familiaridad y sueño
 
-Cuando compiten varias políticas inhibidas, se compara el recorrido local con
-los dos pasos ordenados de las composiciones aprendidas. El prefijo más largo
-aporta una fracción de 0, 1/2 o 1. Esto permite reconocer el inicio aunque el
-siguiente paso sea nuevo. La combinación de señales existente integra el
-impulso contextual y ese mismo impulso ponderado por la fracción reconocida.
-Solo afecta a la competencia por explorar. La traza muestra `familiarity` en
-cada salto y foco. Un cero también puede indicar que no hubo competencia.
+Cuando compiten saltos inhibidos, el motor sigue los pasos dirigidos que
+reconoce en la escena y en la memoria. Puede desplegar una operación ausente
+en sus componentes aprendidos. Por defecto examina hasta cinco pasos y el
+máximo es nueve (profundidad de consulta más uno). Un ciclo, una observación
+reutilizada o dos destinos incompatibles detienen esa ruta.
 
-El sueño indexa las reglas por primer paso. Una memoria previa sin ese índice
-puede consultar las reglas directamente hasta la próxima consolidación.
-La comparación se limita a composiciones de dos pasos y no suma coincidencias
-de varios caminos ni estima la veracidad de una conclusión.
+La señal de cada recorrido parcial es la proporción reconocida. La función
+existente de combinación de señales reúne coincidencias distintas sin sumar
+otra vez el mismo prefijo. Una coincidencia completa satura la señal.
+La familiaridad modula la atención entre candidatos inhibidos. No valida una
+respuesta, no resuelve conflictos y no modifica la confianza. La traza muestra
+`familiarity` en cada salto y foco. Un cero también puede indicar ausencia de
+competencia.
+
+El sueño conserva secuencias recurrentes con continuaciones alternativas.
+Exige dos recorridos de la memoria enseñada que no compartan nodos ni registros.
+El recuento es conservador y depende del orden si los recorridos se solapan.
+Para limitar el trabajo se expanden hasta cuatro secuencias por primer paso y
+longitud. Las hipótesis exploratorias no alimentan el índice. Una base anterior
+sigue siendo legible. Ejecuta el sueño para generar el índice. Si devuelve
+`paths_ready=false`, la memoria básica se ha consolidado y se puede repetir
+el sueño con un presupuesto mayor.
+
+### Pruebas de continuidad
+
+`py -3.12 -m micro_cognitive_engine.examples.compare_depth` intercambia la
+continuación de dos rutas con igual apoyo. Con diez semillas y ambos sentidos
+de intercambio, la versión 700f445 eligió la rama correspondiente en 10/20
+casos para cada longitud (3, 4 y 5 pasos). La nueva versión la eligió en
+20/20 para cada longitud. Al desconectar el último paso, ambas dieron 10/20.
+Se evalúa el orden de exploración en datos sintéticos.
+
+### Medición de batería en Windows
+
+`py -3.12 -m micro_cognitive_engine.examples.battery_windows` alterna tres
+ventanas de referencia con dos de carga. Cada una tiene ocho segundos de
+adaptación y treinta de medición. Cada ciclo crea memoria temporal, enseña
+16 ejemplos, consolida y prueba dos proyecciones. El script integra lecturas
+de descarga del equipo completo. La diferencia con ventanas contiguas incluye
+la actividad de otras aplicaciones y el retardo del sensor. Si se aproxima a
+cero o cambia de signo, no se puede atribuir un consumo al proceso.
+
+### Referencia de dos pasos (700f445)
 
 Desde la raíz, con el paquete instalado, ejecuta
 `py -3.12 -m micro_cognitive_engine.examples.compare_paths`.

@@ -32,6 +32,7 @@ class Focus:
     familiarity: float = 0.
 
 
+DEPTH = 8  # Deepest search a query may request.
 CAPACITY = 4
 TEMPERATURE = .25
 # Threshold distance covered by one fully focused recognition of a relation of weight 1.
@@ -84,12 +85,16 @@ def activation(cues,overlay,edges,meter):
     return defaultdict(float,{node:_smooth_score(parts) for node,parts in signals.items()})
 
 
-def familiarity(decisions,model,overlay,meter):
-    """Share of a learned directed path that is observed from each jump's node.
+def familiarity(decisions,model,overlay,meter,depth=1):
+    """Share of the learned directed paths that is observed from each jump's node.
 
-    Learned paths are the two steps of the induced rules the jump leads into. The
-    longest observed prefix counts, so a new divergence keeps partial familiarity.
-    Missing or contradictory steps give no signal. Names of nodes never matter.
+    Learned paths are the two steps of the induced rules the jump leads into and the
+    divergences crystallized by sleep. An unobserved step unfolds through the rules
+    that compose it. Routes have at most `depth`+1 steps, as in a proof of that depth.
+    Each distinct observed route contributes its best share, so a new divergence keeps
+    partial familiarity. Routes are identified by their episodes: equivalent paths and
+    prefixes add nothing. Revisited nodes and contradictions stop a route. Names of
+    nodes never matter.
     """
     rules = model.get("rules",())
     meter.take(len(decisions))
@@ -102,38 +107,56 @@ def familiarity(decisions,model,overlay,meter):
             by_goal[goal].append(i)
             by_start[left].append(i)
 
-    def step(node,role):
-        saved = model["edges"].get(node,{}).get(role,{})
-        current = overlay.get(node,{}).get(role,{})
+    def paths(jump):
+        if jump.kind=="join":
+            chosen = by_goal.get(jump.destination,())
+            starts = dict.fromkeys(rules[i][1] for i in chosen)
+        else:
+            starts = (jump.destination,)
+            if jump.kind=="bridge":
+                # A bridge policy records the roles shared by both nodes.
+                starts = json.loads(jump.policy)[4]
+                meter.take(len(starts))
+            chosen = (i for role in starts for i in by_start.get(role,()))
+        for i in chosen:
+            yield rules[i][1:3]
+        for role in starts:
+            yield from model.get("divergences",{}).get(role,())
+
+    def follow(trail,route,pending,shares):
+        """Record the share of every observed prefix. True if the path is complete."""
+        if not pending:
+            return True
+        if len(route)>depth:
+            return False
+        role,*rest = pending
+        saved = model["edges"].get(trail[-1],{}).get(role,{})
+        current = overlay.get(trail[-1],{}).get(role,{})
         meter.take(1+len(saved)+len(current))
-        ends = saved.keys() | current.keys()
-        return next(iter(ends)) if len(ends)==1 else None
+        ends = {**saved,**current}
+        if len(ends)==1:
+            end,ref = next(iter(ends.items()))
+            if end in trail or ref in route:
+                return False
+            route = (*route,ref)
+            shares[route] = max(shares.get(route,0.),len(route)/(len(route)+len(rest)))
+            return follow((*trail,end),route,rest,shares)
+        return (not ends and len(route)+len(pending)<=depth and
+                any(follow(trail,route,[*rules[i][1:3],*rest],shares)
+                    for i in by_goal.get(role,())))
 
     result = {}
     for jump in decisions:
         key = jump.policy,jump.node
         if key in result:
             continue
-        if jump.kind=="join":
-            paths = by_goal.get(jump.destination,())
-        elif jump.kind=="projection":
-            paths = by_start.get(jump.destination,())
-        else:
-            # A bridge policy records the roles shared by both nodes.
-            roles = json.loads(jump.policy)[4]
-            meter.take(len(roles))
-            paths = (i for role in roles for i in by_start.get(role,()))
-        best = 0.
-        for i in paths:
-            _,left,right,_ = rules[i]
-            mid = step(jump.node,left)
-            if mid is None or mid==jump.node:
-                continue
-            end = step(mid,right)
-            best = max(best,.5 if end is None or end in (jump.node,mid) else 1.)
-            if best==1:
-                break
-        result[key] = best
+        shares = {}
+        if any(follow((jump.node,),(),path,shares) for path in paths(jump)):
+            result[key] = 1.
+            continue
+        inner = {route[:-1] for route in shares}
+        result[key] = _smooth_score([max(shares[route[:n]] for n in range(1,len(route)+1))
+                                     for route in shares if route not in inner])
     return result
 
 
@@ -254,6 +277,64 @@ def crystallize(graph,rules,meta,meter):
                 postings[role][value].append(node)
     return dict(version=9,index=index,starts=starts,objects=objects,plans=plans,postings=postings,
                 projections=projections(graph,meter))
+
+
+def divergences(graph,meter):
+    """Index the recurrent directed paths that lead to a branching of continuations.
+
+    The graph only holds stored episodes, never predictions. A path recurs when two
+    of its walks share neither nodes nor episodes. For each first step and length,
+    only the CAPACITY most supported paths grow, up to DEPTH+1 steps.
+    """
+    def grow(path,nodes,refs,into):
+        for role,ends in graph.get(nodes[-1],{}).items():
+            meter.take()
+            if len(ends)!=1:
+                continue
+            end,ref = next(iter(ends.items()))
+            if end not in nodes and ref not in refs:
+                into[*path,role].append(((*nodes,end),(*refs,ref)))
+
+    def support(walks):
+        used,count = set(),0
+        for nodes,refs in walks:
+            meter.take(len(nodes))
+            if used.isdisjoint(nodes) and used.isdisjoint(refs):
+                used.update(nodes,refs)
+                count += 1
+        return count
+
+    level = defaultdict(list)
+    for node in graph:
+        grow((),(node,),(),level)
+    recurrent = []
+    after = defaultdict(set)
+    for _ in range(DEPTH):
+        grown = defaultdict(list)
+        for path,walks in level.items():
+            for nodes,refs in walks:
+                grow(path,nodes,refs,grown)
+        ranked = defaultdict(list)
+        for path,walks in grown.items():
+            count = support(walks)
+            if count>=2:
+                ranked[path[0]].append((-count,path))
+        level = {path:grown[path] for rows in ranked.values()
+                 for _,path in nsmallest(CAPACITY,rows)}
+        if not level:
+            break
+        recurrent.extend(level)
+        for path in level:
+            after[path[-2]].add(path[-1])
+    # Only paths ending in a branch tell routes apart. Longer ones contain their prefixes.
+    meter.take(sum(map(len,recurrent)))
+    ends = [path for path in recurrent if len(after[path[-2]])>1]
+    inner = {path[:n] for path in ends for n in range(2,len(path))}
+    result = defaultdict(list)
+    for path in ends:
+        if path not in inner:
+            result[path[0]].append(path)
+    return result
 
 
 def install(db):

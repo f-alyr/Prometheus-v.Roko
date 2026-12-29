@@ -250,9 +250,9 @@ class AssociativeEngine:
         try:
             with self.db:
                 self.db.execute("BEGIN IMMEDIATE")
-                rev,old = self.db.execute("SELECT revision,json_extract(model,'$.version') FROM m8_state WHERE ctx=?",
-                                          (self.ctx,)).fetchone()
-                if old == 9:
+                rev,old,paths = self.db.execute("""SELECT revision,json_extract(model,'$.version'),
+                    json_type(model,'$.divergences') FROM m8_state WHERE ctx=?""",(self.ctx,)).fetchone()
+                if old == 9 and paths:
                     return dict(state="current",cost=0,revision=rev)
                 rows = []
                 for row in self.db.execute("SELECT id,q,a FROM m8_memory WHERE ctx=? ORDER BY id",
@@ -280,11 +280,16 @@ class AssociativeEngine:
                                 meta.append([i,j,side,[known[p] for p in sorted(bridges)]])
                 model = dict(patterns=patterns,rules=rules,meta=meta,edges=graph)
                 model.update(tr.crystallize(graph,rules,meta,meter))
+                try:
+                    model["divergences"] = tr.divergences(graph,meter)
+                except Exhausted:
+                    pass  # They only guide attention, so a later sleep can add them.
+                self._cache = None
                 self.db.execute("UPDATE m8_state SET model=? WHERE ctx=?",
                                 (json.dumps(model,ensure_ascii=False),self.ctx))
                 return dict(state="ready",revision=rev,cost=meter.used,frames=len(patterns),
                             rules=len(rules),meta=len(meta),plans=len(model["plans"]),
-                            projections=len(model["projections"]))
+                            projections=len(model["projections"]), paths_ready="divergences" in model)
         except Exhausted:
             return dict(state="budget",cost=meter.used)
 
@@ -313,7 +318,7 @@ class AssociativeEngine:
             situation: str = "", acceptance: float | None = None, jumps: bool = True,
             strict: bool = False, indexed: bool = True, record: bool = False) -> Answer:
         """Read a consistent snapshot. Only observations enter the temporary graph."""
-        if not 1<=depth<=8 or not 1<=budget<=100000:
+        if not 1<=depth<=tr.DEPTH or not 1<=budget<=100000:
             raise ValueError("Límites de consulta inválidos")
         situation = situation.strip().casefold()
         if acceptance is not None and not 0<=acceptance<=1:
@@ -470,7 +475,7 @@ class AssociativeEngine:
                         field = tr.activation({start for start,_ in matches},overlay,model["edges"],meter)
                         familiar = {}
                         if len({d.policy for d in inhibited})>1:
-                            familiar = tr.familiarity(inhibited,model,overlay,meter)
+                            familiar = tr.familiarity(inhibited,model,overlay,meter,depth)
 
                         def traced():
                             return tuple(replace(d,familiarity=familiar.get((d.policy,d.node),0.))

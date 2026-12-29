@@ -26,6 +26,38 @@ Un ensayo exploratorio pendiente bloquea otro para la misma política.
 Solo un resultado observado puede cambiar la confianza. Sin --record o
 con --acceptance explícito no hay reconsideración automática.
 
+## Familiaridad entre trayectorias rivales
+
+Cuando compiten varias políticas inhibidas, se compara el recorrido local con
+los dos pasos ordenados de las composiciones aprendidas. El prefijo más largo
+aporta una fracción de 0, 1/2 o 1. Esto permite reconocer el inicio aunque el
+siguiente paso sea nuevo. La combinación de señales existente integra el
+impulso contextual y ese mismo impulso ponderado por la fracción reconocida.
+Solo afecta a la competencia por explorar. La traza muestra `familiarity` en
+cada salto y foco. Un cero también puede indicar que no hubo competencia.
+
+El sueño indexa las reglas por primer paso. Una memoria previa sin ese índice
+puede consultar las reglas directamente hasta la próxima consolidación.
+La comparación se limita a composiciones de dos pasos y no suma coincidencias
+de varios caminos ni estima la veracidad de una conclusión.
+
+Desde la raíz, con el paquete instalado, ejecuta
+`py -3.12 -m micro_cognitive_engine.examples.compare_paths`.
+Se intercambia cuál de dos proyecciones igualmente apoyadas tiene la
+continuación observada, con 25 semillas y dos órdenes de presentación.
+Ambas conducen a la misma respuesta. Se mide qué ruta se explora primero.
+
+| Variante | bc504ba | Con familiaridad |
+|---|---|---|
+| Continuación conectada | 50/100 | 100/100 |
+| Continuación desconectada (control) | 50/100 | 50/100 |
+| Coste máximo del ensayo en unidades internas | 97 | 105 |
+
+En el control se cuenta la ruta que habría coincidido si el tramo estuviera
+conectado. El evaluador contextual general mantuvo los aciertos, errores y
+abstenciones de bc504ba, incluidos 30 errores de 100 en el entorno adverso
+adaptativo con rho=1. La preferencia observada no implica mayor precisión.
+
 ## Experimento guiado
 
 Desde la raíz del repositorio en PowerShell, con Python 3.12 y una base nueva

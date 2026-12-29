@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from heapq import nsmallest
 import json
 from math import exp
@@ -20,6 +20,7 @@ class Jump:
     policy: str
     node: str = ""
     reconsidered: bool = False
+    familiarity: float = 0.  # Only measured when inhibited jumps compete.
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,7 @@ class Focus:
     key: str
     score: float
     share: float
+    familiarity: float = 0.
 
 
 CAPACITY = 4
@@ -82,15 +84,71 @@ def activation(cues,overlay,edges,meter):
     return defaultdict(float,{node:_smooth_score(parts) for node,parts in signals.items()})
 
 
-def reconsider(db,ctx,decisions,field,meter):
+def familiarity(decisions,model,overlay,meter):
+    """Share of a learned directed path that is observed from each jump's node.
+
+    Learned paths are the two steps of the induced rules the jump leads into. The
+    longest observed prefix counts, so a new divergence keeps partial familiarity.
+    Missing or contradictory steps give no signal. Names of nodes never matter.
+    """
+    rules = model.get("rules",())
+    meter.take(len(decisions))
+    by_goal,by_start = model.get("index"),model.get("starts")
+    if by_goal is None or by_start is None:
+        # Older snapshots remain readable without modifying their memory.
+        meter.take(len(rules))
+        by_goal,by_start = defaultdict(list),defaultdict(list)
+        for i,(goal,left,_,_) in enumerate(rules):
+            by_goal[goal].append(i)
+            by_start[left].append(i)
+
+    def step(node,role):
+        saved = model["edges"].get(node,{}).get(role,{})
+        current = overlay.get(node,{}).get(role,{})
+        meter.take(1+len(saved)+len(current))
+        ends = saved.keys() | current.keys()
+        return next(iter(ends)) if len(ends)==1 else None
+
+    result = {}
+    for jump in decisions:
+        key = jump.policy,jump.node
+        if key in result:
+            continue
+        if jump.kind=="join":
+            paths = by_goal.get(jump.destination,())
+        elif jump.kind=="projection":
+            paths = by_start.get(jump.destination,())
+        else:
+            # A bridge policy records the roles shared by both nodes.
+            roles = json.loads(jump.policy)[4]
+            meter.take(len(roles))
+            paths = (i for role in roles for i in by_start.get(role,()))
+        best = 0.
+        for i in paths:
+            _,left,right,_ = rules[i]
+            mid = step(jump.node,left)
+            if mid is None or mid==jump.node:
+                continue
+            end = step(mid,right)
+            best = max(best,.5 if end is None or end in (jump.node,mid) else 1.)
+            if best==1:
+                break
+        result[key] = best
+    return result
+
+
+def reconsider(db,ctx,decisions,field,meter,familiar=None):
     """Accumulate contextual activation of inhibited jumps until it crosses their threshold.
 
     `seen` holds activation, in units of one fully focused recognition. Jumps compete
     for it: each gains its activation scaled by its share relative to the leader's.
+    Familiarity f only tilts that competition: a drive d becomes d+f*d*(1-d), which is
+    neutral at f=0, stays within 1 and cannot lift a much weaker jump past its rival.
     A first recognition stays inhibited, and a jump without activation gains nothing.
     Recognition never touches pos/neg. It only buys one exploratory access, and
     none while an earlier exploration of the same jump awaits its outcome.
     """
+    familiar = familiar or {}
     meter.take(len(decisions))
     candidates = {}
     for jump in decisions:
@@ -108,7 +166,11 @@ def reconsider(db,ctx,decisions,field,meter):
             WHERE r.ctx=? AND r.policy=?""",(ctx,key)).fetchone() or (0.,0)
         if not waiting:
             past[key] = seen
-    rivals = attend({key:candidates[key][0] for key in past},meter)
+    known = {key:familiar.get((key,candidates[key][2].node),0.) for key in past}
+    drives = {key:candidates[key][0] for key in past}
+    # The same bounded combination used for direct and propagated activation.
+    rivals = attend({key:_smooth_score([d,known[key]*d]) if known[key] else d
+                     for key,d in drives.items()},meter)
     trace = {}
     margins = {}
     for rival in rivals:
@@ -118,7 +180,7 @@ def reconsider(db,ctx,decisions,field,meter):
         margin = jump.score+RECURRENCE*jump.score*trace[rival.key]-jump.threshold
         if seen>0 and margin>=0:
             margins[rival.key] = margin
-    focus = attend(margins,meter)
+    focus = tuple(replace(f,familiarity=known[f.key]) for f in attend(margins,meter))
     db.executemany("""INSERT INTO m9_recognition(ctx,policy,seen) VALUES(?,?,?)
         ON CONFLICT(ctx,policy) DO UPDATE SET seen=excluded.seen""",
         [(ctx,key,seen) for key,seen in trace.items()])
@@ -166,10 +228,12 @@ def projections(graph,meter):
 def crystallize(graph,rules,meta,meter):
     """Reify operations and nested operations, with observation IDs as leaves."""
     index = defaultdict(list)
+    starts = defaultdict(list)
     objects = []
     for i,(target,left,right,rows) in enumerate(rules):
         meter.take(len(rows))
         index[target].append(i)
+        starts[left].append(i)
         objects.append({"output":target,"steps":[left,right],"support":len(rows),
                         "episodes":[w[3:] for w in rows]})
     # Canonical plans use references to operations rather than copying their data.
@@ -188,7 +252,7 @@ def crystallize(graph,rules,meta,meter):
             meter.take(len(values))
             for value in values:
                 postings[role][value].append(node)
-    return dict(version=9,index=index,objects=objects,plans=plans,postings=postings,
+    return dict(version=9,index=index,starts=starts,objects=objects,plans=plans,postings=postings,
                 projections=projections(graph,meter))
 
 

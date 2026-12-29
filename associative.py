@@ -468,18 +468,27 @@ class AssociativeEngine:
                                 if len(values.keys() | saved.keys())>1:
                                     return replace(answer,state="conflict",cost=meter.used)
                         field = tr.activation({start for start,_ in matches},overlay,model["edges"],meter)
-                        focus = tr.reconsider(self.db,self.ctx,inhibited,field,meter)
+                        familiar = {}
+                        if len({d.policy for d in inhibited})>1:
+                            familiar = tr.familiarity(inhibited,model,overlay,meter)
+
+                        def traced():
+                            return tuple(replace(d,familiarity=familiar.get((d.policy,d.node),0.))
+                                         for d in decisions)
+
+                        focus = tr.reconsider(self.db,self.ctx,inhibited,field,meter,familiar)
+                        answer = replace(answer,decisions=traced())
                         if focus:
                             opened = focus[0].key
                             decisions.clear()
                             conclusions = conclude()
                             if conflicts or len(conclusions)>1:
-                                answer = Answer("conflict",decisions=tuple(decisions))
+                                answer = Answer("conflict",decisions=traced())
                             elif conclusions:
                                 sentence,proof = next(iter(conclusions.items()))
                                 if tr.credit(proof,decisions)=={opened} and (not literal or sentence in literal):
                                     answer = store(Answer("hypothesis",sentence,proof,cost=meter.used,
-                                        decisions=tuple(decisions),attention=focus),{opened})
+                                        decisions=traced(),attention=focus),{opened})
                             tr.spend(self.db,self.ctx,opened,answer.trial)
                         return replace(answer,cost=meter.used,attention=focus)
                     except Exhausted:

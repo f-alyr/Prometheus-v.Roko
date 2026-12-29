@@ -108,6 +108,9 @@ def familiarity(decisions,model,overlay,meter,depth=1):
             by_start[left].append(i)
 
     def paths(jump):
+        if jump.kind=="schema":
+            yield json.loads(jump.policy)[4]  # The two steps of the transferred operation.
+            return
         if jump.kind=="join":
             chosen = by_goal.get(jump.destination,())
             starts = dict.fromkeys(rules[i][1] for i in chosen)
@@ -395,7 +398,7 @@ def local_threshold(db,ctx,key):
 def credit(proof,decisions):
     if proof[0]=="fact":
         return set()
-    if proof[0]=="compose":
+    if proof[0] in ("compose","schema"):
         keys = credit(proof[2],decisions) | credit(proof[3],decisions)
     else:
         keys = set()
@@ -404,16 +407,22 @@ def credit(proof,decisions):
     return keys
 
 
+def strength(n):
+    return (1+n)/(2+n)
+
+
 def admit(score,threshold,key,opened):
     return score>=threshold or (key==opened and score>=NEUTRAL)
 
 
 def accept(decisions,kind,origin,destination,n,threshold,node="",opened=None):
-    strength = (1+n)/(2+n)
+    score = strength(n)
     threshold,key = threshold(kind,origin,destination)
-    allowed = admit(strength,threshold,key,opened)
-    decisions.append(Jump(kind,origin,destination,n,strength,threshold,allowed,key,node,
-                          allowed and strength<threshold))
+    allowed = admit(score,threshold,key,opened)
+    if not isinstance(destination,str):
+        destination = " + ".join(destination)
+    decisions.append(Jump(kind,origin,destination,n,score,threshold,allowed,key,node,
+                          allowed and score<threshold))
     return allowed
 
 

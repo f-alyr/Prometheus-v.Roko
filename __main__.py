@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from .associative import AssociativeEngine
+from .associative import Answer, AssociativeEngine
 
 
 def lesson(engine, text, source):
@@ -15,21 +15,30 @@ def lesson(engine, text, source):
     return engine.observe(text,source)
 
 
+def initiative(engine, options):
+    if not options["jumps"]:
+        return Answer("disabled")
+    return engine.initiative(budget=options["budget"])
+
+
 def print_answer(answer):
     if answer.text:
         if answer.attention and answer.trial:
             print(f"[exploración {answer.trial}] ¿{answer.text}?")
         else:
             print(f"[{answer.state}] {answer.text}")
-    else:
+    if answer.question:
+        print(f"¿{answer.question.text}?")
+    elif not answer.text:
         print(f"[{answer.state}]")
         for gap in answer.gaps[:3]:
             print(f"¿{gap}?")
 
 
-def dialogue(engine,budget,options):
-    print("Enseña con pregunta => respuesta. /sueño consolida. /salir termina.")
-    previous = None
+def dialogue(engine,budget,options,previous=None):
+    print("Enseña con pregunta => respuesta. /sueño consolida. /iniciativa busca una pregunta. /salir termina.")
+    if previous and previous.question:
+        print_answer(previous)
     while True:
         try:
             text = input().strip()
@@ -42,8 +51,16 @@ def dialogue(engine,budget,options):
         try:
             if text.startswith("/resultado ") and previous and previous.trial:
                 print(engine.resolve(previous.trial,text.partition(" ")[2]))
-            elif text=="/sueño":
-                print(engine.sleep(budget))
+            elif text in ("/sueño", "/iniciativa"):
+                if text=="/sueño":
+                    result = engine.sleep(budget)
+                    print(result)
+                    if result["state"]!="ready":
+                        continue
+                candidate = initiative(engine,options)
+                if candidate.question or text=="/iniciativa" or candidate.state=="budget":
+                    previous = candidate
+                    print_answer(previous)
             elif text=="/ruta":
                 print(json.dumps(asdict(previous) if previous else {},ensure_ascii=False))
             elif "=>" not in text and ("?" in text or text.startswith("¿")):
@@ -73,13 +90,15 @@ def main():
     parser.add_argument("--retract")
     parser.add_argument("--sleep",action="store_true")
     parser.add_argument("--inspect",action="store_true")
+    parser.add_argument("--initiative", action="store_true",
+                        help="Busca una pregunta en la memoria consolidada")
     parser.add_argument("--ask")
     parser.add_argument("--given",action="append",default=[])
     parser.add_argument("--dialogue",action="store_true")
     parser.add_argument("--budget",type=int,default=50000)
     parser.add_argument("--query-budget",type=int,default=512)
     args = parser.parse_args()
-    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.ask,args.dialogue)):
+    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.ask,args.initiative,args.dialogue)):
         parser.print_help()
         return
     with AssociativeEngine(args.db,args.context) as engine:
@@ -91,15 +110,21 @@ def main():
             print(engine.retract(args.retract))
         if args.learn:
             engine.educate(args.learn.read_text(encoding="utf-8-sig"),args.source or args.learn.name)
+        opening = None
         if args.sleep:
-            print(engine.sleep(args.budget))
+            result = engine.sleep(args.budget)
+            print(result)
+            if args.dialogue and not args.initiative and result["state"]=="ready":
+                opening = initiative(engine,options)
         if args.inspect:
             print(json.dumps(engine.inspect(),ensure_ascii=False,indent=2))
+        if args.initiative:
+            print(json.dumps(asdict(initiative(engine,options)),ensure_ascii=False,indent=2))
         if args.ask:
             print(json.dumps(asdict(engine.ask(args.ask,**options)),
                              ensure_ascii=False,indent=2))
         if args.dialogue:
-            dialogue(engine,args.budget,options)
+            dialogue(engine,args.budget,options,opening)
 
 
 if __name__=="__main__":

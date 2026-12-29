@@ -4,6 +4,59 @@ El motor aprende marcos y composiciones en SQLite. El usuario puede revisar
 cada salto y corregir una predicción sin penalizar otras operaciones.
 El motor de conversación con reglas manuales sigue bajo --legacy.
 
+## Iniciativa y transferencia entre dominios
+
+Desde la raíz del repositorio, con el paquete instalado, se puede probar en
+una sesión temporal. El ejemplo no toca la base de datos de trabajo.
+
+```powershell
+py -3.12 -m micro_cognitive_engine --db ":memory:" --learn examples/iniciativa.txt --sleep --dialogue
+```
+
+El motor pregunta «¿qué instrumento aprende mirta?». Usa `/ruta` para
+inspeccionar las operaciones, los episodios y las predicciones que distinguiría
+la pregunta. Para responder, escribe una observación completa, por ejemplo
+«Mirta aprende a tocar el oboe.», y ejecuta `/sueño`. En una sesión nueva
+prueba con «Mirta aprende a tocar el piano.» para refutar la analogía.
+El motor todavía necesita el marco aprendido para interpretar la respuesta.
+El archivo de enseñanza contiene la pregunta de otras personas, nunca la
+pregunta ni la respuesta del caso de Mirta.
+
+Durante el sueño, las relaciones de cada composición y de parejas anidadas se
+sustituyen por posiciones. Las repeticiones de una misma relación conservan su
+posición. El umbral de asociación existente exige al menos dos grupos de
+operaciones con relaciones y registros independientes. El esquema resultante es
+una metarrepresentación limitada a estas formas. Se puede revisar en
+`--inspect`, bajo `schemas` y `transfers`. Si `schemas_ready` es falso, el
+presupuesto de sueño no alcanzó. Las memorias anteriores se amplían al dormir.
+
+Al faltar una conclusión ordinaria, una operación local con un ejemplo
+completo y sin contraejemplo puede aprovechar ese esquema. El resultado es una
+hipótesis con procedencia. Una estructura muy general puede producir analogías
+erróneas. La prueba de una analogía sigue dependiendo de observaciones nuevas.
+La lógica de comparación está programada. Los marcos lingüísticos y los
+ejemplos que sustentan las operaciones proceden de la enseñanza.
+
+En diálogo, una consolidación nueva puede abrir una pregunta. `/iniciativa`
+permite repetir la búsqueda. Fuera del diálogo, `--initiative` devuelve JSON.
+La API `engine.initiative()` examina la memoria consolidada del contexto
+seleccionado sin escribir en ella. No hay un proceso autónomo en segundo plano.
+`engine.ask(...)` puede adjuntar una pregunta sobre una premisa ausente o un
+caso que distinga hipótesis rivales. La traza queda en `answer.question` y
+`answer.provenance`. La opción `--no-jumps` desactiva la transferencia.
+
+### Controles reproducibles
+
+`py -3.12 -m micro_cognitive_engine.examples.compare_initiative` genera 50
+variantes por condición con etiquetas aleatorias. Con dos dominios fuente y
+una cadena local conectada, el motor preguntó por el dato previsto y aplicó
+la relación a otro ejemplo tras confirmación en 50/50 casos. Cuando se cambió
+solo la respuesta externa, las mismas 50 predicciones iniciales fueron erróneas
+y las 50 transferencias se retiraron tras consolidar la contradicción.
+Con una sola fuente o una cadena desconectada no inició preguntas en 100/100
+controles. Estas variantes evalúan un patrón estructural concreto.
+
+
 ## Atención y recuperación con --record
 
 La [auditoría del prototipo](HISTORY_MCE.md) distingue el respaldo original de

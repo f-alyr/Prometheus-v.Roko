@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import asdict, dataclass, replace
-from . import trajectory as tr
+from . import abstraction as ab, trajectory as tr
 import json
 from pathlib import Path
 import re
@@ -51,6 +51,8 @@ class Answer:
     decisions: tuple[tr.Jump, ...] = ()
     trial: int | None = None
     attention: tuple[tr.Focus, ...] = ()
+    question: ab.Question | None = None  # What the engine would ask next.
+    provenance: tuple[dict, ...] = ()  # Transferred operations used by the proof.
 
 
 def bind(pattern: str, row: tuple[str, ...]):
@@ -125,8 +127,11 @@ def extract(rows, relations, meter):
     return graph
 
 
-def compose(graph,meter):
-    """Induce partial operation equalities from triangles. A counterexample vetoes."""
+def compose(graph,meter,partial=None):
+    """Induce partial operation equalities from triangles. A counterexample vetoes.
+
+    Unrefuted equalities with too few witnesses are appended to `partial`.
+    """
     witnesses = defaultdict(list)
     rejected = set()
     for a,edges in graph.items():
@@ -150,8 +155,15 @@ def compose(graph,meter):
     rules = []
     for key,rows in sorted(witnesses.items()):
         meter.take(len(rows))
-        if key not in rejected and min(len({w[i] for w in rows}) for i in range(3))>=2:
+        if key in rejected:
+            continue
+        if min(len({w[i] for w in rows}) for i in range(3))>=2:
             rules.append([*key,rows])
+        elif partial is not None:
+            # One record read under two relations is not a triangle.
+            rows = [w for w in rows if len(set(w[3:]))==3]
+            if rows:
+                partial.append([*key,rows])
     return rules
 
 
@@ -250,9 +262,10 @@ class AssociativeEngine:
         try:
             with self.db:
                 self.db.execute("BEGIN IMMEDIATE")
-                rev,old,paths = self.db.execute("""SELECT revision,json_extract(model,'$.version'),
-                    json_type(model,'$.divergences') FROM m8_state WHERE ctx=?""",(self.ctx,)).fetchone()
-                if old == 9 and paths:
+                rev,old,paths,schemas = self.db.execute("""SELECT revision,
+                    json_extract(model,'$.version'),json_type(model,'$.divergences'),
+                    json_type(model,'$.schemas') FROM m8_state WHERE ctx=?""",(self.ctx,)).fetchone()
+                if old == 9 and paths and schemas:
                     return dict(state="current",cost=0,revision=rev)
                 rows = []
                 for row in self.db.execute("SELECT id,q,a FROM m8_memory WHERE ctx=? ORDER BY id",
@@ -262,7 +275,8 @@ class AssociativeEngine:
                 patterns = frames(rows,meter)
                 relations = sorted({r for _,r in patterns})
                 graph = extract(rows,relations,meter)
-                rules = compose(graph,meter)
+                partial = []
+                rules = compose(graph,meter,partial)
                 # A rule is itself an operation. Record higher-order expansion opportunities.
                 meta = []
                 for i,(goal,left,right,outer_rows) in enumerate(rules):
@@ -284,12 +298,18 @@ class AssociativeEngine:
                     model["divergences"] = tr.divergences(graph,meter)
                 except Exhausted:
                     pass  # They only guide attention, so a later sleep can add them.
+                try:
+                    model["schemas"],model["transfers"] = ab.induce(rules,partial,model["plans"],meter)
+                except Exhausted:
+                    pass  # The basic model works without them.
                 self._cache = None
                 self.db.execute("UPDATE m8_state SET model=? WHERE ctx=?",
                                 (json.dumps(model,ensure_ascii=False),self.ctx))
                 return dict(state="ready",revision=rev,cost=meter.used,frames=len(patterns),
                             rules=len(rules),meta=len(meta),plans=len(model["plans"]),
-                            projections=len(model["projections"]), paths_ready="divergences" in model)
+                            projections=len(model["projections"]), paths_ready="divergences" in model,
+                            schemas=len(model.get("schemas",())),
+                            transfers=len(model.get("transfers",())),schemas_ready="schemas" in model)
         except Exhausted:
             return dict(state="budget",cost=meter.used)
 
@@ -312,6 +332,30 @@ class AssociativeEngine:
 
     def resolve(self, trial: int, actual: str, rho: float = 1.0):
         return tr.resolve(self.db,self.ctx,trial,norm(actual),rho)
+
+    def initiative(self, budget: int = 512) -> Answer:
+        """Propose, unprompted, the question that best tests a transferred operation.
+
+        Read-only: neither the question nor its predictions are stored. Only an answer
+        taught by the user, followed by sleep, can confirm or refute the operation.
+        """
+        if not 1<=budget<=100000:
+            raise ValueError("Límites de consulta inválidos")
+        meter = Meter(budget)
+        try:
+            with self.db:
+                self.db.execute("BEGIN")
+                model = self._load(meter)
+                if not model.get("transfers"):
+                    return Answer("unknown",cost=meter.used)
+                meter.take(len(model["patterns"]))
+                prompts = {}
+                for form,role in model["patterns"]:
+                    prompts.setdefault(role,form)
+                question = ab.probe(model,prompts,meter)
+                return Answer("question" if question else "unknown",cost=meter.used,question=question)
+        except Exhausted:
+            return Answer("budget",cost=meter.used)
 
     def ask(self, question: str, *, context=(), budget: int = 512, depth: int = 4,
             analogy: bool = True, meta: bool = True, inquiry: bool = True,
@@ -369,6 +413,9 @@ class AssociativeEngine:
                 opened = None
                 plans = {(i,j,side):n for i,j,side,n in model.get("plans",())}
                 meter.take(len(plans))
+                borrowed = defaultdict(list)  # Transferred operations, if ordinary search fails.
+                missing = {}
+                divergent = {}
 
                 def search(node,role,remaining,seen,parent=None):
                     meter.take()
@@ -406,6 +453,22 @@ class AssociativeEngine:
                         return {}
                     result = alternatives
                     branch = seen | {(node,role)}
+
+                    def combine(kind,index,ref,left,right,jump_id):
+                        mids = search(node,left,remaining-1,branch,(index,0))
+                        if kind=="schema" and not mids:
+                            missing.setdefault((node,left),(0.,ref))
+                        for mid,p1 in mids.items():
+                            if mid==node:
+                                continue
+                            ends = search(mid,right,remaining-1,branch,(index,1))
+                            if kind=="schema" and not ends:
+                                missing[mid,right] = .5,ref  # One of its two steps is known.
+                            for end,p2 in ends.items():
+                                if end in (node,mid):
+                                    continue
+                                result[end] = (kind,ref,p1,p2,jump_id)
+
                     indices = (model["index"].get(role,()) if indexed and "index" in model
                                else range(len(model["rules"])))
                     for index in indices:
@@ -423,16 +486,23 @@ class AssociativeEngine:
                                                  target,plans[key],threshold,node,opened):
                                     continue
                                 jump_id = len(decisions)-1
-                        mids = search(node,left,remaining-1,branch,(index,0))
-                        for mid,p1 in mids.items():
-                            if mid==node:
-                                continue
-                            for end,p2 in search(mid,right,remaining-1,branch,(index,1)).items():
-                                if end in (node,mid):
-                                    continue
-                                result[end] = ("compose",index,p1,p2,jump_id)
+                        combine("compose",index,index,left,right,jump_id)
+                    for k in borrowed.get(role,()):
+                        meter.take()
+                        index = len(model["rules"])+k
+                        # Nested use needs a schema that nests it in the same place.
+                        if parent is not None and (parent[0],index,parent[1]) not in joins:
+                            continue
+                        item = model["transfers"][k]
+                        _,left,right = item["rule"]
+                        if tr.accept(decisions,"schema",role,[left,right],item["support"],
+                                     threshold,node,opened):
+                            combine("schema",index,k,left,right,len(decisions)-1)
                     if len(result)>1:
                         conflicts.add((node,role))
+                        used = set().union(*map(ab.borrowed,result.values()))
+                        if used:
+                            divergent.setdefault((node,role),(tuple(result),used))
                     return result
 
                 def conclude():
@@ -445,6 +515,32 @@ class AssociativeEngine:
                                 found[sentence] = proof
                     return found
 
+                def inquire(answer):
+                    """Attach the question that would settle a transferred operation."""
+                    if not inquiry or not borrowed:
+                        return answer
+                    try:
+                        found = None
+                        if answer.state=="conflict":
+                            # Contradictory observations are not a choice between analogies.
+                            if divergent and conflicts<=divergent.keys():
+                                inner = [key for key in divergent if key not in matches]
+                                if inner:
+                                    ends,used = divergent[inner[0]]
+                                    found = ab.compose_question(model,prompts,inner[0],"divergence",
+                                                                ends,used,meter)
+                                else:  # Repeating the user's question would not help.
+                                    found = ab.probe(model,prompts,meter,{role for _,role in divergent})
+                        else:
+                            key = ab.choose({key:score for key,(score,_) in missing.items()
+                                             if key not in matches},meter)
+                            if key:
+                                found = ab.compose_question(model,prompts,key,"gap",(),
+                                                            {missing[key][1]},meter)
+                        return replace(answer,question=found,cost=meter.used)
+                    except Exhausted:
+                        return replace(answer,cost=meter.used)
+
                 def store(answer,keys):
                     trace = json.dumps(dict(asdict(answer),credit=list(keys)),ensure_ascii=False)
                     trial = self.db.execute("""INSERT INTO m9_trial(ctx,scene,question,prediction,trace)
@@ -453,11 +549,23 @@ class AssociativeEngine:
 
                 goal = ""
                 conclusions = conclude()
+                if (not conclusions and not conflicts and jumps and analogy and not strict
+                        and model.get("transfers")):
+                    plain = Answer("unknown",gaps=tuple(sorted(gaps)),decisions=tuple(decisions))
+                    try:
+                        for k,item in enumerate(model["transfers"]):
+                            meter.take(1+len(item["joins"]))
+                            borrowed[item["rule"][0]].append(k)
+                            joins.update(map(tuple,item["joins"]))
+                        decisions.clear()
+                        conclusions = conclude()
+                    except Exhausted:
+                        return replace(plain,cost=meter.used)
                 if conflicts or len(conclusions)>1:
-                    return Answer("conflict",cost=meter.used,decisions=tuple(decisions))
+                    return inquire(Answer("conflict",cost=meter.used,decisions=tuple(decisions)))
                 if not conclusions:
-                    answer = Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used,
-                                    decisions=tuple(decisions))
+                    answer = inquire(Answer("unknown",gaps=tuple(sorted(gaps)),cost=meter.used,
+                                            decisions=tuple(decisions)))
                     if not record or acceptance is not None:
                         return answer
                     inhibited = [d for d in decisions if tr.NEUTRAL <= d.score < d.threshold]
@@ -492,8 +600,9 @@ class AssociativeEngine:
                             elif conclusions:
                                 sentence,proof = next(iter(conclusions.items()))
                                 if tr.credit(proof,decisions)=={opened} and (not literal or sentence in literal):
+                                    source = ab.explain(model,ab.borrowed(proof),meter)
                                     answer = store(Answer("hypothesis",sentence,proof,cost=meter.used,
-                                        decisions=traced(),attention=focus),{opened})
+                                        decisions=traced(),attention=focus,provenance=source),{opened})
                             tr.spend(self.db,self.ctx,opened,answer.trial)
                         return replace(answer,cost=meter.used,attention=focus)
                     except Exhausted:
@@ -505,7 +614,9 @@ class AssociativeEngine:
                 if literal and sentence not in literal:
                     return Answer("conflict",cost=meter.used)
                 state = "observed" if proof[0]=="fact" else "hypothesis"
-                answer = Answer(state,sentence,proof,cost=meter.used,decisions=tuple(decisions))
+                source = ab.explain(model,ab.borrowed(proof),meter)
+                answer = Answer(state,sentence,proof,cost=meter.used,decisions=tuple(decisions),
+                                provenance=source)
                 keys = tr.credit(proof,decisions) if record else set()
                 if len(keys)==1:
                     answer = store(answer,keys)

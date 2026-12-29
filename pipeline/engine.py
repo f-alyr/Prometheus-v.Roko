@@ -52,6 +52,7 @@ class MicroCognitiveEngine:
         self.memory = SQLiteMemoryStore(db_path)
         self.reasoner = self.memory.reasoner
         self.skills = self.reasoner.skills
+        self.language = self.reasoner.language
         self.last_metrics: EngineMetrics | None = None
         self.pattern_recognition = PatternRecognitionOperator()
         self.cognitive_recognition = CognitiveRecognitionOperator()
@@ -73,6 +74,7 @@ class MicroCognitiveEngine:
             self.memory.save_objects(batch, classify=True)
             processed.extend(batch)
 
+        self.language.reconcile(processed)
         self._record_metrics(
             operation="assimilate",
             started=started,
@@ -93,6 +95,16 @@ class MicroCognitiveEngine:
             result = self.predict(*match.groups(), budget=budget, focus=focus, regulate=regulate)
             self._record_metrics("ask", started, result.inspected, 0)
             return result.render()
+        from micro_cognitive_engine.memory.language import QUESTION, STOP
+        query = QUESTION.fullmatch(label(question))
+        if query and query[1] not in STOP and query[1] != "tiene":
+            role, subject = query.groups()
+            reading = self.language.read(subject, role, budget)
+            if reading.status == "sin evidencia" and not reading.sources:
+                reading = self.language.forecast(subject, role, budget, max_risk=.5 if regulate else 1)
+            if reading.status != "sin evidencia" or reading.sources or self.language.recognizes(role):
+                self._record_metrics("ask", started, reading.inspected, 0)
+                return reading.render()
         question_objects = InputOperator(source="question").run(question)
         question_objects = [self.pattern_recognition.run(value) for value in question_objects]
         question_objects = self.cognitive_recognition.run(question_objects)

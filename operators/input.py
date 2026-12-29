@@ -32,6 +32,12 @@ class InputOperator:
                     "chunk_index": index,
                     "char_start": chunk.char_start,
                     "char_end": chunk.char_end,
+                    **({"continued_start": True} if index and
+                       chunk.char_start - chunks[index-1].char_end < 2 and
+                       not chunks[index-1].raw_text.endswith((".", ";", "!", "?")) else {}),
+                    **({"continued_end": True} if index+1 < len(chunks) and
+                       chunks[index+1].char_start - chunk.char_end < 2 and
+                       not chunk.raw_text.endswith((".", ";", "!", "?")) else {}),
                 },
             )
             for index, chunk in enumerate(chunks)

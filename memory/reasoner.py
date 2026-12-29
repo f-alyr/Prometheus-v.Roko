@@ -61,6 +61,8 @@ class Reasoner:
         from .skills import Skills
         self.db = connection
         self.skills = Skills(connection)
+        from .language import Language
+        self.language = Language(connection)
         self.cache: OrderedDict[tuple, Prediction] = OrderedDict()
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS mc_state (
@@ -91,6 +93,7 @@ class Reasoner:
     def index(self, objects: list[CognitiveObject]) -> None:
         """Participates in the same transaction as the original objects."""
         self.skills.index(objects)
+        self.language.index(objects)
         before = self.db.total_changes
         for obj in objects:
             for sentence in re.split(r"[.\n;]+", obj.raw_text):
@@ -112,7 +115,8 @@ class Reasoner:
             count = self.db.execute("DELETE FROM mc_fact WHERE source=?", (source,)).rowcount
             if count:
                 self._changed()
-            return count + self.skills.retract(source)
+            removed = self.db.execute("DELETE FROM nl_fact WHERE source=?", (source,)).rowcount
+            return count + self.skills.retract(source) + removed
 
     def predict(self, a: str, b: str, *, depth: int = 3, budget: int = 64,
                 focus: str = "", record: bool = False, cold: bool = False,

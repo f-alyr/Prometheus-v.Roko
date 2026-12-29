@@ -5,6 +5,9 @@ Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
 Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
 es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
 
+La versión 0.4 aprende composiciones de relaciones desde frases españolas.
+[Sesión de ejemplo, simulación, límites y medición de consumo](LANGUAGE.md).
+
 La versión 0.3 añade conceptos por rasgos compartidos, transferencia de
 procedimientos y selección bajo presupuesto. [Ejemplo y resultados](PROCEDURES.md).
 

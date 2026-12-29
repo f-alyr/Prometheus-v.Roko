@@ -57,6 +57,15 @@ class Skills:
                 DELETE FROM skill_route WHERE task=OLD.task AND route=OLD.route AND support=0;
             END;
             CREATE INDEX IF NOT EXISTS skill_demo_source ON skill_demo(source);
+            CREATE TABLE IF NOT EXISTS skill_witness(
+                task TEXT, route TEXT, start TEXT, source TEXT, PRIMARY KEY(task,route,start,source));
+            CREATE INDEX IF NOT EXISTS witness_source ON skill_witness(source);
+            CREATE TRIGGER IF NOT EXISTS witness_drop AFTER DELETE ON skill_demo BEGIN
+                DELETE FROM skill_witness WHERE task=OLD.task AND route=OLD.route AND start=OLD.start;
+            END;
+            INSERT OR IGNORE INTO skill_witness SELECT d.task,d.route,d.start,d.source
+                FROM skill_demo d WHERE NOT EXISTS (SELECT 1 FROM skill_witness w
+                    WHERE w.task=d.task AND w.route=d.route AND w.start=d.start);
             CREATE TABLE IF NOT EXISTS skill_guard(
                 a TEXT, role TEXT, task TEXT, route TEXT, start TEXT,
                 PRIMARY KEY(a,role,task,route,start));
@@ -102,7 +111,13 @@ class Skills:
             if not self.db.execute("SELECT 1 FROM skill_edge WHERE a=? AND role=? AND b=? LIMIT 1",
                                    (a,role,b)).fetchone():
                 self._invalidate(a, role)
-        self.db.execute("DELETE FROM skill_demo WHERE source=?", (source,))
+        witnesses = self.db.execute("SELECT task,route,start FROM skill_witness WHERE source=?",
+                                    (source,)).fetchall()
+        self.db.execute("DELETE FROM skill_witness WHERE source=?", (source,))
+        for key in witnesses:
+            if not self.db.execute("SELECT 1 FROM skill_witness WHERE task=? AND route=? AND start=?",
+                                   tuple(key)).fetchone():
+                self.db.execute("DELETE FROM skill_demo WHERE task=? AND route=? AND start=?", tuple(key))
         return len(triples)
 
     def concepts(self, limit: int = 4096, *, probe: str = "") -> list[Concept]:
@@ -164,6 +179,8 @@ class Skills:
                         added = self.db.execute(
                             "INSERT OR IGNORE INTO skill_demo VALUES(?,?,?,?,?)",
                             (task, key, start, goal, source)).rowcount
+                        self.db.execute("INSERT OR IGNORE INTO skill_witness VALUES(?,?,?,?)",
+                                        (task,key,start,source))
                         if added:
                             self.db.executemany("INSERT INTO skill_guard VALUES(?,?,?,?,?)",
                                 [(a, r, task, key, start) for a, r in zip(nodes, steps)])

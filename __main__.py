@@ -17,6 +17,13 @@ def main() -> None:
     actions.add_argument("--resolve", nargs=2, metavar=("ID", "si|no|ausente"))
     actions.add_argument("--trials", action="store_true")
     actions.add_argument("--retract", help="Retirar fuente de ambos grafos")
+    actions.add_argument("--forecast", nargs=2, metavar=("SUJETO","RELACION"))
+    actions.add_argument("--feedback", nargs=2, metavar=("ENSAYO","RESULTADO"))
+    actions.add_argument("--hierarchy", action="store_true")
+    actions.add_argument("--retire", type=int, metavar="EDAD")
+    parser.add_argument("--assume", nargs=3, metavar=("SUJETO","RELACION","OBJETO"))
+    parser.add_argument("--max-risk", type=float, default=1)
+    parser.add_argument("--apply", action="store_true")
     actions.add_argument("--concepts", action="store_true")
     actions.add_argument("--teach", nargs=3, metavar=("TAREA", "INICIO", "META"))
     actions.add_argument("--solve", nargs=2, metavar=("TAREA", "INICIO"))
@@ -31,17 +38,35 @@ def main() -> None:
     parser.add_argument("--rho", type=float, default=1)
     args = parser.parse_args()
     if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
-                args.concepts,args.teach,args.solve,args.observe)):
+                args.concepts,args.teach,args.solve,args.observe,
+                args.forecast,args.feedback,args.hierarchy,args.retire)):
         parser.error("Selecciona una acción")
     if args.depth < 1 or args.budget < 1 or not 0 <= args.rho <= 1:
         parser.error("Límites positivos y rho entre 0 y 1")
+    if args.assume and not args.forecast:
+        parser.error("--assume requiere --forecast")
+    if args.apply and not args.retire:
+        parser.error("--apply requiere --retire")
     with MicroCognitiveEngine(db_path=args.db, max_depth=args.depth) as engine:
         if args.learn:
             data = args.learn.read_text(encoding="utf-8-sig")
             chunks = engine.assimilate(data, source=args.source or args.learn.name)
             print(f"Fragmentos asimilados: {len(chunks)}")
         try:
-            if args.concepts:
+            if args.forecast:
+                if args.assume:
+                    reading = engine.language.infer(*args.forecast, args.budget, assume=tuple(args.assume))
+                else:
+                    reading = engine.language.forecast(*args.forecast, args.budget,
+                                                       record=True, max_risk=args.max_risk)
+                print(json.dumps(asdict(reading), indent=2))
+            elif args.feedback:
+                print("Acierto:", engine.language.evaluate(int(args.feedback[0]), args.feedback[1]))
+            elif args.hierarchy:
+                print(json.dumps(engine.language.hierarchy(args.budget,args.depth), indent=2))
+            elif args.retire:
+                print(json.dumps(engine.language.retire(args.retire,args.budget,apply=args.apply)))
+            elif args.concepts:
                 concepts = engine.skills.concepts(args.budget, probe=args.probe)
                 print(json.dumps([asdict(c) for c in concepts], indent=2))
             elif args.teach:

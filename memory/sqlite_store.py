@@ -55,6 +55,8 @@ class SQLiteMemoryStore:
         self._connection = sqlite3.connect(self.database_path)
         self._connection.row_factory = sqlite3.Row
         self.initialize()
+        from .reasoner import Reasoner
+        self.reasoner = Reasoner(self._connection)
 
     def initialize(self) -> None:
         self._connection.execute(
@@ -78,12 +80,15 @@ class SQLiteMemoryStore:
             self._connection.commit()
         self._ensure_semantic_tables()
 
-    def save_objects(self, objects: list[CognitiveObject]) -> None:
+    def save_objects(self, objects: list[CognitiveObject], *, classify: bool = False) -> None:
         with self._connection:
             for value in objects:
                 self._save_object(value)
                 if value.cognitive_units:
                     self._save_units(value.cognitive_units)
+
+            if classify:
+                self.reasoner.index(objects)
 
     def save_units(self, units: tuple[CognitiveUnit, ...] | list[CognitiveUnit]) -> None:
         with self._connection:

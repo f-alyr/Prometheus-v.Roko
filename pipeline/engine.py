@@ -4,6 +4,7 @@ from pathlib import Path
 from time import perf_counter
 
 from micro_cognitive_engine.core.models import CognitiveObject, CognitiveResolution, CognitiveUnit
+from micro_cognitive_engine.memory.reasoner import QUERY, label, Prediction
 from micro_cognitive_engine.memory.sqlite_store import SQLiteMemoryStore
 from micro_cognitive_engine.operators import (
     AssociationOperator,
@@ -49,6 +50,7 @@ class MicroCognitiveEngine:
             )
         self.config = base_config
         self.memory = SQLiteMemoryStore(db_path)
+        self.reasoner = self.memory.reasoner
         self.last_metrics: EngineMetrics | None = None
         self.pattern_recognition = PatternRecognitionOperator()
         self.cognitive_recognition = CognitiveRecognitionOperator()
@@ -67,7 +69,7 @@ class MicroCognitiveEngine:
             batch = self.cognitive_recognition.run(batch)
             batch = AssociationOperator(memory=self.memory).run(batch)
             batch = self.interpretation.run(batch)
-            self.memory.save_objects(batch)
+            self.memory.save_objects(batch, classify=True)
             processed.extend(batch)
 
         self._record_metrics(
@@ -78,8 +80,18 @@ class MicroCognitiveEngine:
         )
         return processed
 
-    def ask(self, question: str) -> str:
+    def predict(self, subject: str, category: str, *, focus: str = "",
+                budget: int = 64, record: bool = False, regulate: bool = False) -> Prediction:
+        return self.reasoner.predict(subject, category, depth=self.config.max_depth,
+                                     focus=focus, budget=budget, record=record, regulate=regulate)
+
+    def ask(self, question: str, *, budget: int = 64, focus: str = "", regulate: bool = False) -> str:
         started = perf_counter()
+        match = QUERY.fullmatch(label(question))
+        if match and not match[1].startswith(("qué", "cómo", "cuál", "quién")):
+            result = self.predict(*match.groups(), budget=budget, focus=focus, regulate=regulate)
+            self._record_metrics("ask", started, result.inspected, 0)
+            return result.render()
         question_objects = InputOperator(source="question").run(question)
         question_objects = [self.pattern_recognition.run(value) for value in question_objects]
         question_objects = self.cognitive_recognition.run(question_objects)

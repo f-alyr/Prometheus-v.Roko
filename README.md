@@ -5,6 +5,9 @@ Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
 Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
 es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
 
+La versión 0.2 incorpora clasificación multietapa, predicciones registradas,
+corrección y abstención opcional. [Guía de uso y evaluación](ROUTES.md).
+
 ## Uso local con Python 3.12
 
 Desde la raíz del repositorio en PowerShell

@@ -1,243 +1,123 @@
-# Prometheus v.Roko · Micro Cognitive Engine
+# Prometheus 0.8.1 · Trayectorias asociativas
 
-Prototipo de inferencia textual asociativa para CPU con memoria SQLite.
-Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
-Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
-es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
+El punto de entrada predeterminado y la API AssociativeEngine usan un
+núcleo separado de las reglas lingüísticas de 0.7. El modelo empieza
+sin vocabulario. En esta versión experimental se pierde parte de la
+conversación inmediata de 0.7. El objetivo es medir cuánto puede
+aprender de ejemplos, sin recurrir a respuestas programadas por tema.
 
-La versión 0.7 incorpora memoria de diálogo, rectificaciones y lectura por
-lotes. [Prueba conversacional y evaluación a ciegas](CONVERSATION.md).
+## Enseñar en una memoria nueva
 
-La versión 0.6 explora unidades recurrentes, relaciones y preguntas de
-seguimiento. [Prueba de diálogo, evaluación y límites](DISCOVERY.md).
-
-La versión 0.5 aprende construcciones por pares de frases, aísla contextos
-y propone preguntas para distinguir candidatos. [Diálogo y ejemplos](SEMANTICS.md).
-
-La versión 0.4 aprende composiciones de relaciones desde frases españolas.
-[Sesión de ejemplo, simulación, límites y medición de consumo](LANGUAGE.md).
-
-La versión 0.3 añade conceptos por rasgos compartidos, transferencia de
-procedimientos y selección bajo presupuesto. [Ejemplo y resultados](PROCEDURES.md).
-
-La versión 0.2 incorpora clasificación multietapa, predicciones registradas,
-corrección y abstención opcional. [Guía de uso y evaluación](ROUTES.md).
-
-## Uso local con Python 3.12
-
-Desde la raíz del repositorio en PowerShell
+En la raíz del repositorio con Python 3.12, instala el paquete una vez.
 
 ```powershell
 py -3.12 -m pip install -e ".[dev]"
-'X se define como una unidad de conocimiento.' | Set-Content -Encoding utf8 ejemplo.txt
-py -3.12 -m micro_cognitive_engine --learn ejemplo.txt
-py -3.12 -m micro_cognitive_engine --ask "¿Qué es X?"
+py -3.12 -m micro_cognitive_engine --db taller.sqlite --learn examples/ensenanza.txt --dialogue
+```
+
+En el diálogo, escribe una línea por turno.
+
+```text
+Iris activa Sensor.
+Sensor libera Portal.
+¿Qué abre Iris?
+/sueño
+¿Qué abre Iris?
+/ruta
+/salir
+```
+
+Antes de consolidar se espera unknown. Después se espera hypothesis con
+«iris abre portal». La traza debe contener las observaciones de activación
+y liberación. El ejemplo enseña una convención local que podría ser falsa
+en otros dominios. Las seis lecciones están en [el archivo de enseñanza](examples/ensenanza.txt).
+Para enseñar otra relación escribe pares con la forma «pregunta => respuesta».
+Usa frases completas que repitan el término consultado y al menos dos pares
+con sujetos y resultados diferentes. Las preguntas se identifican con ? o ¿.
+
+Para probar sin guardar los datos de prueba usa otra base vacía.
+
+```powershell
+py -3.12 -m micro_cognitive_engine --db ensayo.sqlite --learn examples/ensenanza.txt --sleep --ask "¿Qué abre Iris?" --given "Iris activa Sensor."
+```
+
+El campo gaps debe incluir «qué libera sensor». Repite con otro argumento
+--given "Sensor libera Portal." para proporcionar la premisa solo durante
+esa consulta. --inspect muestra las reglas, referencias y operaciones.
+--context separa memorias dentro de SQLite. --retract FUENTE retira las
+experiencias de esa fuente. Una nueva experiencia o una retirada invalida
+el modelo consolidado del contexto. Ejecuta /sueño o --sleep para
+reconstruirlo. No hay sueño en segundo plano. Los ejemplos se almacenan
+en texto normalizado sin cifrado. Haz copias antes de retirar fuentes.
+
+## Qué se programa y qué se aprende
+
+- Los operadores programados segmentan palabras, comparan posiciones,
+  construyen marcos de dos huecos, buscan caminos, aplican límites y
+  distinguen observaciones, hipótesis y conflictos. No hay catálogo
+  lingüístico de personas, parentescos, verbos ni respuestas de prueba.
+- La inducción inicial requiere ejemplos alineados y huecos de una palabra.
+  La aplicación admite hasta cuatro palabras por hueco si el ajuste es
+  unívoco. Las frases sin pregunta sirven como evidencia cuando encajan
+  en un marco aprendido. No hay interpretación general de la negación,
+  el tiempo, las intenciones o los pronombres.
+- El sueño reconstruye aristas y busca dos caminos que unen los mismos
+  extremos. Una composición requiere diversidad de orígenes, intermedios
+  y destinos y se descarta ante contraejemplos funcionales. Las pruebas
+  conservan referencias. Las hipótesis no se escriben como hechos.
+- La metarrepresentación experimental registra qué operaciones compuestas
+  han participado en otras, en qué posición y con qué testigos. La búsqueda
+  utiliza ese registro como guarda recursiva. No equivale a una teoría
+  general de conceptos emergentes. El objetivo es poner a prueba las ideas
+  de los §§5, 11, 12, 14, 17, 23, 29 y 30 del MC.
+- La consulta conserva rutas y propone preguntas para huecos. La utilidad
+  de esas preguntas depende de que exista evidencia para completarlas.
+  El presupuesto cuenta trabajo lógico, incluido un cargo por cada 256
+  bytes del modelo. No representa tiempo real ni energía. Se conserva
+  un modelo en caché y un segundo sueño sin novedades tiene coste lógico
+  cero. El tamaño del corpus y la RAM disponible siguen siendo limitantes.
+
+## Evaluación reproducible
+
+```powershell
 py -3.12 -m pytest -q
-py -3.12 -m micro_cognitive_engine.examples.measure_search
+py -3.12 -m micro_cognitive_engine.examples.evaluate_associative
 ```
 
-La memoria persiste en `prometheus.sqlite` en el directorio actual.
-Usa `--db ruta.sqlite` para separar corpus. Cada ingestión agrega contenido.
-Los documentos se almacenan en texto claro.
+[Protocolo previo](PROTOCOL_08.md). El corte bd413e2 fija el generador y
+el primer núcleo. En 9dca5c0 se corrigió un falso conflicto al coincidir
+las respuestas de dos marcos. Se reutilizan las mismas pruebas, por lo
+que el segundo resultado es una repetición.
 
-## Coste de recuperación
+| Condición | Aciertos sobre 100 cadenas completas | Recuperadas tras pedir la premisa |
+|---|---:|---:|
+| Memoria literal antes de dormir | 0 | 0 |
+| Sueño | 100 | 100 |
+| Destinos permutados | 0 | 0 |
+| Transferencia apagada | 0 | 0 |
+| Preguntas apagadas | 100 | 0 |
+| Unión sin demostraciones, con guarda | 0 | 0 |
+| Misma unión sin guarda | 100 | 100 |
 
-La búsqueda ordena primero por Jaccard, índice de fragmento e identificador.
-Solo reconstruye la evidencia de los objetos seleccionados. En una ejecución
-local con SQLite en memoria, 64 candidatos sintéticos y 12 resultados,
-las sentencias SQL pasaron de 385 a 73 por búsqueda. En 500 repeticiones
-el tiempo medio de CPU pasó de 1,281 a 0,500 ms. El resultado depende del
-equipo. La medición cubre solo la búsqueda, excluye la ingestión y no mide
-energía ni precisión general.
+En cada condición se omitió además una premisa en 100 consultas. Todas
+se abstuvieron. El evaluador responde con el dato exacto si el motor pide
+el enlace ausente. Se usan cinco semillas y una misma topología sintética.
+En vigilia solo se permite memoria literal. La comparación mide el efecto
+de ejecutar la inducción, sin probar que el sueño sea mejor que la misma
+inducción en línea. La guarda perdió cobertura en todas las uniones nuevas.
+Falta contrastar su utilidad con uniones engañosas y con lenguaje libre.
+No hay una medición de julios.
 
-## Architecture
+## Compatibilidad
 
-The minimal flow is:
+La interfaz anterior sigue disponible con --legacy. Sus reglas manuales
+y tablas permanecen aparte. No hay migración automática porque los hechos
+de 0.7 pudieron ser generados por reglas específicas. La antigua API
+MicroCognitiveEngine continúa apuntando al motor de referencia.
+En las instrucciones antiguas añade --legacy después del módulo.
 
-```text
-Input
--> PatternRecognition
--> CognitiveRecognition
--> Association
--> Interpretation
--> Transformation
--> Response
+```powershell
+py -3.12 -m micro_cognitive_engine --legacy --dialogue
 ```
 
-The current implementation is intentionally small: it provides typed
-dataclasses, operator interfaces, SQLite persistence, and a working pipeline
-that enriches input text into cognitive objects.
-
-## Basic usage
-
-```python
-from micro_cognitive_engine import MicroCognitiveEngine
-
-engine = MicroCognitiveEngine(db_path="memory.sqlite")
-engine.assimilate(
-    "X se define como una unidad mínima de conocimiento procesable.",
-    source="example",
-)
-answer = engine.ask("¿Qué es X?")
-print(answer)
-engine.close()
-```
-
-For bounded retrieval and lightweight runtime metrics:
-
-```python
-from micro_cognitive_engine import EngineConfig, MicroCognitiveEngine
-
-config = EngineConfig(
-    max_chunk_chars=800,
-    max_retrieved_chunks=8,
-    max_assimilation_batch_size=32,
-    similar_candidate_limit=64,
-)
-
-engine = MicroCognitiveEngine(db_path="memory.sqlite", config=config)
-engine.assimilate(document_text, source="example")
-print(engine.last_metrics)
-print(engine.ask("¿Qué es X?"))
-print(engine.last_metrics)
-engine.close()
-```
-
-`assimilate()` runs:
-
-```text
-InputOperator
--> PatternRecognitionOperator
--> CognitiveRecognitionOperator
--> AssociationOperator
--> InterpretationOperator
--> SQLiteMemoryStore
-```
-
-`ask()` runs:
-
-```text
-InputOperator on question
--> PatternRecognitionOperator
--> CognitiveRecognitionOperator
--> InterpretationOperator
--> retrieve relevant memory
--> AssociationOperator
--> TransformationOperator
--> ResponseOperator
-```
-
-The central model is `CognitiveObject`, a minimal processable knowledge unit.
-`InputOperator` converts a raw string document into initial
-`list[CognitiveObject]` chunks. After input creation, operators receive
-`CognitiveObject` instances, and batch-aware operators can receive
-`list[CognitiveObject]`. They return enriched objects with raw and normalized
-text, patterns, associations, interpretations, transformations, response hints,
-confidence, weight, and metadata.
-
-`InputOperator` chunks by paragraph first, then by configurable maximum length.
-Each generated object preserves the original chunk text in `raw_text`, stores a
-space-normalized version in `normalized_text`, and records `source`,
-`chunk_index`, `char_start`, and `char_end` in metadata.
-
-`CognitiveRecognitionOperator` sits between pattern recognition and association.
-It promotes surface patterns into higher-resolution `CognitiveUnit` objects:
-`term`, `concept`, `idea`, and `proposition`. Units carry activation weight,
-semantic weight, plasticity, evidence, associations, and metadata.
-
-Auxiliary models include:
-
-- `Pattern`
-- `Association`
-- `Interpretation`
-- `Transformation`
-- `ResponsePlan`
-- `CognitiveUnit`
-- `CognitiveResolution`
-- `SemanticNeighborhood`
-- `SemanticCalibration`
-
-All core models support `to_dict()` and `to_json()` serialization.
-
-`AssociationOperator` connects one or more `CognitiveObject` instances using
-simple keyword extraction, Jaccard similarity, co-occurrence, detected pattern
-types, and shared candidate concepts. Associations use `source_id`,
-`target_id`, `relation_type`, `weight`, and `evidence`.
-
-`InterpretationOperator` assigns functional meaning to one or more objects. It
-labels objects as `definition`, `evidence`, `claim`, `question`, `instruction`,
-`contrast`, `cause_effect`, or `unknown`. Interpretations use `label`,
-`meaning`, `confidence`, `evidence`, and `activated_patterns`.
-
-`TransformationOperator` builds response plans from a user question and
-retrieved memory objects. It composes deterministic transformations such as
-`document_to_concept_map`, `question_to_intent`, `evidence_to_claim`,
-`related_objects_to_answer_plan`, `contrast_to_comparison`, and
-`cause_effect_to_explanation`. `ResponsePlan` includes `intent`, `thesis`,
-`supporting_objects`, `relations_used`, `uncertainty`, `answer_strategy`, and
-`missing_information`. Composition is bounded by `max_depth`.
-
-`ResponseOperator` renders a `ResponsePlan` into text. It does not search
-memory or add reasoning; it only expresses the plan using supported formats:
-`conceptual_answer`, `relational_answer`, `summary`, `comparison`, and
-`unknown_answer`. It cites internal evidence by `chunk_index`, reports
-uncertainty, and refuses to answer when no supporting object is available.
-
-`SQLiteMemoryStore` persists complete cognitive objects and their enrichments:
-patterns, cognitive units, associations, interpretations, transformations, and
-response plans.
-It performs an automatic initial SQLite migration and exposes `save_objects`,
-`get_object`, `search_by_keyword`, `search_related`, `search_similar_text`, and
-`list_objects`. Search and listing methods accept limits so callers can avoid
-loading the full memory into RAM.
-
-The semantic memory layer also stores `cognitive_units`,
-`semantic_neighborhoods`, and `semantic_calibrations`. Recalibration reinforces
-co-occurring units, marks contrastive tension, and strengthens causal context.
-
-## Install
-
-```bash
-cd micro_cognitive_engine
-python -m pip install -e ".[dev]"
-```
-
-## Run tests
-
-```bash
-python -m pytest
-```
-
-## Run example
-
-```bash
-python examples/demo.py
-```
-
-## Run benchmark
-
-```bash
-python examples/benchmark.py
-```
-
-## Project layout
-
-```text
-micro_cognitive_engine/
-  core/
-  operators/
-  memory/
-  pipeline/
-  examples/
-  tests/
-```
-
-## Design notes
-
-- `dataclasses` are used for cognitive objects.
-- SQLite stores observations and lightweight associations.
-- Operators are small classes with explicit typed `CognitiveObject` methods.
-- The pipeline is deterministic and dependency-free.
-- `EngineConfig` bounds retrieved chunks and batch sizes for lower memory use.
-- `MicroCognitiveEngine.last_metrics` records elapsed time and approximate
-  object counts for the latest operation.
+[Documentación histórica de 0.7](LEGACY.md)

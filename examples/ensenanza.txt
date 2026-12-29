@@ -1,0 +1,6 @@
+¿Qué activa Alba? => Alba activa Faro.
+¿Qué libera Faro? => Faro libera Nube.
+¿Qué abre Alba? => Alba abre Nube.
+¿Qué activa Bruno? => Bruno activa Motor.
+¿Qué libera Motor? => Motor libera Puerta.
+¿Qué abre Bruno? => Bruno abre Puerta.

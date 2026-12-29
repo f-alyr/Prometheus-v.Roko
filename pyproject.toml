@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "micro-cognitive-engine"
+version = "0.1.0"
+description = "Ultra-light textual inference engine with minimal cognitive operators."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "micro_cognitive_engine contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = [
+  "micro_cognitive_engine",
+  "micro_cognitive_engine.core",
+  "micro_cognitive_engine.operators",
+  "micro_cognitive_engine.memory",
+  "micro_cognitive_engine.pipeline",
+  "micro_cognitive_engine.examples",
+]
+
+[tool.setuptools.package-dir]
+micro_cognitive_engine = "."
+"micro_cognitive_engine.core" = "core"
+"micro_cognitive_engine.operators" = "operators"
+"micro_cognitive_engine.memory" = "memory"
+"micro_cognitive_engine.pipeline" = "pipeline"
+"micro_cognitive_engine.examples" = "examples"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".."]

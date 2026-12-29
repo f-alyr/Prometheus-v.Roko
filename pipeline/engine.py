@@ -57,6 +57,8 @@ class MicroCognitiveEngine:
         self.skills = self.reasoner.skills
         self.language = self.reasoner.language
         self.semantics = self.language.semantics
+        from micro_cognitive_engine.memory.discovery import Discovery
+        self.discovery = Discovery(self.language.db)
         self.last_metrics: EngineMetrics | None = None
         self.pattern_recognition = PatternRecognitionOperator()
         self.cognitive_recognition = CognitiveRecognitionOperator()

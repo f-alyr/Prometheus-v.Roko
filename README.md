@@ -5,6 +5,9 @@ Extrae patrones y relaciones de documentos y responde con fragmentos de apoyo.
 Usa reglas y similitud léxica. Puede fallar con paráfrasis y la incertidumbre
 es heurística. Sin servicios externos ni dependencias de ejecución adicionales.
 
+La versión 0.6 explora unidades recurrentes, relaciones y preguntas de
+seguimiento. [Prueba de diálogo, evaluación y límites](DISCOVERY.md).
+
 La versión 0.5 aprende construcciones por pares de frases, aísla contextos
 y propone preguntas para distinguir candidatos. [Diálogo y ejemplos](SEMANTICS.md).
 

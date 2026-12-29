@@ -13,6 +13,11 @@ def main() -> None:
     parser.add_argument("--learn", type=Path, help="Documento UTF-8")
     parser.add_argument("--source", help="Identificador estable del documento")
     actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--segment", nargs=2, metavar=("ENTRENAMIENTO","PRUEBA"))
+    actions.add_argument("--discover", action="store_true")
+    actions.add_argument("--recall", metavar="SUJETO")
+    actions.add_argument("--compose", nargs=2, metavar=("SUJETO","RELACION"))
+    parser.add_argument("--cue", default="")
     actions.add_argument("--dialogue", action="store_true")
     actions.add_argument("--episodes", action="store_true")
     actions.add_argument("--rest", action="store_true")
@@ -46,7 +51,7 @@ def main() -> None:
     if not any((args.learn,args.ask,args.predict,args.resolve,args.trials,args.retract,
                 args.concepts,args.teach,args.solve,args.observe,
                 args.forecast,args.feedback,args.hierarchy,args.retire,
-                args.dialogue,args.episodes,args.rest,args.say,args.distinguish)):
+                args.segment,args.discover,args.recall,args.compose,args.dialogue,args.episodes,args.rest,args.say,args.distinguish)):
         parser.error("Selecciona una acción")
     if args.depth < 1 or args.budget < 1 or not 0 <= args.rho <= 1:
         parser.error("Límites positivos y rho entre 0 y 1")
@@ -62,7 +67,20 @@ def main() -> None:
             if not args.rest and not args.dialogue:
                 engine.semantics.rest(min(args.budget,8))
         try:
-            if args.dialogue:
+            if args.segment:
+                from .memory.discovery import segment
+                print(json.dumps(segment(*args.segment)))
+            elif args.discover or args.recall or args.compose:
+                view = engine.discovery.build(args.budget)
+                if args.discover:
+                    data = dict(units=[asdict(u) for u in view.units],
+                                links=[asdict(e) for group in view.links.values() for e in group])
+                elif args.recall:
+                    data = asdict(view.recall(args.recall,args.cue))
+                else:
+                    data = dict(hypothesis=view.predict(*args.compose,args.budget))
+                print(json.dumps(data,indent=2,default=sorted))
+            elif args.dialogue:
                 from .dialogue import dialogue
                 dialogue(engine,args.budget)
             elif args.episodes:

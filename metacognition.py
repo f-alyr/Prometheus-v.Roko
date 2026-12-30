@@ -1,0 +1,209 @@
+"""Learn which internal operation makes progress from the outcomes of past choices.
+
+The caller supplies Boolean traits of its own state and the admissible actions. Nothing
+here maps a state to an action: every preference comes from recorded outcomes.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from contextlib import contextmanager
+import json
+
+from . import trajectory as tr
+from .associative import AssociativeEngine, Meter
+
+FAMILIES = ("query","initiative","sleep")
+MEMORY = 64  # Episodes, and unresolved choices, kept per context and family.
+TRAITS = 16
+ACTIONS = 8
+NAME = 64
+# Loading, intersecting and attending to each episode, and matching all their pairs.
+WORK = MEMORY*(MEMORY+4)+ACTIONS
+
+
+def _name(value):
+    if not isinstance(value,str) or not 1<=len(value)<=NAME:
+        raise ValueError("Nombre fuera de rango")
+
+
+def _family(value):
+    if value not in FAMILIES:
+        raise ValueError("Familia desconocida")
+
+
+def represent(signals, episodes, meter):
+    """Traits that the present state shares with past ones, with all their evidence.
+
+    Each intersection is matched against every episode, so it generalizes over the traits
+    it leaves out. A state that shares nothing says nothing about this one.
+    """
+    now = set(signals.items())
+    meter.take(len(episodes))
+    # Repeated states are already counted when loading. Compare their joint
+    # statistics once, preserving the support of every retained observation.
+    past = [(frozenset(json.loads(state).items()),*stats) for state,stats in episodes.items()]
+    shared = set()
+    for state, *_ in past:
+        common = state & now
+        if common or now==state:
+            shared.add(common)
+    result = {}
+    for traits in shared:
+        meter.take(len(past))
+        rows = [row for row in past if traits<=row[0]]
+        progress = sum(row[1] for row in rows)
+        support = sum(row[3] for row in rows)
+        key = json.dumps(sorted(traits),ensure_ascii=False)
+        result[key] = dict(traits=dict(sorted(traits)),support=support,progress=progress,
+                           states=len(rows),cost=sum(row[2] for row in rows)/support)
+    # A recurrent regularity without counterexamples replaces those that have them.
+    regular = {key:r for key,r in result.items()
+               if r["support"]>=2 and r["progress"] in (0,r["support"])}
+    return regular or result
+
+
+def predict(signals, episodes, meter):
+    """Attend to the most reliable representations and combine what they anticipate."""
+    found = represent(signals,episodes,meter)
+    # Reliability is the smoothed frequency of the outcome that prevails.
+    focus = tr.attend({key:(1+max(r["progress"],r["support"]-r["progress"]))/(2+r["support"])
+                       for key,r in found.items()},meter)
+    if not focus:
+        return dict(progress=.5,rate=None,cost=None,attention=[])
+    rows = [(f,found[f.key]) for f in focus]
+    return dict(
+        progress=round(sum(f.share*(1+r["progress"])/(2+r["support"]) for f,r in rows),3),
+        rate=round(sum(f.share*r["progress"]/r["support"] for f,r in rows),3),
+        cost=round(sum(f.share*r["cost"] for f,r in rows),3),
+        attention=[dict(r,score=f.score,share=f.share) for f,r in rows])
+
+
+def select(actions, predictions, rows, state, meter):
+    """Consecutive failed attempts in this same situation inhibit repetition.
+
+    Inhibition modulates access only. Predictions remain available unmodified.
+    Numeric keys make equal activation respect the caller's admissible order.
+    """
+    streak = 0
+    for action, past, progress, _ in reversed(rows):
+        meter.take()
+        if progress or past != state or action != rows[-1][0]:
+            break
+        streak += 1
+    scores = {str(i):predictions[a]["progress"] for i,a in enumerate(actions)}
+    if streak and rows[-1][0] in actions:
+        scores[str(actions.index(rows[-1][0]))] /= streak
+    focus = tr.attend(scores,meter)
+    best = actions[int(focus[0].key)] if focus else actions[0]
+    competition = [dict(action=actions[int(f.key)],share=f.share,score=f.score)
+                   for f in focus]
+    rate = predictions[best]["rate"]
+    if not rate:  # Untried, or never successful: there is no progress to economize.
+        return best,competition
+    equal = [item["action"] for item in competition
+             if (predictions[item["action"]]["rate"] or 0)>=rate and
+             item["score"]==predictions[item["action"]]["progress"]]
+    return min([best,*equal],key=lambda a: (predictions[a]["cost"],-predictions[a]["progress"])),competition
+
+
+class Regulation:
+    """Bounded evidence about the engine's own operations, scoped to its context."""
+
+    def __init__(self, engine: AssociativeEngine):
+        self.engine = engine
+        self.last = None
+        # `executescript` would commit a transaction opened by the caller.
+        for statement in (
+            """CREATE TABLE IF NOT EXISTS m10_choice(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, ctx TEXT, family TEXT, signals TEXT,
+                action TEXT, predicted REAL, expected REAL)""",
+            """CREATE TABLE IF NOT EXISTS m10_episode(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, ctx TEXT, family TEXT, signals TEXT,
+                action TEXT, predicted REAL, expected REAL, progress INTEGER, cost INTEGER)""",
+            "CREATE INDEX IF NOT EXISTS m10_choices ON m10_choice(ctx,family,id)",
+            "CREATE INDEX IF NOT EXISTS m10_episodes ON m10_episode(ctx,family,id)"):
+            engine.db.execute(statement)
+
+    @contextmanager
+    def _transaction(self):
+        """Join the caller's transaction without committing it, or own a new one."""
+        db = self.engine.db
+        if not db.in_transaction:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                yield db
+            return
+        db.execute("SAVEPOINT m10")
+        try:
+            yield db
+        except BaseException:
+            db.execute("ROLLBACK TO m10")
+            raise
+        finally:
+            db.execute("RELEASE m10")
+
+    def choose(self, family: str, signals: dict[str,bool], actions: tuple[str,...]) -> dict:
+        """Predict every admissible action and select one. Untried actions stay neutral."""
+        _family(family)
+        if len(signals)>TRAITS or any(type(v) is not bool for v in signals.values()):
+            raise ValueError("Los rasgos deben ser booleanos y acotados")
+        if not 1<=len(actions)<=ACTIONS or len(set(actions))!=len(actions):
+            raise ValueError("Acciones vacías, repetidas o excesivas")
+        for name in (*signals,*actions):
+            _name(name)
+        ctx,state = self.engine.ctx,json.dumps(signals,sort_keys=True,ensure_ascii=False)
+        meter = Meter(WORK)
+        with self._transaction() as db:
+            # Only the latest outcomes of an action in one state count, so it can be revised.
+            rows = db.execute("""SELECT action,signals,progress,cost FROM (
+                SELECT *,ROW_NUMBER() OVER(PARTITION BY action,signals ORDER BY id DESC) AS age
+                FROM m10_episode WHERE ctx=? AND family=?) WHERE age<=? ORDER BY id""",
+                (ctx,family,tr.CAPACITY)).fetchall()
+            meter.take(len(rows))
+            episodes = defaultdict(dict)
+            for action,past,progress,cost in rows:
+                hits,total,n = episodes[action].get(past,(0,0,0))
+                episodes[action][past] = hits+progress,total+cost,n+1
+            predictions = {a:predict(signals,episodes.get(a,{}),meter) for a in actions}
+            action,competition = select(actions,predictions,rows,state,meter)
+            chosen = predictions[action]
+            ref = db.execute("""INSERT INTO m10_choice(ctx,family,signals,action,predicted,expected)
+                VALUES(?,?,?,?,?,?)""",(ctx,family,state,action,chosen["progress"],
+                                        chosen["cost"])).lastrowid
+            db.execute("""DELETE FROM m10_choice WHERE id IN (SELECT id FROM m10_choice
+                WHERE ctx=? AND family=? ORDER BY id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
+        self.last = dict(id=ref,family=family,signals=json.loads(state),action=action,
+                         predictions=predictions,competition=competition,work=meter.used)
+        return self.last
+
+    def learn(self, choice: dict, progress: bool, cost: int) -> None:
+        """Record the observed outcome. A choice is credited once, and only in its context."""
+        if type(progress) is not bool:
+            raise ValueError("El progreso debe ser booleano")
+        if type(cost) is not int or not 0<=cost<2**63:
+            raise ValueError("Coste fuera de rango")
+        ctx = self.engine.ctx
+        with self._transaction() as db:
+            row = db.execute("""SELECT family,signals,action,predicted,expected FROM m10_choice
+                WHERE id=? AND ctx=?""",(choice["id"],ctx)).fetchone()
+            if not row or (row[0],json.loads(row[1]),row[2])!=(
+                    choice["family"],choice["signals"],choice["action"]):
+                raise ValueError("Elección inexistente, alterada o ya resuelta")
+            db.execute("DELETE FROM m10_choice WHERE id=?",(choice["id"],))
+            db.execute("""INSERT INTO m10_episode(
+                ctx,family,signals,action,predicted,expected,progress,cost)
+                VALUES(?,?,?,?,?,?,?,?)""",(ctx,row[0],*row[1:],progress,cost))
+            # Forget superseded repetitions first, so a frequent state cannot erase a rare one.
+            db.execute("""DELETE FROM m10_episode WHERE id IN (SELECT id FROM (
+                SELECT id,ROW_NUMBER() OVER(PARTITION BY action,signals ORDER BY id DESC) AS age
+                FROM m10_episode WHERE ctx=? AND family=?)
+                ORDER BY age>?,id DESC LIMIT -1 OFFSET ?)""",(ctx,row[0],tr.CAPACITY,MEMORY))
+
+    def history(self) -> list[dict]:
+        """Retained episodes of this context, newest first, with what was anticipated."""
+        return [dict(id=ref,family=family,signals=json.loads(signals),action=action,
+                     predicted=predicted,expected_cost=expected,progress=bool(progress),cost=cost)
+                for ref,family,signals,action,predicted,expected,progress,cost in
+                self.engine.db.execute("""SELECT id,family,signals,action,predicted,expected,
+                    progress,cost FROM m10_episode WHERE ctx=? ORDER BY id DESC""",
+                    (self.engine.ctx,))]

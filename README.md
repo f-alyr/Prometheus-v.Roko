@@ -4,6 +4,74 @@ El motor aprende marcos y composiciones en SQLite. El usuario puede revisar
 cada salto y corregir una predicción sin penalizar otras operaciones.
 El motor de conversación con reglas manuales sigue bajo --legacy.
 
+## Aprendizaje sobre la actividad del motor
+
+En `--dialogue`, `/mente` muestra la última decisión, sus alternativas, los
+rasgos compartidos con episodios anteriores, el reparto de atención y el
+historial. `/ruta` sigue mostrando la evidencia de la respuesta.
+Para consultar los resultados retenidos al volver a abrir la misma base, usa
+`--history` con el mismo `--db` y `--context`. La última competencia completa
+solo se conserva en la sesión. El historial persiste en tablas SQLite propias.
+
+### Qué aprende
+
+El regulador recibe señales booleanas de actividad, por ejemplo si faltaba una
+premisa, si un salto quedó inhibido o si se agotó el presupuesto. Busca rasgos
+comunes a los episodios de cada operación y calcula el progreso y el coste que
+cabría esperar. Se reutiliza la atención del motor para ponderar esas
+regularidades y para comparar operaciones. La repetición sin progreso en un
+mismo estado reduce temporalmente la activación de esa operación. El coste
+desempata a favor de alternativas con una tasa de éxito observada igual o
+mejor. No hay garantía de encontrar una alternativa que nunca se ha probado.
+
+| Decisión | Cómo se observa el resultado |
+|---|---|
+| Evocar o explorar | La recuperación directa se comprueba contra hechos guardados. Una hipótesis por sí sola no demuestra éxito. Una exploración elegida y registrada puede recibir crédito mediante `/resultado` en ese turno. |
+| Preguntar o esperar | Una respuesta válida resuelve la pregunta aunque refute la predicción. `/omitir` indica que la oferta no fue útil. Si espera, se comprueba después si apareció la evidencia o siguió abierta la pregunta. Cerrar el diálogo no cuenta como rechazo. |
+| Consolidar o aplazar | Si llega otra observación, aplazar permitió agrupar trabajo. Si llega una consulta que necesita el modelo, consolidar antes evitó esa espera. El aprendizaje se produce al observar el siguiente evento. |
+
+Se programaron las alternativas disponibles, las señales, los criterios de
+progreso y los límites. La preferencia entre las alternativas cambia con los
+resultados. En frío se priorizan evocar, preguntar y aplazar. Las aclaraciones
+necesarias para una pregunta directa, la consolidación atómica de una respuesta
+y las órdenes explícitas conservan prioridad. `/iniciativa` solicita la pregunta
+incluso cuando el motor habría esperado. Con premisas temporales se hace la
+búsqueda completa para detectar contradicciones. Si la evocación no basta, la
+exploración usa el presupuesto restante y puede agotarlo antes que una búsqueda
+directa. La última recuperación inequívoca se puede reutilizar en memoria
+mientras no cambien la revisión, el contexto ni la pregunta.
+
+El historial conserva hasta 64 episodios y 64 decisiones sin resolver por
+familia y contexto. Para estimar el resultado se usan como máximo los cuatro
+últimos episodios por estado y operación. Las tablas internas del diálogo
+guardan señales y resultados, sin el texto de las preguntas. Las decisiones
+pendientes de la sesión no se reanudan automáticamente al cerrar el proceso.
+Los datos de enseñanza siguen en sus tablas originales.
+
+En Python, `Regulator` está en `micro_cognitive_engine.regulator`.
+Llama a `after_lesson()` una vez después de cada nueva observación libre,
+comprueba `require_model()` antes de `ask(...)` y consulta `history()`.
+La API de consulta directa `AssociativeEngine.ask` conserva su comportamiento
+sin entrenamiento del regulador.
+
+### Comparación reproducible
+
+`py -3.12 -m micro_cognitive_engine.examples.evaluate_regulation` compara 350
+consultas en cinco mundos sintéticos. Se obtuvieron las mismas respuestas,
+estados y lagunas, sin agotamientos. Solo 100 consultas sin premisas temporales
+activaron la elección de estrategia. El contador de búsqueda pasó de 44 195 a
+41 825 unidades. El de regulación sumó otras 2 290, con presupuesto propio.
+El resultado depende de la frecuencia de las repeticiones. En las 50 consultas
+de recuperación sin repetición, la regulación añadió más trabajo del que ahorró.
+Estos contadores no incluyen todos los costes de SQLite, CPU o memoria y no
+miden consumo eléctrico.
+
+En `tests/test_regulator.py`, la prueba de cambio de ritmo alterna cuatro datos
+individuales, seis lotes de cuatro y siete datos individuales. Tras cada dato
+individual o lote se solicita el modelo. La preferencia cambia en ambas
+direcciones sin enseñar una secuencia de acciones.
+
+
 ## Iniciativa y transferencia entre dominios
 
 Desde la raíz del repositorio, con el paquete instalado, se puede probar en
@@ -52,9 +120,9 @@ En diálogo, el ciclo comprueba al inicio si hay evidencia sin procesar.
 Cuando la respuesta completa una relación todavía abierta, almacena solo la
 observación con fuente `cycle` y consolida dentro de la misma transacción.
 Si no alcanza el presupuesto, revierte la escritura. Después puede plantear
-otra pregunta. Las observaciones libres se agrupan hasta la próxima consulta,
-inicio de ciclo o sueño explícito. Esta política de activación está programada.
-No existe un temporizador ni una política aprendida de descanso.
+otra pregunta. El regulador decide si las observaciones libres se
+agrupan o se consolidan de inmediato. El ciclo de respuesta mantiene su
+garantía de consolidación antes de aceptar una respuesta.
 
 La API expone `Cycle(engine)`. `start()` busca una pregunta, `focus(answer)`
 adopta una pregunta de la consulta actual y `reply(text)` devuelve un estado,

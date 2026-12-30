@@ -37,8 +37,12 @@ def print_answer(answer):
 
 def dialogue(engine,budget,options,previous=None):
     from .cycle import Cycle
+    from .regulator import Regulator
 
-    print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /salir termina.")
+    regulator = Regulator(engine,budget=budget,query_budget=options["budget"])
+    offered = False
+
+    print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /mente muestra decisiones internas. /salir termina.")
     def new_cycle():
         return Cycle(engine,budget=budget,query_budget=options["budget"])
 
@@ -46,12 +50,25 @@ def dialogue(engine,budget,options,previous=None):
     waiting_for = None
     trace = None
 
+    def present(candidate, force=False):
+        """Only unsolicited questions compete with waiting. Direct replies remain available."""
+        nonlocal offered, cycle
+        offered = False
+        if candidate and candidate.question:
+            if not regulator.offer(candidate,force=force):
+                cycle = new_cycle()
+                return None
+            offered = True
+            print_answer(candidate)
+        elif candidate and (force or candidate.state=="budget"):
+            print_answer(candidate)
+        return candidate
+
     if previous is None and options["jumps"]:
         previous = cycle.start()
     elif previous and previous.question:
         cycle.focus(previous)
-    if previous and (previous.question or previous.state=="budget"):
-        print_answer(previous)
+    previous = present(previous)
 
     while True:
         try:
@@ -63,41 +80,53 @@ def dialogue(engine,budget,options,previous=None):
         if text=="/salir":
             break
         try:
+            if text=="/mente":
+                print(json.dumps(dict(last=regulator.regulation.last,history=regulator.history()),ensure_ascii=False))
+                continue
             if text=="/ruta":
                 print(json.dumps(trace if trace is not None else
                                  (asdict(previous) if previous else {}),ensure_ascii=False))
                 continue
             if text=="/omitir":
+                if offered:
+                    regulator.feedback(False)
+                offered = False
                 cycle = new_cycle()
                 previous = waiting_for = trace = None
                 print("Pregunta omitida.")
                 continue
             if text.startswith("/resultado "):
                 if previous and previous.trial:
-                    print(engine.resolve(previous.trial,text.partition(" ")[2]))
+                    print(regulator.resolve(previous.trial,text.partition(" ")[2]))
                 else:
                     print("No hay un ensayo pendiente.")
                 continue
             if text in ("/sueño", "/iniciativa"):
+                dirty = engine.needs_sleep()
+                if not regulator.require_model():
+                    print("Presupuesto insuficiente para consolidar las observaciones.")
+                    continue
                 if text=="/sueño":
-                    result = engine.sleep(budget)
-                    print(result)
-                    if result["state"]!="ready":
-                        continue
-                previous = cycle.start() if options["jumps"] else Answer("disabled")
+                    if not dirty:
+                        result = engine.sleep(budget)
+                        print(result)
+                        if result["state"]!="ready":
+                            continue
+                    else:
+                        print("Memoria consolidada.")
+                candidate = cycle.start() if options["jumps"] else Answer("disabled")
+                previous = present(candidate,force=text=="/iniciativa")
                 waiting_for = trace = None
-                if previous.question or text=="/iniciativa" or previous.state=="budget":
-                    print_answer(previous)
                 continue
             if text.startswith("/"):
                 print("Comando desconocido.")
                 continue
             if "=>" not in text and ("?" in text or text.startswith("¿")):
-                # Batch free observations until the next query needs them.
-                if engine.needs_sleep() and engine.sleep(budget)["state"]=="budget":
+                if not regulator.require_model():
                     print("Presupuesto insuficiente para consolidar las observaciones.")
                     continue
-                previous = engine.ask(text,**options)
+                previous = regulator.ask(text,**options)
+                offered = False
                 cycle = new_cycle()
                 waiting_for = trace = None
                 if previous.question:
@@ -114,14 +143,15 @@ def dialogue(engine,budget,options,previous=None):
                     continue
                 if result["state"]=="stale":
                     print("La memoria cambió. Respuesta sin registrar.")
-                    previous = cycle.pending
+                    previous = present(cycle.pending)
                     waiting_for = None
-                    if previous:
-                        print_answer(previous)
                     continue
                 if result["state"]!="learned":
                     print("No pude identificar una respuesta única. Usa la frase completa o /omitir.")
                     continue
+                if offered:
+                    regulator.feedback(True)
+                offered = False
                 print("Respuesta registrada y consolidada.")
                 previous = cycle.pending
                 if waiting_for:
@@ -136,10 +166,11 @@ def dialogue(engine,budget,options,previous=None):
                             cycle.focus(resumed)
                             previous = resumed
                             continue
-                if previous and previous.question:
-                    print_answer(previous)
+                previous = present(previous)
                 continue
             if lesson(engine,text,"dialogue"):
+                regulator.after_lesson()
+                offered = False
                 cycle = new_cycle()
                 previous = waiting_for = trace = None
                 print("Registrado.")
@@ -167,6 +198,7 @@ def main():
     parser.add_argument("--retract")
     parser.add_argument("--sleep",action="store_true")
     parser.add_argument("--inspect",action="store_true")
+    parser.add_argument("--history",action="store_true",help="Ver experiencias de regulación del contexto")
     parser.add_argument("--initiative", action="store_true",
                         help="Busca una pregunta en la memoria consolidada")
     parser.add_argument("--ask")
@@ -175,7 +207,7 @@ def main():
     parser.add_argument("--budget",type=int,default=50000)
     parser.add_argument("--query-budget",type=int,default=512)
     args = parser.parse_args()
-    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.ask,args.initiative,args.dialogue)):
+    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.history,args.ask,args.initiative,args.dialogue)):
         parser.print_help()
         return
     with AssociativeEngine(args.db,args.context) as engine:
@@ -193,6 +225,9 @@ def main():
             print(result)
             if args.dialogue and not args.initiative and result["state"]=="ready":
                 opening = initiative(engine,options)
+        if args.history:
+            from .regulator import Regulator
+            print(json.dumps(Regulator(engine).history(),ensure_ascii=False,indent=2))
         if args.inspect:
             print(json.dumps(engine.inspect(),ensure_ascii=False,indent=2))
         if args.initiative:

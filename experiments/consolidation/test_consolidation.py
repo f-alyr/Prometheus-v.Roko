@@ -163,7 +163,7 @@ def test_everything_is_charged_and_stays_on_disk(run):
 def test_controls_do_not_learn_when(run):
     for name,m in locals_of(run).items():
         learned = m.arm.engine.db.execute("SELECT COUNT(*) FROM m10_episode").fetchone()[0]
-        assert bool(learned)==(m.operator in ("local","global_regulada"))
+        assert bool(learned)==(m.operator in ("local","global_regulada","global_foco"))
         if m.operator=="local_siempre":
             assert {d["accion"] for d in m.choices}=={"consolidar"}
 
@@ -204,3 +204,10 @@ def test_check_never_writes(monkeypatch, tmp_path):
     assert cp.main(["--check"])==0 and "9" in saved.read_text(encoding="utf-8")
     saved.write_text('{"a": 3}',encoding="utf-8")
     assert cp.main(["--check"])==1 and saved.read_text(encoding="utf-8")=='{"a": 3}'
+
+
+def test_single_outcome_per_prediction_and_cost(run):
+    for name,m in locals_of(run).items():
+        assert sum(map(len,m.visits.values()))<=sum(len(t.ops) for t in run["tareas"])
+        assert m.horizons[cp.TASKS]==run["coste"][name]["total"]
+        assert len(m.widths)==m.events["suenos"]

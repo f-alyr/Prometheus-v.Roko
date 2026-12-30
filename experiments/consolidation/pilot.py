@@ -45,7 +45,7 @@ ALL = ("todo","")
 ACTIONS = ("prescindir","aplazar","consolidar")
 
 BASES = {"vigilia":"sin_sueno","global":"completa"}  # Arms of the previous pilot, as they were.
-REFERENCE = ("vigilia","global","local","global_regulada","local_siempre","local_azar")
+REFERENCE = ("vigilia","global","local","global_regulada","local_siempre","local_azar","global_foco")
 ARMS = (*((a,"referencia") for a in REFERENCE),("vigilia","explicita"),("local","explicita"))
 STRICT = tuple((a,"referencia") for a in REFERENCE[:3])
 FLOWS = dict(continuo=ARMS,redundante=ARMS,estricta=STRICT,estricta_ingenua=STRICT)
@@ -87,33 +87,44 @@ class Local(rc.Before):
     def __init__(self, operator, log):
         super().__init__("sin_sueno",log)
         self.operator,self.rng = operator,Random(f"consolidacion/{log.form.seed}")
+        self.loads = Counter()
         self.visits = defaultdict(list)       # Region -> (right, work) of every real visit.
         self.needs,self.open,self.choices = {},{},[]
         self.asking = False
         self.arm.engine.db.execute("""CREATE TABLE p_decision(id INTEGER PRIMARY KEY,tarea INTEGER,region TEXT,
             senales TEXT,accion TEXT,episodios INTEGER,coste INTEGER,inmediato INTEGER,futuro INTEGER)""")
 
+    def predict(self, signals, ops):
+        before,work = self.events["por_forma"],self.cost.total()
+        result = super().predict(signals,ops)
+        self.source = rc.ROLES if self.events["por_forma"]>before else rc.NAMES
+        self.step_work = self.cost.total()-work
+        return result
+
     def guess(self, level, signals, ops):
-        n,before = len(self.asked),self.cost.total()
+        n = len(self.asked)
         op,sure = super().guess(level,signals,ops)
         if len(self.asked)>n:
-            self.asked[-1].update(trabajo=self.cost.total()-before,duda=not sure)
+            self.asked[-1].update(duda=not sure)
         return op,sure
 
     def observe(self, ops, op, episode):
         super().observe(ops,op,episode)
         for turn in self.asked:
+            if turn["group"][0]!=self.source:
+                continue
             truth = rc.target(turn["group"][0],ops,op)
             right = turn["value"]==truth
             need = bool(turn["questions"]) or not right
             self.asking = self.asking or need
             if self.operator!="global_regulada":
-                self.visit(turn["group"],right,turn["trabajo"],turn["duda"],need,(turn["here"],truth))
+                self.visit(turn["group"],right,self.step_work,turn["duda"],need,(turn["here"],truth))
 
     def visit(self, region, right, work, doubt, need, case=None):
         """A real visit settles what was decided before it, and may show a new need."""
         seen = self.visits[region]
-        load = bool(seen) and work*len(seen)>sum(w for _,w in seen)
+        load = bool(seen) and work*len(seen)>self.loads[region]
+        self.loads[region] += work
         seen.append((right,work))
         self.cost["control"] += 1
         if region in self.open:
@@ -137,8 +148,9 @@ class Local(rc.Before):
         d[name] = paid
         self.write(f"UPDATE p_decision SET {name}=? WHERE id=?",[(paid,d["id"])])
         if d["eleccion"]:
+            initial = self.arm.control.second.work
             self.arm.control.learn(d["eleccion"],paid,int(work))
-            self.cost["control"] += 1
+            self.cost["control"] += 1+self.arm.control.second.work-initial
             if n==1:  # The same decision, now waiting for its future.
                 d["eleccion"] = self.ask(d["senales"],(d["accion"],))
         if n==HORIZON:
@@ -193,7 +205,7 @@ class Local(rc.Before):
 
     def consolidate(self, region, case):
         """The least that explains the case that asked for it. Returns the episodes reviewed."""
-        if region==ALL:
+        if region==ALL or self.operator=="global_foco":
             sizes = [sum(min(MEMORY,len(self.log.after[g])) for g in self.dirty)]
             self.sleep()
             return sizes
@@ -232,7 +244,26 @@ class Local(rc.Before):
 
 
 def mind(operator, log):
-    return rc.Before(BASES[operator],log) if operator in BASES else Local(operator,log)
+    m = rc.Before(BASES[operator],log) if operator in BASES else Local(operator,log)
+    close,sleep,seen = m.close,m.sleep,m.seen
+    m.horizons,m.widths = {},[]
+    def record(right,work):
+        close(right,work)
+        if m.tasks in (1,8,64,128,256,512):
+            m.horizons[m.tasks] = m.cost.total()+m.log.form.cost.total()
+    def trace():
+        sizes = []
+        def count(rows):
+            sizes.append(len(rows))
+            return seen(rows)
+        m.seen = count
+        try:
+            sleep()
+        finally:
+            m.seen = seen
+        m.widths.append((len(sizes),sum(sizes)))
+    m.close,m.sleep = record,trace
+    return m
 
 
 rc.Mind,rc.scenario = mind,lambda seed,flow: scenario(seed,flow)  # Only in the private copy.
@@ -288,6 +319,12 @@ def play(job):
     measures = {n:dict(measure(flow,run["tareas"],rows),coste=run["coste"][n],memoria=run["memoria"][n],
                        por_objeto=int(run["mentes"][n].events["por_objeto"]),
                        intervencion=interventions(run["mentes"][n])) for n,rows in run["filas"].items()}
+    for n,m in run["mentes"].items():
+        rows = run["filas"][n]
+        ok = [tuple(r["dice"])==tuple(t.ops) for r,t in zip(rows,run["tareas"])]
+        measures[n]["acumulado"] = {str(k):dict(coste=v,aciertos=sum(ok[:k])) for k,v in m.horizons.items()}
+        measures[n]["intervencion"].update(regiones_leidas=sum(x for x,y in m.widths),
+                                           episodios_leidos=sum(y for x,y in m.widths))
     seconds = {n:m.seconds for n,m in run["mentes"].items()}
     rc.finish(run)
     return dict(semilla=seed,flujo=flow,medidas=measures,segundos=seconds,proceso=perf_counter()-clock)

@@ -30,3 +30,7 @@ E. Hacer plausible una predicción falsa. Repetir simulaciones sin observar y ve
 F. Desde estados equivalentes comparar intacto, lectura interna bloqueada, composición bloqueada, conversión en objetivo bloqueada y señales intercambiadas entre estados comparables. Mantener la tarea y el criterio externo iguales. Distinguir efecto del cálculo de rutas del de habilitar su persecución. Comparar con el mecanismo previo, que podrá acertar por sí solo.
 
 G. Publicar por brazo aciertos, errores, abstenciones, coste de operación y regulación, trabajo adicional, número y profundidad de reflexiones, objetivos seleccionados, usados y descartados, consultas externas y beneficio incremental por coste. Informar casos sin beneficio o adversos. Ejecutar también regresiones del diálogo. Ninguna inferencia de consciencia o voluntad.
+
+## Control adicional antes de la congelación
+
+Además de A sin canal externo, ofrecer en una condición separada de A una consulta a un informante simulado con etiqueta opaca. Solo estará disponible en el origen. Su respuesta resuelve el caso con coste 30. Enseñar ese resultado con la misma recurrencia que los otros enlaces. Contar cada petición ejecutada durante la prueba y el ahorro emparejado solo si la referencia consultó y la alternativa resolvió sin consultar. Es un control de elección de coste con un informante perfecto, sin llamadas a personas o servicios.

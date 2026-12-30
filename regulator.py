@@ -25,7 +25,8 @@ def recovered(answer: Answer) -> bool | None:
 
 class Regulator:
     def __init__(self, engine: AssociativeEngine, budget: int = 50000, query_budget: int = 512,
-                 *, write_enabled: bool = True):
+                 *, write_enabled: bool = True, reflective: bool = False):
+        self.reflective = reflective
         self.engine = engine
         self.budget = budget
         self.query_budget = query_budget
@@ -150,13 +151,19 @@ class Regulator:
         key = (self.engine.ctx,revision,question)
         available = self._direct is not None and self._direct[0]==key
         before,last = self._queried or (None,None)
-        choice = self.regulation.choose("query",dict(
+        signals = dict(
             fresh=revision!=before,available=available,
             recovered=bool(last and recovered(last)),
             blocked=bool(last and any(not jump.accepted for jump in last.decisions)),
             divergent=bool(last and last.state=="conflict"),
             gap=bool(last and (last.question or last.gaps)),
-            exhausted=bool(last and last.state=="budget")),("evoke","explore"))
+            exhausted=bool(last and last.state=="budget"))
+        orientation = None
+        if self.reflective:
+            orientation = self.regulation.choose("orientation",signals,("reflect","continue"))
+        choice = self.regulation.choose("query",signals,("evoke","explore"),
+            **({"reflect": True} if orientation and orientation["action"]=="reflect" else {}))
+        overhead = choice.get("reflection",{}).get("work",0)
         if choice["action"]=="evoke":
             meter = Meter(budget)
             if available and revision==self._revision():
@@ -170,13 +177,24 @@ class Regulator:
             cost = meter.used
             if answer is None:
                 left = budget-cost
+                if self.reflective and left:
+                    successor = dict(signals,unsettled=True)
+                    self.regulation.learn(choice,False,cost,successor=successor)
+                    choice = self.regulation.choose("query",successor,("explore",))
                 answer = self.engine.ask(text,budget=left,**options) if left else Answer("budget")
                 answer = replace(answer,cost=cost+answer.cost)
+                if self.reflective and left:
+                    progress,cost = recovered(answer),answer.cost
         else:
             answer = self.engine.ask(text,budget=budget,**options)
             progress,cost = recovered(answer),answer.cost
+        if orientation:
+            if recovered(answer) is None:
+                choice["pending_orientation"] = orientation,answer.cost+overhead
+            else:
+                self.regulation.learn(orientation,recovered(answer),answer.cost+overhead)
         if progress is not None:
-            self.regulation.learn(choice,progress,cost)
+            self.regulation.learn(choice,progress,cost,**({"successor":None} if orientation else {}))
         elif answer.trial and choice["action"]=="explore":
             self._trial = answer.trial,choice,cost
         self._queried = revision,answer
@@ -188,7 +206,11 @@ class Regulator:
         if self._trial and self._trial[0]==trial:
             _,choice,cost = self._trial
             self._trial = None
-            self.regulation.learn(choice,outcome["correct"],cost)
+            if "pending_orientation" in choice:
+                orientation,total = choice.pop("pending_orientation")
+                self.regulation.learn(orientation,outcome["correct"],total)
+            feedback = {"successor":None} if self.reflective else {}
+            self.regulation.learn(choice,outcome["correct"],cost,**feedback)
         return outcome
 
     def _settle_wait(self) -> None:

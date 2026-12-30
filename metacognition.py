@@ -10,10 +10,11 @@ from contextlib import contextmanager
 import json
 
 from . import trajectory as tr
-from .associative import AssociativeEngine, Meter
+from .associative import AssociativeEngine, Meter, Exhausted
 from .second_order import SecondOrder
 
-FAMILIES = ("query","initiative","sleep")
+_UNOBSERVED = object()
+FAMILIES = ("query","initiative","sleep","orientation")
 MEMORY = 64  # Episodes, and unresolved choices, kept per context and family.
 TRAITS = 16
 ACTIONS = 8
@@ -28,7 +29,7 @@ def _name(value):
 
 
 def _booleans(traits):
-    if len(traits)>TRAITS or any(type(v) is not bool for v in traits.values()):
+    if not isinstance(traits,dict) or len(traits)>TRAITS or any(type(v) is not bool for v in traits.values()):
         raise ValueError("Los rasgos deben ser booleanos y acotados")
     for name in traits:
         _name(name)
@@ -120,8 +121,17 @@ class Regulation:
     def __init__(self, engine: AssociativeEngine, *, write_enabled: bool = True):
         self.engine = engine
         self.last = None
+        self._simulation = None
         # `executescript` would commit a transaction opened by the caller.
         for statement in (
+            """CREATE TABLE IF NOT EXISTS m12_transition(
+                episode INTEGER PRIMARY KEY, ctx TEXT, family TEXT, start TEXT,
+                action TEXT, successor TEXT, progress INTEGER, cost INTEGER)""",
+            """CREATE TABLE IF NOT EXISTS m12_trace(
+                choice INTEGER PRIMARY KEY, ctx TEXT, family TEXT, plan TEXT,
+                status TEXT, outcome TEXT)""",
+            "CREATE INDEX IF NOT EXISTS m12_context ON m12_transition(ctx,family,episode)",
+            "CREATE INDEX IF NOT EXISTS m12_questions ON m12_trace(ctx,family,choice)",
             """CREATE TABLE IF NOT EXISTS m10_choice(
                 id INTEGER PRIMARY KEY AUTOINCREMENT, ctx TEXT, family TEXT, signals TEXT,
                 action TEXT, predicted REAL, expected REAL)""",
@@ -151,8 +161,99 @@ class Regulation:
         finally:
             db.execute("RELEASE m10")
 
+    def _observations(self,family):
+        rows = self.engine.db.execute("""SELECT episode,start,action,successor,progress,cost
+            FROM m12_transition WHERE ctx=? AND family=? ORDER BY episode""",
+            (self.engine.ctx,family))
+        return [dict(id=i,start=json.loads(s),action=a,end=json.loads(t),
+                     progress=bool(p),cost=c) for i,s,a,t,p,c in rows]
+
+    def reflect(self,family,signals,actions,*,access=True,compose=True,subgoals=True,
+                perception=None,depth=tr.DEPTH,reflection_budget=WORK):
+        """Read-only internal question. Never executes a choice or supplies its outcome."""
+        _family(family)
+        _booleans(signals)
+        if (type(depth) is not int or type(reflection_budget) is not int or
+                not 1<=depth<=tr.DEPTH or not 1<=reflection_budget<=WORK):
+            raise ValueError("Límites de reflexión inválidos")
+        if not 1<=len(actions)<=ACTIONS or len(set(actions))!=len(actions):
+            raise ValueError("Acciones inválidas")
+        for action in actions:
+            _name(action)
+        sensed = signals if perception is None else perception
+        _booleans(sensed)
+        trace = dict(question=dict(context=self.engine.ctx,family=family,signals=dict(signals),reading=dict(sensed),
+                     actions=list(actions)),kind="simulation",criterion=["rate","lower_cost","support","steps"],selected=None,alternatives=[],
+                     inhibited=[],depth=0,count=0,work=0,goal=None,discarded=0,status="no_access")
+        if not access:
+            return trace
+        rows = self._observations(family)
+        # Include the actual rows in the key: a rolled back id can be reused.
+        key = json.dumps([self.engine.ctx,family,rows,signals,sensed,list(actions),compose,subgoals,
+                          depth,reflection_budget],sort_keys=True)
+        if self._simulation and self._simulation[0]==key:
+            return dict(json.loads(self._simulation[1]),work=len(rows),count=0,reused=True)
+        meter = Meter(reflection_budget)
+        try:
+            meter.take(len(rows))
+            trace.update(tr.reflect(rows,sensed,actions,meter,depth=depth,compose=compose))
+            plan = trace["selected"]
+            trace["status"] = "no_path" if not plan else (
+                "direct" if len(plan["steps"])==1 else "proposed" if subgoals else "goal_blocked")
+        except Exhausted:
+            trace["status"] = "budget"
+        trace["work"] = meter.used
+        if trace["status"]!="budget":
+            self._simulation = key,json.dumps(trace)
+        return trace
+
+    def _remember(self,db,episode,family,start,action,successor,progress,cost):
+        ctx = self.engine.ctx
+        db.execute("INSERT INTO m12_transition VALUES(?,?,?,?,?,?,?,?)",
+                   (episode,ctx,family,start,action,json.dumps(successor),progress,cost))
+        db.execute("""DELETE FROM m12_transition WHERE episode IN (
+            SELECT episode FROM m12_transition WHERE ctx=? AND family=?
+            ORDER BY episode DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
+
+    def _trace(self,db,choice,family,trace):
+        ctx = self.engine.ctx
+        # At most one live intention per family. A new decision supersedes it.
+        db.execute("""UPDATE m12_trace SET status='superseded'
+            WHERE ctx=? AND family=? AND status='pursuing'""",(ctx,family))
+        db.execute("INSERT INTO m12_trace VALUES(?,?,?,?,?,NULL)",
+                   (choice,ctx,family,json.dumps(trace),trace["status"]))
+        db.execute("""DELETE FROM m12_trace WHERE choice IN (
+            SELECT choice FROM m12_trace WHERE ctx=? AND family=?
+            ORDER BY choice DESC LIMIT -1 OFFSET ?)""",(ctx,family,tr.CAPACITY))
+
+    def traces(self):
+        return [dict(json.loads(plan),choice=i,status=status,discarded=int(status in ("discarded","superseded")),
+                     outcome=json.loads(result) if result else None)
+                for i,plan,status,result in self.engine.db.execute(
+                    "SELECT choice,plan,status,outcome FROM m12_trace WHERE ctx=? ORDER BY choice DESC",
+                    (self.engine.ctx,))]
+
+    def _settle(self,db,ref,episode,successor,progress,cost):
+        ctx = self.engine.ctx
+        row = db.execute("SELECT plan,status FROM m12_trace WHERE ctx=? AND choice=?",
+                         (ctx,ref)).fetchone()
+        if not row:
+            return
+        trace,status = json.loads(row[0]),row[1]
+        if status=="pursuing":
+            status = ("completed" if progress else
+                      "reached" if successor==trace["goal"] else "discarded")
+        elif status=="direct":
+            status = "completed" if progress else "refuted"
+        result = dict(kind="observed",episode=episode,progress=progress,cost=cost,successor=successor)
+        db.execute("UPDATE m12_trace SET status=?,outcome=? WHERE choice=? AND ctx=?",
+                   (status,json.dumps(result),ref,ctx))
+        return dict(status=status,discarded=int(status in ("discarded","superseded")),outcome=result)
+
     def choose(self, family: str, signals: dict[str,bool], actions: tuple[str,...], *,
-               reading: dict[str,bool] | None = None) -> dict:
+               reading: dict[str,bool] | None = None, reflect=False, access=True,
+               compose=True, subgoals=True, perception=None, depth=tr.DEPTH,
+               reflection_budget=WORK) -> dict:
         """Predict every admissible action and select one. Untried actions stay neutral.
 
         `reading` replaces only what the second order perceives of the completed step.
@@ -193,6 +294,19 @@ class Regulation:
                                if a in predictions}
                 action,competition = decide(anticipated,overhead)
                 chosen = {**predictions,**anticipated}[action]
+            trace = None
+            if reflect:
+                trace = self.reflect(family,signals,actions,access=access,compose=compose,
+                                     subgoals=subgoals,perception=perception,depth=depth,
+                                     reflection_budget=reflection_budget)
+                trace["base_action"] = action
+                plan = trace["selected"]
+                if trace["status"] in ("direct","proposed"):
+                    if trace["status"]=="proposed":
+                        trace.update(status="pursuing",goal=plan["states"][0])
+                    action = plan["steps"][0]
+                    chosen = predictions[action]
+                trace["chosen_action"] = action
             intervention["work"] = overhead.used
             self.second.work += overhead.used
             ref = db.execute("""INSERT INTO m10_choice(ctx,family,signals,action,predicted,expected)
@@ -200,14 +314,26 @@ class Regulation:
                                         chosen["cost"])).lastrowid
             db.execute("""DELETE FROM m10_choice WHERE id IN (SELECT id FROM m10_choice
                 WHERE ctx=? AND family=? ORDER BY id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
-            self.second.record(ref,family,step,intervention)
+            if not trace:
+                db.execute("""UPDATE m12_trace SET status='superseded'
+                    WHERE ctx=? AND family=? AND status='pursuing'""",(ctx,family))
+            if trace:
+                self._trace(db,ref,family,trace)
+            if trace and action!=trace["base_action"]:
+                self.second.record(ref,family,step,dict(intervention,criterion=None))
+            else:
+                self.second.record(ref,family,step,intervention)
         self.last = dict(id=ref,family=family,signals=json.loads(state),action=action,
                          predictions=predictions,competition=competition,work=meter.used,
                          intervention=intervention)
+        if trace:
+            self.last["reflection"] = trace
         return self.last
 
-    def learn(self, choice: dict, progress: bool, cost: int) -> None:
+    def learn(self, choice: dict, progress: bool, cost: int, *, successor=_UNOBSERVED):
         """Record the observed outcome. A choice is credited once, and only in its context."""
+        if successor is not _UNOBSERVED and successor is not None:
+            _booleans(successor)
         if type(progress) is not bool:
             raise ValueError("El progreso debe ser booleano")
         if type(cost) is not int or not 0<=cost<2**63:
@@ -224,15 +350,29 @@ class Regulation:
                 ctx,family,signals,action,predicted,expected,progress,cost)
                 VALUES(?,?,?,?,?,?,?,?)""",(ctx,row[0],*row[1:],progress,cost)).lastrowid
             self.second.learn(choice["id"],row[2],episode,progress,cost)
+            outcome = None
+            if successor is not _UNOBSERVED:
+                self._remember(db,episode,*row[:3],successor,progress,cost)
+                outcome = self._settle(db,choice["id"],episode,successor,progress,cost)
+            else:
+                db.execute("UPDATE m12_trace SET status='unverified' WHERE choice=? AND ctx=?",
+                           (choice["id"],ctx))
+                if "reflection" in choice:
+                    outcome = dict(status="unverified")
             # Forget superseded repetitions first, so a frequent state cannot erase a rare one.
             db.execute("""DELETE FROM m10_episode WHERE id IN (SELECT id FROM (
                 SELECT id,ROW_NUMBER() OVER(PARTITION BY action,signals ORDER BY id DESC) AS age
                 FROM m10_episode WHERE ctx=? AND family=?)
                 ORDER BY age>?,id DESC LIMIT -1 OFFSET ?)""",(ctx,row[0],tr.CAPACITY,MEMORY))
 
+        if outcome and "reflection" in choice:
+            choice["reflection"].update(outcome)
+        return outcome
+
     def inspect(self) -> dict:
         """Its own operations, learned sequences and selection criteria, as JSON data."""
-        return self.second.inspect(self.history())
+        return dict(self.second.inspect(self.history()),reflections=self.traces(),
+                    observations={f:self._observations(f) for f in FAMILIES})
 
     def history(self) -> list[dict]:
         """Retained episodes of this context, newest first, with what was anticipated."""

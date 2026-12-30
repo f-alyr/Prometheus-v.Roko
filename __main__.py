@@ -35,12 +35,12 @@ def print_answer(answer):
             print(f"¿{gap}?")
 
 
-def dialogue(engine,budget,options,previous=None,*,write_enabled=True):
+def dialogue(engine,budget,options,previous=None,*,write_enabled=True,reflective=False):
     from .cycle import Cycle
     from .regulator import Regulator
 
     regulator = Regulator(engine,budget=budget,query_budget=options["budget"],
-                          write_enabled=write_enabled)
+                          write_enabled=write_enabled,reflective=reflective)
     offered = False
 
     print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /mente muestra decisiones. /operaciones muestra lo aprendido. /salir termina.")
@@ -202,6 +202,7 @@ def main():
     parser.add_argument("--retract")
     parser.add_argument("--sleep",action="store_true")
     parser.add_argument("--inspect",action="store_true")
+    parser.add_argument("--reflective",action="store_true",help="Regular la reflexión durante el diálogo")
     parser.add_argument("--operations",action="store_true",
                         help="Inspeccionar operaciones internas del contexto")
     parser.add_argument("--freeze-criteria",action="store_true",
@@ -247,7 +248,7 @@ def main():
             print(json.dumps(asdict(engine.ask(args.ask,**options)),
                              ensure_ascii=False,indent=2))
         if args.dialogue:
-            dialogue(engine,args.budget,options,opening,write_enabled=not args.freeze_criteria)
+            dialogue(engine,args.budget,options,opening,write_enabled=not args.freeze_criteria,reflective=args.reflective)
 
 
 if __name__=="__main__":

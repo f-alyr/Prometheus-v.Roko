@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from heapq import nsmallest
+from itertools import takewhile
 import json
 from math import exp
 
@@ -474,3 +476,146 @@ def bridge(node, role, model, overlay, meter, decisions, threshold, opened=None)
             evidence = [(k,original[k],alternate[k]) for k in sorted(common)]
             paths[destination] = ("bridge",node,other,role,destination,ref,evidence,len(decisions)-1)
     return paths
+
+
+GOAL = "progress"  # The only superior objective. States are never labelled as desirable.
+
+
+def _state(traits):
+    if any(type(v) is not bool for v in traits.values()):
+        raise ValueError("Los rasgos deben ser booleanos")
+    return frozenset(traits.items())
+
+
+def _observed(rows, meter):
+    """Group chronological outcomes by state and operation: progress, successor or neither."""
+    meter.take(len(rows))
+    groups = defaultdict(list)
+    last = None
+    for row in rows:
+        if last is not None and row["id"]<=last:
+            raise ValueError("Los episodios deben ser cronológicos y únicos")
+        last = row["id"]
+        if type(row["progress"]) is not bool or type(row["cost"]) is not int or row["cost"]<0:
+            raise ValueError("Resultado fuera de rango")
+        start = _state(row["start"])
+        end = None if row["end"] is None else _state(row["end"])
+        outcome = GOAL if row["progress"] else None if end==start else end
+        groups[start,row["action"]].append((outcome,end,row["id"],row["cost"]))
+    return groups
+
+
+def _describe(arcs):
+    """One route as JSON. Each composition holds an operation and the route it continues."""
+    def number(x):
+        return round(float(x),3)
+
+    rate,cost,score,nested,steps = Fraction(1),Fraction(0),Fraction(1),None,[]
+    leaves = []
+    for start,action,_,frequency,price,trust,past,run in reversed(arcs):
+        ends = {end for _,end,_,_ in run}
+        end = ends.pop() if len(ends)==1 else None  # Progress may leave no known state.
+        leaf = dict(action=action,start=dict(sorted(start)),
+                    end=None if end is None else dict(sorted(end)),
+                    support=len(run),observed=len(past),rate=number(frequency),
+                    cost=number(price),score=number(trust),provenance=[ref for _,_,ref,_ in run])
+        leaves.insert(0,leaf)
+        rate,cost,score,steps = rate*frequency,cost+price,score*trust,[action,*steps]
+        nested = leaf if nested is None else dict(
+            steps=steps,cost=number(cost),score=number(score),parts=[leaf,nested])
+    return dict(steps=list(steps),states=[dict(x["end"]) for x in leaves if x["end"] is not None],
+                cost=number(cost),rate=number(rate),score=number(score),
+                provenance=[list(x["provenance"]) for x in leaves],composition=nested)
+
+
+def reflect(rows,signals,actions,meter,*,depth=DEPTH,compose=True):
+    """Compose observed transitions into routes from the present state to progress.
+
+    An operation counts only while its latest outcomes in one exact state agree often
+    enough to be admitted by `strength`. Any other outcome inhibits what preceded it.
+    Routes grow backwards from progress, each one composed of an operation and a shorter
+    route, without repeating states. Each state keeps its CAPACITY best continuations by
+    observed success rate, then cost, then support. `actions` only restricts the first
+    step. Nothing is stored, and a route is a conjecture, never evidence.
+
+    Uses at most 2*depth*len(rows)+CAPACITY units of `meter`, which raises when exhausted.
+    """
+    if type(depth) is not int or not 1<=depth<=DEPTH:
+        raise ValueError("Profundidad fuera de rango")
+    limit = depth if compose else 1
+    now = _state(signals)
+    inhibited = []
+
+    def inhibit(reason,start,action,refs):
+        inhibited.append(dict(reason=reason,action=action,start=dict(sorted(start)),provenance=refs))
+
+    outgoing = defaultdict(list)
+    for (start,action),past in _observed(rows,meter).items():
+        outcome = past[-1][0]
+        run = list(takewhile(lambda x: x[0]==outcome,reversed(past)))[::-1]
+        trust = strength(Fraction(len(run)))
+        if outcome is None:
+            reason = "sin sucesor" if past[-1][1] is None else "sin cambio"
+        elif trust<NEUTRAL:  # One outcome is an event; a second one makes it a regularity.
+            reason = "contradicción" if len(past)>len(run) else "sin recurrencia"
+        elif start==now and action not in actions:
+            reason = "no admisible"
+        elif outcome==now:
+            reason = "ciclo"
+        else:
+            hits = sum(x[0]==outcome for x in past)
+            outgoing[start].append((start,action,outcome,Fraction(hits,len(past)),
+                                    Fraction(sum(x[3] for x in run),len(run)),trust,past,run))
+            continue
+        inhibit(reason,start,action,[x[2] for x in past])
+
+    # Only operations that the present state can lead to are worth composing.
+    into = defaultdict(list)
+    seen,frontier = {now},[now]
+    for _ in range(limit):
+        following = []
+        for state in frontier:
+            arcs = outgoing.get(state,())
+            meter.take(len(arcs))
+            for arc in arcs:
+                into[arc[2]].append(arc)
+                if arc[2]!=GOAL and arc[2] not in seen:
+                    seen.add(arc[2])
+                    following.append(arc[2])
+        frontier = following
+
+    # A route sorts by (-rate, cost, -score, steps). Exact fractions keep ties exact.
+    routes = defaultdict(list)
+    fresh = {GOAL:[(Fraction(-1),Fraction(0),Fraction(-1),(),())]}
+    count = deepest = 0
+    circular = set()
+    for size in range(1,limit+1):
+        grown = defaultdict(list)
+        for state,continuations in fresh.items():
+            for arc in into.get(state,()):
+                start,action,_,rate,cost,trust,_,run = arc
+                for r,c,s,steps,arcs in continuations:
+                    meter.take()
+                    if any(start==x[0] for x in arcs):
+                        if (start,action) not in circular:
+                            circular.add((start,action))
+                            inhibit("ciclo",start,action,[x[2] for x in run])
+                        continue
+                    count += 1
+                    grown[start].append((r*rate,c+cost,s*trust,(action,*steps),(arc,*arcs)))
+        if not grown:
+            break
+        deepest = size
+        fresh = {}
+        for state,new in grown.items():
+            routes[state] = nsmallest(CAPACITY,routes[state]+new,key=lambda x: x[:4])
+            fresh[state] = [x for x in routes[state] if len(x[3])==size]
+
+    found = routes.get(now,[])
+    # Routes are already ordered, so equal rates are attended from the cheapest one.
+    focus = attend({str(i):float(-x[0]) for i,x in enumerate(found)},meter)
+    ranked = [dict(_describe(found[int(f.key)][4]),share=f.share) for f in focus]
+    if not ranked:
+        inhibit("sin ruta",now,None,[])
+    return dict(selected=ranked[0] if ranked else None,alternatives=ranked[1:],
+                inhibited=inhibited,depth=deepest,count=count)

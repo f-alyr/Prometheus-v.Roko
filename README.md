@@ -4,6 +4,10 @@ El motor aprende marcos y composiciones en SQLite. El usuario puede revisar
 cada salto y corregir una predicción sin penalizar otras operaciones.
 El motor de conversación con reglas manuales sigue bajo --legacy.
 
+## Reflexión experimental sobre operaciones
+
+Con `--dialogue --reflective`, el regulador puede comparar evocación y exploración a partir de transiciones observadas. Usa `/mente` para ver la última decisión y `/operaciones` para reconstruir propuestas y resultados del contexto. El modo habitual conserva su política. El [informe](REFLECTION.md) explica el [protocolo](PROTOCOL_REFLECTION.md), los límites de transferencia y el coste de la búsqueda.
+
 ## Autorrepresentación y control de segundo orden
 
 En diálogo, `/operaciones` muestra lo que el motor ha aprendido de su actividad.

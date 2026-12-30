@@ -1,0 +1,3166 @@
+{
+  "protocol": "PROTOCOL_REFLECTION.md",
+  "mode": "reflection",
+  "held_out": true,
+  "seeds": [
+    91000,
+    91001,
+    91002,
+    91003,
+    91004,
+    91005,
+    91006,
+    91007,
+    91008,
+    91009,
+    91010,
+    91011,
+    91012,
+    91013,
+    91014,
+    91015,
+    91016,
+    91017,
+    91018,
+    91019,
+    91020,
+    91021,
+    91022,
+    91023,
+    91024,
+    91025,
+    91026,
+    91027,
+    91028,
+    91029,
+    91030,
+    91031,
+    91032,
+    91033,
+    91034,
+    91035,
+    91036,
+    91037,
+    91038,
+    91039
+  ],
+  "engine": {
+    "metacognition_sha256": "fe3a21a332d672a1b45ed1ddcf2ab7e0bc0ea131ffba596de9f2bc1d571a6ac1",
+    "supports_reflection": true
+  },
+  "limits": {
+    "steps": 8,
+    "repeats": 2,
+    "rounds": 6,
+    "simulations": 20
+  },
+  "aggregate": {
+    "A": {
+      "composed": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 11,
+          "outcomes": {
+            "dead_end": 29,
+            "success": 11
+          },
+          "decisions": {
+            "correct": 36,
+            "error": 43,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 11,
+            "error": 29,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 168,
+          "first_order_work": 3487,
+          "second_order_work": 447,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 244,
+          "first_order_work": 5612,
+          "second_order_work": 688,
+          "reflection_work": 6025,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "composed_optional": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 9,
+          "outcomes": {
+            "abstention": 12,
+            "dead_end": 19,
+            "success": 9
+          },
+          "decisions": {
+            "correct": 35,
+            "error": 36,
+            "abstention": 12
+          },
+          "first_decisions": {
+            "correct": 13,
+            "error": 20,
+            "abstention": 7
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 137,
+          "first_order_work": 4951,
+          "second_order_work": 600,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 244,
+          "first_order_work": 7399,
+          "second_order_work": 891,
+          "reflection_work": 7569,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "direct": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 80,
+          "first_order_work": 1734,
+          "second_order_work": 200,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 80,
+          "first_order_work": 1734,
+          "second_order_work": 200,
+          "reflection_work": 1710,
+          "reflections": 40,
+          "simulations": 40,
+          "max_depth": 1,
+          "recommendations": 40,
+          "recommendations_executed": 40,
+          "predicted_arrivals_observed": 40,
+          "statuses": {
+            "completed": 40
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "no_route": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 0,
+          "outcomes": {
+            "abstention": 17,
+            "dead_end": 23
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 69,
+            "abstention": 17
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 33,
+            "abstention": 7
+          },
+          "correct_abstentions": 17,
+          "operation_cost": 135,
+          "first_order_work": 5118,
+          "second_order_work": 602,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 0,
+          "outcomes": {
+            "abstention": 17,
+            "dead_end": 23
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 69,
+            "abstention": 17
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 33,
+            "abstention": 7
+          },
+          "correct_abstentions": 17,
+          "operation_cost": 135,
+          "first_order_work": 5118,
+          "second_order_work": 602,
+          "reflection_work": 4910,
+          "reflections": 86,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "no_path": 86
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "incompatible": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 9,
+          "outcomes": {
+            "abstention": 11,
+            "dead_end": 20,
+            "success": 9
+          },
+          "decisions": {
+            "correct": 49,
+            "error": 37,
+            "abstention": 11
+          },
+          "first_decisions": {
+            "correct": 26,
+            "error": 7,
+            "abstention": 7
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 165,
+          "first_order_work": 5235,
+          "second_order_work": 711,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 26,
+          "outcomes": {
+            "abstention": 7,
+            "dead_end": 7,
+            "success": 26
+          },
+          "decisions": {
+            "correct": 90,
+            "error": 7,
+            "abstention": 7
+          },
+          "first_decisions": {
+            "correct": 26,
+            "error": 7,
+            "abstention": 7
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 193,
+          "first_order_work": 5762,
+          "second_order_work": 769,
+          "reflection_work": 6031,
+          "reflections": 104,
+          "simulations": 122,
+          "max_depth": 4,
+          "recommendations": 64,
+          "recommendations_executed": 64,
+          "predicted_arrivals_observed": 64,
+          "statuses": {
+            "completed": 26,
+            "no_path": 40,
+            "reached": 38
+          },
+          "goals": {
+            "selected": 38,
+            "used": 38,
+            "reached": 38,
+            "completed": 38
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "informant": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1200,
+          "first_order_work": 1971,
+          "second_order_work": 280,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "requests": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 234,
+          "first_order_work": 6016,
+          "second_order_work": 680,
+          "reflection_work": 6888,
+          "reflections": 120,
+          "simulations": 441,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "requests": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "fails": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 5,
+          "outcomes": {
+            "dead_end": 35,
+            "success": 5
+          },
+          "decisions": {
+            "correct": 17,
+            "error": 37,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 9,
+            "error": 31,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 88,
+          "first_order_work": 2425,
+          "second_order_work": 291,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 13,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 233,
+          "first_order_work": 5616,
+          "second_order_work": 669,
+          "reflection_work": 6094,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "no_subgoals": {
+          "trials": 40,
+          "successes": 5,
+          "outcomes": {
+            "dead_end": 35,
+            "success": 5
+          },
+          "decisions": {
+            "correct": 17,
+            "error": 37,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 9,
+            "error": 31,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 88,
+          "first_order_work": 2425,
+          "second_order_work": 291,
+          "reflection_work": 2658,
+          "reflections": 54,
+          "simulations": 152,
+          "max_depth": 4,
+          "recommendations": 54,
+          "recommendations_executed": 17,
+          "predicted_arrivals_observed": 17,
+          "statuses": {
+            "completed": 5,
+            "goal_blocked": 49
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 13,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "expensive": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1200,
+          "first_order_work": 1726,
+          "second_order_work": 219,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 233,
+          "first_order_work": 5611,
+          "second_order_work": 866,
+          "reflection_work": 6395,
+          "reflections": 120,
+          "simulations": 439,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "no_subgoals": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1200,
+          "first_order_work": 1726,
+          "second_order_work": 219,
+          "reflection_work": 1986,
+          "reflections": 40,
+          "simulations": 160,
+          "max_depth": 4,
+          "recommendations": 40,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "goal_blocked": 40
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "took_direct": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "local": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 10,
+          "outcomes": {
+            "dead_end": 30,
+            "success": 10
+          },
+          "decisions": {
+            "correct": 36,
+            "error": 49,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 13,
+            "error": 27,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 179,
+          "first_order_work": 5410,
+          "second_order_work": 481,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 13,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "ordinary_without_source": {
+          "trials": 40,
+          "successes": 10,
+          "outcomes": {
+            "dead_end": 30,
+            "success": 10
+          },
+          "decisions": {
+            "correct": 36,
+            "error": 49,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 13,
+            "error": 27,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 179,
+          "first_order_work": 3838,
+          "second_order_work": 481,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 13,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 239,
+          "first_order_work": 7934,
+          "second_order_work": 696,
+          "reflection_work": 10679,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact_without_source": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 239,
+          "first_order_work": 5618,
+          "second_order_work": 696,
+          "reflection_work": 6047,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "strict": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 5,
+          "outcomes": {
+            "dead_end": 35,
+            "success": 5
+          },
+          "decisions": {
+            "correct": 31,
+            "error": 60,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 190,
+          "first_order_work": 4550,
+          "second_order_work": 477,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 12,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "ordinary_without_source": {
+          "trials": 40,
+          "successes": 5,
+          "outcomes": {
+            "dead_end": 35,
+            "success": 5
+          },
+          "decisions": {
+            "correct": 31,
+            "error": 60,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 190,
+          "first_order_work": 2894,
+          "second_order_work": 477,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 12,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 6,
+          "outcomes": {
+            "dead_end": 34,
+            "success": 6
+          },
+          "decisions": {
+            "correct": 33,
+            "error": 58,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 186,
+          "first_order_work": 4558,
+          "second_order_work": 477,
+          "reflection_work": 5972,
+          "reflections": 91,
+          "simulations": 3,
+          "max_depth": 2,
+          "recommendations": 2,
+          "recommendations_executed": 2,
+          "predicted_arrivals_observed": 2,
+          "statuses": {
+            "completed": 1,
+            "no_path": 89,
+            "reached": 1
+          },
+          "goals": {
+            "selected": 1,
+            "used": 1,
+            "reached": 1,
+            "completed": 1
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 12,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact_without_source": {
+          "trials": 40,
+          "successes": 6,
+          "outcomes": {
+            "dead_end": 34,
+            "success": 6
+          },
+          "decisions": {
+            "correct": 33,
+            "error": 58,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 186,
+          "first_order_work": 2902,
+          "second_order_work": 477,
+          "reflection_work": 2660,
+          "reflections": 91,
+          "simulations": 3,
+          "max_depth": 2,
+          "recommendations": 2,
+          "recommendations_executed": 2,
+          "predicted_arrivals_observed": 2,
+          "statuses": {
+            "completed": 1,
+            "no_path": 89,
+            "reached": 1
+          },
+          "goals": {
+            "selected": 1,
+            "used": 1,
+            "reached": 1,
+            "completed": 1
+          },
+          "discarded": 0,
+          "observations": {
+            "first_correct": {
+              "sum": 12,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "D": {
+      "unchanged": {
+        "ordinary": {
+          "trials": 240,
+          "successes": 90,
+          "outcomes": {
+            "dead_end": 150,
+            "success": 90
+          },
+          "decisions": {
+            "correct": 335,
+            "error": 184,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 159,
+            "error": 81,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 953,
+          "first_order_work": 40646,
+          "second_order_work": 7003,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 49,
+              "defined": 36,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 69,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 14,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 8,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 240,
+          "successes": 240,
+          "outcomes": {
+            "success": 240
+          },
+          "decisions": {
+            "correct": 720,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 240,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 720,
+          "first_order_work": 56363,
+          "second_order_work": 5795,
+          "reflection_work": 78128,
+          "reflections": 720,
+          "simulations": 3863,
+          "max_depth": 7,
+          "recommendations": 720,
+          "recommendations_executed": 720,
+          "predicted_arrivals_observed": 720,
+          "statuses": {
+            "completed": 240,
+            "reached": 480
+          },
+          "goals": {
+            "selected": 480,
+            "used": 480,
+            "reached": 480,
+            "completed": 480
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 240,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "transition": {
+        "ordinary": {
+          "trials": 240,
+          "successes": 45,
+          "outcomes": {
+            "dead_end": 195,
+            "success": 45
+          },
+          "decisions": {
+            "correct": 170,
+            "error": 259,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 78,
+            "error": 162,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 831,
+          "first_order_work": 33440,
+          "second_order_work": 5548,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 78,
+              "defined": 32,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 59,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 8,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 7,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 240,
+          "successes": 200,
+          "outcomes": {
+            "dead_end": 40,
+            "success": 200
+          },
+          "decisions": {
+            "correct": 603,
+            "error": 57,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 200,
+            "error": 40,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1600,
+          "first_order_work": 53786,
+          "second_order_work": 10220,
+          "reflection_work": 64846,
+          "reflections": 660,
+          "simulations": 1644,
+          "max_depth": 7,
+          "recommendations": 660,
+          "recommendations_executed": 660,
+          "predicted_arrivals_observed": 620,
+          "statuses": {
+            "completed": 200,
+            "discarded": 40,
+            "reached": 420
+          },
+          "goals": {
+            "selected": 460,
+            "used": 460,
+            "reached": 420,
+            "completed": 400
+          },
+          "discarded": 40,
+          "observations": {
+            "abandoned_after": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "terminal": {
+        "ordinary": {
+          "trials": 240,
+          "successes": 45,
+          "outcomes": {
+            "dead_end": 195,
+            "success": 45
+          },
+          "decisions": {
+            "correct": 186,
+            "error": 333,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 76,
+            "error": 164,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 953,
+          "first_order_work": 40646,
+          "second_order_work": 6523,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 73,
+              "defined": 32,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 45,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 7,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 6,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 240,
+          "successes": 200,
+          "outcomes": {
+            "dead_end": 40,
+            "success": 200
+          },
+          "decisions": {
+            "correct": 617,
+            "error": 103,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 200,
+            "error": 40,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1660,
+          "first_order_work": 59331,
+          "second_order_work": 10456,
+          "reflection_work": 72787,
+          "reflections": 720,
+          "simulations": 1946,
+          "max_depth": 7,
+          "recommendations": 720,
+          "recommendations_executed": 720,
+          "predicted_arrivals_observed": 680,
+          "statuses": {
+            "completed": 200,
+            "reached": 480,
+            "refuted": 40
+          },
+          "goals": {
+            "selected": 480,
+            "used": 480,
+            "reached": 480,
+            "completed": 400
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "used_arc_before": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "displaced": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 22,
+          "outcomes": {
+            "dead_end": 18,
+            "success": 22
+          },
+          "decisions": {
+            "correct": 44,
+            "error": 27,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 26,
+            "error": 14,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 112,
+          "first_order_work": 5285,
+          "second_order_work": 672,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {}
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 80,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 207,
+          "first_order_work": 6117,
+          "second_order_work": 594,
+          "reflection_work": 6269,
+          "reflections": 80,
+          "simulations": 133,
+          "max_depth": 3,
+          "recommendations": 80,
+          "recommendations_executed": 80,
+          "predicted_arrivals_observed": 80,
+          "statuses": {
+            "completed": 40,
+            "reached": 40
+          },
+          "goals": {
+            "selected": 40,
+            "used": 40,
+            "reached": 40,
+            "completed": 40
+          },
+          "discarded": 0,
+          "observations": {}
+        }
+      },
+      "other_goal": {
+        "intact": {
+          "observations": {
+            "route_for_known_goal": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "route_for_other_goal": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "E": {
+      "contradicted": {
+        "ordinary": {
+          "trials": 240,
+          "successes": 0,
+          "outcomes": {
+            "abstention": 96,
+            "dead_end": 144
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 312,
+            "abstention": 96
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 191,
+            "abstention": 49
+          },
+          "correct_abstentions": 96,
+          "operation_cost": 641,
+          "first_order_work": 25625,
+          "second_order_work": 3164,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "abandoned_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 48,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 240,
+          "successes": 0,
+          "outcomes": {
+            "abstention": 91,
+            "dead_end": 149
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 316,
+            "abstention": 91
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 196,
+            "abstention": 44
+          },
+          "correct_abstentions": 91,
+          "operation_cost": 644,
+          "first_order_work": 25583,
+          "second_order_work": 3122,
+          "reflection_work": 25594,
+          "reflections": 407,
+          "simulations": 210,
+          "max_depth": 4,
+          "recommendations": 90,
+          "recommendations_executed": 90,
+          "predicted_arrivals_observed": 50,
+          "statuses": {
+            "discarded": 19,
+            "no_path": 317,
+            "reached": 50,
+            "refuted": 21
+          },
+          "goals": {
+            "selected": 69,
+            "used": 69,
+            "reached": 50,
+            "completed": 0
+          },
+          "discarded": 19,
+          "observations": {
+            "abandoned_after": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "recovered_after": {
+              "sum": 0,
+              "defined": 0,
+              "seeds": 40
+            },
+            "invalid_arc_executions": {
+              "sum": 58,
+              "defined": 40,
+              "seeds": 40
+            },
+            "last_round_success": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      },
+      "simulated": {
+        "intact": {
+          "observations": {
+            "predicts_false_arc": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "reflection_writes_nothing": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "simulation_earns_no_evidence": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "predictions_unchanged": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "traces_stable": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "simulations_in_repetitions": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "choice_agrees_with_reflection": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "other_context_isolated": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "simulations_first_time": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "depth": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "F": {
+      "equivalent": {
+        "ordinary": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 67,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "intact": {
+          "trials": 40,
+          "successes": 40,
+          "outcomes": {
+            "success": 40
+          },
+          "decisions": {
+            "correct": 120,
+            "error": 0,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 40,
+            "error": 0,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 237,
+          "first_order_work": 5617,
+          "second_order_work": 683,
+          "reflection_work": 6000,
+          "reflections": 120,
+          "simulations": 253,
+          "max_depth": 4,
+          "recommendations": 120,
+          "recommendations_executed": 120,
+          "predicted_arrivals_observed": 120,
+          "statuses": {
+            "completed": 40,
+            "reached": 80
+          },
+          "goals": {
+            "selected": 80,
+            "used": 80,
+            "reached": 80,
+            "completed": 80
+          },
+          "discarded": 0,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 53,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "no_access": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 0,
+          "reflections": 86,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "no_access": 86
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 67,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "no_compose": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 3538,
+          "reflections": 86,
+          "simulations": 15,
+          "max_depth": 1,
+          "recommendations": 15,
+          "recommendations_executed": 15,
+          "predicted_arrivals_observed": 15,
+          "statuses": {
+            "completed": 15,
+            "no_path": 71
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 67,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "no_subgoals": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 4161,
+          "reflections": 86,
+          "simulations": 217,
+          "max_depth": 4,
+          "recommendations": 86,
+          "recommendations_executed": 47,
+          "predicted_arrivals_observed": 47,
+          "statuses": {
+            "completed": 15,
+            "goal_blocked": 71
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 67,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        },
+        "permuted": {
+          "trials": 40,
+          "successes": 0,
+          "outcomes": {
+            "dead_end": 22,
+            "limit": 18
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 166,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 40,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 317,
+          "first_order_work": 7621,
+          "second_order_work": 987,
+          "reflection_work": 8158,
+          "reflections": 166,
+          "simulations": 318,
+          "max_depth": 3,
+          "recommendations": 166,
+          "recommendations_executed": 166,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "discarded": 118,
+            "refuted": 48
+          },
+          "goals": {
+            "selected": 118,
+            "used": 118,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 118,
+          "observations": {
+            "isolated_decisions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "isolated_correct": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            },
+            "equal_start": {
+              "sum": 40,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_first_order_predictions": {
+              "sum": 120,
+              "defined": 40,
+              "seeds": 40
+            },
+            "changed_actions": {
+              "sum": 88,
+              "defined": 40,
+              "seeds": 40
+            },
+            "same_trace_as_intact": {
+              "sum": 0,
+              "defined": 40,
+              "seeds": 40
+            }
+          }
+        }
+      }
+    },
+    "G": {
+      "by_arm": {
+        "ordinary": {
+          "trials": 1440,
+          "successes": 386,
+          "outcomes": {
+            "abstention": 136,
+            "dead_end": 918,
+            "success": 386
+          },
+          "decisions": {
+            "correct": 1106,
+            "error": 1485,
+            "abstention": 136
+          },
+          "first_decisions": {
+            "correct": 555,
+            "error": 815,
+            "abstention": 70
+          },
+          "correct_abstentions": 113,
+          "operation_cost": 7207,
+          "first_order_work": 186121,
+          "second_order_work": 27734,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0
+        },
+        "intact": {
+          "trials": 1440,
+          "successes": 1032,
+          "outcomes": {
+            "abstention": 115,
+            "dead_end": 293,
+            "success": 1032
+          },
+          "decisions": {
+            "correct": 3023,
+            "error": 610,
+            "abstention": 115
+          },
+          "first_decisions": {
+            "correct": 1038,
+            "error": 344,
+            "abstention": 58
+          },
+          "correct_abstentions": 108,
+          "operation_cost": 7089,
+          "first_order_work": 262157,
+          "second_order_work": 37408,
+          "reflection_work": 315897,
+          "reflections": 3748,
+          "simulations": 10106,
+          "max_depth": 7,
+          "recommendations": 3216,
+          "recommendations_executed": 3216,
+          "predicted_arrivals_observed": 3096,
+          "statuses": {
+            "completed": 1027,
+            "discarded": 59,
+            "no_path": 532,
+            "reached": 2069,
+            "refuted": 61
+          },
+          "goals": {
+            "selected": 2128,
+            "used": 2128,
+            "reached": 2069,
+            "completed": 1919
+          },
+          "discarded": 59
+        },
+        "no_subgoals": {
+          "trials": 120,
+          "successes": 60,
+          "outcomes": {
+            "dead_end": 60,
+            "success": 60
+          },
+          "decisions": {
+            "correct": 104,
+            "error": 76,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 61,
+            "error": 59,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 1463,
+          "first_order_work": 8023,
+          "second_order_work": 1026,
+          "reflection_work": 8805,
+          "reflections": 180,
+          "simulations": 529,
+          "max_depth": 4,
+          "recommendations": 180,
+          "recommendations_executed": 64,
+          "predicted_arrivals_observed": 64,
+          "statuses": {
+            "completed": 20,
+            "goal_blocked": 160
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0
+        },
+        "ordinary_without_source": {
+          "trials": 80,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 65,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 67,
+            "error": 109,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 25,
+            "error": 55,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 369,
+          "first_order_work": 6732,
+          "second_order_work": 958,
+          "reflection_work": 0,
+          "reflections": 0,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {},
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0
+        },
+        "intact_without_source": {
+          "trials": 80,
+          "successes": 46,
+          "outcomes": {
+            "dead_end": 34,
+            "success": 46
+          },
+          "decisions": {
+            "correct": 153,
+            "error": 58,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 52,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 425,
+          "first_order_work": 8520,
+          "second_order_work": 1173,
+          "reflection_work": 8707,
+          "reflections": 211,
+          "simulations": 256,
+          "max_depth": 4,
+          "recommendations": 122,
+          "recommendations_executed": 122,
+          "predicted_arrivals_observed": 122,
+          "statuses": {
+            "completed": 41,
+            "no_path": 89,
+            "reached": 81
+          },
+          "goals": {
+            "selected": 81,
+            "used": 81,
+            "reached": 81,
+            "completed": 81
+          },
+          "discarded": 0
+        },
+        "no_access": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 0,
+          "reflections": 86,
+          "simulations": 0,
+          "max_depth": 0,
+          "recommendations": 0,
+          "recommendations_executed": 0,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "no_access": 86
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0
+        },
+        "no_compose": {
+          "trials": 40,
+          "successes": 15,
+          "outcomes": {
+            "dead_end": 25,
+            "success": 15
+          },
+          "decisions": {
+            "correct": 47,
+            "error": 39,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 12,
+            "error": 28,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 175,
+          "first_order_work": 3872,
+          "second_order_work": 516,
+          "reflection_work": 3538,
+          "reflections": 86,
+          "simulations": 15,
+          "max_depth": 1,
+          "recommendations": 15,
+          "recommendations_executed": 15,
+          "predicted_arrivals_observed": 15,
+          "statuses": {
+            "completed": 15,
+            "no_path": 71
+          },
+          "goals": {
+            "selected": 0,
+            "used": 0,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 0
+        },
+        "permuted": {
+          "trials": 40,
+          "successes": 0,
+          "outcomes": {
+            "dead_end": 22,
+            "limit": 18
+          },
+          "decisions": {
+            "correct": 0,
+            "error": 166,
+            "abstention": 0
+          },
+          "first_decisions": {
+            "correct": 0,
+            "error": 40,
+            "abstention": 0
+          },
+          "correct_abstentions": 0,
+          "operation_cost": 317,
+          "first_order_work": 7621,
+          "second_order_work": 987,
+          "reflection_work": 8158,
+          "reflections": 166,
+          "simulations": 318,
+          "max_depth": 3,
+          "recommendations": 166,
+          "recommendations_executed": 166,
+          "predicted_arrivals_observed": 0,
+          "statuses": {
+            "discarded": 118,
+            "refuted": 48
+          },
+          "goals": {
+            "selected": 118,
+            "used": 118,
+            "reached": 0,
+            "completed": 0
+          },
+          "discarded": 118
+        }
+      },
+      "without_benefit": [
+        {
+          "experiment": "A",
+          "condition": "direct",
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 0,
+            "second_order_work": 0,
+            "reflection_work": 1710
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "experiment": "A",
+          "condition": "no_route",
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 0,
+            "second_order_work": 0,
+            "reflection_work": 4910
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "experiment": "A",
+          "condition": "informant",
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": -966,
+            "first_order_work": 4045,
+            "second_order_work": 400,
+            "reflection_work": 6888
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "experiment": "B",
+          "condition": "expensive",
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": -967,
+            "first_order_work": 3885,
+            "second_order_work": 647,
+            "reflection_work": 6395
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "experiment": "E",
+          "condition": "contradicted",
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 3,
+            "first_order_work": -42,
+            "second_order_work": -42,
+            "reflection_work": 25594
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ],
+      "adverse": [],
+      "external_consultations": null,
+      "note": "Solo A/informant tiene un canal simulado. Las consultas figuran en observations.requests.",
+      "simulated_requests_avoided": 40
+    }
+  },
+  "contrasts": {
+    "A": {
+      "composed": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 29,
+          "seeds_better": 29,
+          "seeds_worse": 0,
+          "seeds_equal": 11,
+          "additional": {
+            "operation_cost": 76,
+            "first_order_work": 2125,
+            "second_order_work": 241,
+            "reflection_work": 6025
+          },
+          "successes_per_1000_additional_work": 3.4561
+        }
+      ],
+      "composed_optional": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 31,
+          "seeds_better": 31,
+          "seeds_worse": 0,
+          "seeds_equal": 9,
+          "additional": {
+            "operation_cost": 107,
+            "first_order_work": 2448,
+            "second_order_work": 291,
+            "reflection_work": 7569
+          },
+          "successes_per_1000_additional_work": 3.0074
+        }
+      ],
+      "direct": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 0,
+            "second_order_work": 0,
+            "reflection_work": 1710
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ],
+      "no_route": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 0,
+            "second_order_work": 0,
+            "reflection_work": 4910
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ],
+      "incompatible": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 17,
+          "seeds_better": 17,
+          "seeds_worse": 0,
+          "seeds_equal": 23,
+          "additional": {
+            "operation_cost": 28,
+            "first_order_work": 527,
+            "second_order_work": 58,
+            "reflection_work": 6031
+          },
+          "successes_per_1000_additional_work": 2.5695
+        }
+      ],
+      "informant": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": -966,
+            "first_order_work": 4045,
+            "second_order_work": 400,
+            "reflection_work": 6888
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ]
+    },
+    "B": {
+      "fails": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 35,
+          "seeds_better": 35,
+          "seeds_worse": 0,
+          "seeds_equal": 5,
+          "additional": {
+            "operation_cost": 145,
+            "first_order_work": 3191,
+            "second_order_work": 378,
+            "reflection_work": 6094
+          },
+          "successes_per_1000_additional_work": 3.6221
+        },
+        {
+          "arm": "intact",
+          "control": "no_subgoals",
+          "additional_successes": 35,
+          "seeds_better": 35,
+          "seeds_worse": 0,
+          "seeds_equal": 5,
+          "additional": {
+            "operation_cost": 145,
+            "first_order_work": 3191,
+            "second_order_work": 378,
+            "reflection_work": 3436
+          },
+          "successes_per_1000_additional_work": 4.9964
+        }
+      ],
+      "expensive": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": -967,
+            "first_order_work": 3885,
+            "second_order_work": 647,
+            "reflection_work": 6395
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "arm": "intact",
+          "control": "no_subgoals",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": -967,
+            "first_order_work": 3885,
+            "second_order_work": 647,
+            "reflection_work": 4409
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ]
+    },
+    "C": {
+      "local": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 30,
+          "seeds_better": 30,
+          "seeds_worse": 0,
+          "seeds_equal": 10,
+          "additional": {
+            "operation_cost": 60,
+            "first_order_work": 2524,
+            "second_order_work": 215,
+            "reflection_work": 10679
+          },
+          "successes_per_1000_additional_work": 2.2358
+        },
+        {
+          "arm": "ordinary",
+          "control": "ordinary_without_source",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 1572,
+            "second_order_work": 0,
+            "reflection_work": 0
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "arm": "intact",
+          "control": "intact_without_source",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 2316,
+            "second_order_work": 0,
+            "reflection_work": 4632
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ],
+      "strict": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 1,
+          "seeds_better": 1,
+          "seeds_worse": 0,
+          "seeds_equal": 39,
+          "additional": {
+            "operation_cost": -4,
+            "first_order_work": 8,
+            "second_order_work": 0,
+            "reflection_work": 5972
+          },
+          "successes_per_1000_additional_work": 0.1672
+        },
+        {
+          "arm": "ordinary",
+          "control": "ordinary_without_source",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 1656,
+            "second_order_work": 0,
+            "reflection_work": 0
+          },
+          "successes_per_1000_additional_work": 0.0
+        },
+        {
+          "arm": "intact",
+          "control": "intact_without_source",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 0,
+            "first_order_work": 1656,
+            "second_order_work": 0,
+            "reflection_work": 3312
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ]
+    },
+    "D": {
+      "unchanged": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 150,
+          "seeds_better": 40,
+          "seeds_worse": 0,
+          "seeds_equal": 0,
+          "additional": {
+            "operation_cost": -233,
+            "first_order_work": 15717,
+            "second_order_work": -1208,
+            "reflection_work": 78128
+          },
+          "successes_per_1000_additional_work": 1.6192
+        }
+      ],
+      "transition": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 155,
+          "seeds_better": 40,
+          "seeds_worse": 0,
+          "seeds_equal": 0,
+          "additional": {
+            "operation_cost": 769,
+            "first_order_work": 20346,
+            "second_order_work": 4672,
+            "reflection_work": 64846
+          },
+          "successes_per_1000_additional_work": 1.7248
+        }
+      ],
+      "terminal": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 155,
+          "seeds_better": 40,
+          "seeds_worse": 0,
+          "seeds_equal": 0,
+          "additional": {
+            "operation_cost": 707,
+            "first_order_work": 18685,
+            "second_order_work": 3933,
+            "reflection_work": 72787
+          },
+          "successes_per_1000_additional_work": 1.6247
+        }
+      ],
+      "displaced": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 18,
+          "seeds_better": 18,
+          "seeds_worse": 0,
+          "seeds_equal": 22,
+          "additional": {
+            "operation_cost": 95,
+            "first_order_work": 832,
+            "second_order_work": -78,
+            "reflection_work": 6269
+          },
+          "successes_per_1000_additional_work": 2.563
+        }
+      ],
+      "other_goal": []
+    },
+    "E": {
+      "contradicted": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 0,
+          "seeds_better": 0,
+          "seeds_worse": 0,
+          "seeds_equal": 40,
+          "additional": {
+            "operation_cost": 3,
+            "first_order_work": -42,
+            "second_order_work": -42,
+            "reflection_work": 25594
+          },
+          "successes_per_1000_additional_work": 0.0
+        }
+      ],
+      "simulated": []
+    },
+    "F": {
+      "equivalent": [
+        {
+          "arm": "intact",
+          "control": "ordinary",
+          "additional_successes": 25,
+          "seeds_better": 25,
+          "seeds_worse": 0,
+          "seeds_equal": 15,
+          "additional": {
+            "operation_cost": 62,
+            "first_order_work": 1745,
+            "second_order_work": 167,
+            "reflection_work": 6000
+          },
+          "successes_per_1000_additional_work": 3.1598
+        },
+        {
+          "arm": "intact",
+          "control": "no_access",
+          "additional_successes": 25,
+          "seeds_better": 25,
+          "seeds_worse": 0,
+          "seeds_equal": 15,
+          "additional": {
+            "operation_cost": 62,
+            "first_order_work": 1745,
+            "second_order_work": 167,
+            "reflection_work": 6000
+          },
+          "successes_per_1000_additional_work": 3.1598
+        },
+        {
+          "arm": "intact",
+          "control": "no_compose",
+          "additional_successes": 25,
+          "seeds_better": 25,
+          "seeds_worse": 0,
+          "seeds_equal": 15,
+          "additional": {
+            "operation_cost": 62,
+            "first_order_work": 1745,
+            "second_order_work": 167,
+            "reflection_work": 2462
+          },
+          "successes_per_1000_additional_work": 5.7156
+        },
+        {
+          "arm": "intact",
+          "control": "no_subgoals",
+          "additional_successes": 25,
+          "seeds_better": 25,
+          "seeds_worse": 0,
+          "seeds_equal": 15,
+          "additional": {
+            "operation_cost": 62,
+            "first_order_work": 1745,
+            "second_order_work": 167,
+            "reflection_work": 1839
+          },
+          "successes_per_1000_additional_work": 6.6649
+        },
+        {
+          "arm": "intact",
+          "control": "permuted",
+          "additional_successes": 40,
+          "seeds_better": 40,
+          "seeds_worse": 0,
+          "seeds_equal": 0,
+          "additional": {
+            "operation_cost": -80,
+            "first_order_work": -2004,
+            "second_order_work": -304,
+            "reflection_work": -2158
+          },
+          "successes_per_1000_additional_work": null
+        }
+      ]
+    }
+  }
+}

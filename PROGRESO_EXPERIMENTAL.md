@@ -1,6 +1,6 @@
 # Prometheus · Función de la consolidación
 
-**Estado actual** — Resultados preliminares publicados. Falta reproducción independiente y revisión final.
+**Estado actual** — Concluido y reproducido. Sin fusión.
 
 Base experimental [1dd3677](https://github.com/f-alyr/Prometheus-v.Roko/commit/1dd36778723f06691b3d03d8894322f10541ec28). Rama estable 4c813a2 intacta. Trabajo aislado en `experiments/consolidation/`. El historial de este archivo conserva cada corte publicado.
 
@@ -17,5 +17,6 @@ Base experimental [1dd3677](https://github.com/f-alyr/Prometheus-v.Roko/commit/1
 - Integración previa a la medición. Una predicción consultaba nombres y roles y podía producir dos visitas. Solo la representación utilizada recibe la visita con el coste de ambas consultas. Se conserva la evidencia supervisada. Se mide trabajo de aprendizaje del regulador y se acumula carga sin recorrer el historial. Quince pruebas aprobadas con datos de depuración.
 - Adenda previa al análisis. Se incorpora `global_foco` como control descriptivo con igual política local y alcance global bajo presupuesto. Se cuentan las lecturas efectivas durante cada llamada, incluidas ampliaciones. Cortes acumulados en 1, 8, 64, 128, 256 y 512 tareas con aciertos completos incluso bajo contradicción. Ningún cambio en los criterios de decisión.
 - `14c9a4e` congeló el código. [Resultados por semilla y medias](experiments/consolidation/results.json) de 80–87. Primera medición en 58,54 s. Se conservan capacidad y transferencia según protocolo. La preferencia difiere por 18 puntos, pero la razón media de coste frente a vigilia es 1,136 y 1,088. No supera el control aleatorio.
+- `48ec719` publicó la medición antes de reproducirla. --check coincide. Se comprobó por semilla que el coste al cierre de ambos flujos largos suma todos los componentes. Pasaron las 471 pruebas de tests y experiments.
 
-Continuar con `py -3.12 experiments/consolidation/pilot.py --check` y `py -3.12 -m pytest -q tests experiments`. Mantener diseño y criterios.
+[Informe final y comandos](experiments/consolidation/README.md). La consolidación local ahorró comparaciones, pero no amortizó su coste medio hasta 512 tareas. Se mantiene vigilia PLR como referencia. Sigue abierta la utilidad en tareas que exijan integración diferida o con plazos mayores. No hay ajustes pendientes sobre las reservas.

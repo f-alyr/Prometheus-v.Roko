@@ -21,11 +21,12 @@ def evaluate(seeds=5, rounds=10):
                 rows.append(("conflict", q, (fact.rsplit(" ", 1)[0]+" "+world.fresh(),), ""))
                 for kind, question, context, expected in rows:
                     plain = engine.ask(question, context=context, budget=BUDGET)
+                    overhead = agent.regulation.second.work
                     previous = agent.regulation.last
                     actual = agent.ask(question, context=context, budget=BUDGET)
                     decision = agent.regulation.last
                     work = decision["work"] if decision is not previous else 0
-                    stats = Counter(cases=1, control=work, plain=plain.cost, regulated=actual.cost,
+                    stats = Counter(cases=1, control=work, second=agent.regulation.second.work-overhead, plain=plain.cost, regulated=actual.cost,
                                     wrong=int(actual.text != expected),
                                     changed=int((actual.state, actual.text, actual.gaps) !=
                                                 (plain.state, plain.text, plain.gaps)),

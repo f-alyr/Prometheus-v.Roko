@@ -4,6 +4,78 @@ El motor aprende marcos y composiciones en SQLite. El usuario puede revisar
 cada salto y corregir una predicción sin penalizar otras operaciones.
 El motor de conversación con reglas manuales sigue bajo --legacy.
 
+## Autorrepresentación y control de segundo orden
+
+En diálogo, `/operaciones` muestra lo que el motor ha aprendido de su actividad.
+Desde la terminal, `--operations` recupera esos datos de la base y contexto
+seleccionados. La API equivalente es `Regulation(engine).inspect()` en
+`micro_cognitive_engine.metacognition`.
+
+- `operations` agrupa cada operación por objetivo y efecto. Incluye rasgos
+  compartidos, coste medio y referencias a los episodios.
+- `macros` muestra secuencias de dos pasos. Se necesitan al menos dos casos
+  en que el segundo paso tuvo éxito tras el primero. Para probar una secuencia
+  se conserva lo que esos casos comparten sobre el paso anterior y el estado
+  actual. Los fallos compatibles también cuentan al estimar su utilidad.
+- `criteria` recoge cambios propuestos y escritos en el criterio de selección,
+  sus resultados y si siguen activos, se revisaron o se retiraron. En `/mente`,
+  `last.intervention` incluye la acción original, la lectura interna, la
+  propuesta, su aplicación y el trabajo adicional de la elección.
+- `work` cuenta trabajo del segundo orden en la instancia actual. No se
+  acumula entre sesiones.
+
+El primer paso ya se ejecutó y tuvo una consecuencia observable. Solo cuando
+llega otro evento de la misma familia se considera el segundo paso. Una decisión
+pendiente entre ambos impide asociarlos. La lectura interna refleja el progreso,
+si el resultado contrariaba la expectativa mayoritaria y si superó el coste
+previsto. Cuando la secuencia sugiere una alternativa, se calcula una propuesta
+con el selector habitual. Se escribe el criterio local y se vuelve a seleccionar
+con las expectativas guardadas. No se ejecuta ninguna operación fuera de las
+permitidas para ese evento. La escritura afecta a esa selección y solo vuelve
+a tener efecto si la evidencia vuelve a justificarla.
+
+El objetivo sigue siendo una familia definida por el motor (consulta,
+iniciativa o consolidación). Las secuencias se aprenden entre operaciones ya
+disponibles. No se crean funciones ejecutables ni fines independientes. Las
+tablas m11 conservan hasta 64 pares y 64 criterios por contexto y familia.
+Los episodios anteriores a esta actualización siguen disponibles para el primer
+orden. No se reconstruyen secuencias antiguas sin registro de su continuidad.
+
+### Prueba de intervención
+
+Con `--dialogue --freeze-criteria` se siguen registrando episodios y calculando
+propuestas. Se bloquea la escritura de criterios y su efecto en la decisión.
+Para comparar desde el mismo estado usa copias de la base. El evaluador crea
+copias en memoria y no usa la base del usuario.
+
+```powershell
+py -3.12 -m micro_cognitive_engine.examples.evaluate_second_order
+```
+
+En el ensayo sintético se equilibran dos posibles resultados del primer paso
+y se repite el diseño diez veces cambiando el orden de las etiquetas. Son
+variantes de la misma tarea, no veinte dominios independientes. En cada par,
+el primer orden ve los mismos datos y ambas acciones cuestan una unidad. La
+condición con lectura intercambiada usa la señal real de la otra variante.
+Con la escritura bloqueada se obtiene la misma propuesta que con ella activa.
+
+| Condición | Intacto | Escritura bloqueada | Lecturas intercambiadas |
+|---|---:|---:|---:|
+| El resultado anterior identifica la continuación útil | 20/20 | 10/20 | 0/20 |
+| Ambas continuaciones son válidas | 20/20 | 20/20 | 20/20 |
+
+Al invertir qué continuación era útil, el criterio se aplicó dos veces sin
+éxito. Desde la tercera decisión hasta la octava dejó de intervenir y se
+eligió la alternativa correcta. El coste de cálculo se mide aparte.
+
+En cinco ritmos de enseñanza con el motor real y datos sintéticos, las
+decisiones de sueño con progreso pasaron de 127 a 128 sobre 180. Cuatro ritmos
+quedaron iguales. En el quinto se evitó una espera al pedir el modelo.
+El coste lógico de las operaciones fue 38 870 en ambos casos. La capa de
+segundo orden añadió 1 942 unidades con escritura habilitada. Esto muestra un
+efecto limitado y no demuestra ahorro energético ni mejora general del diálogo.
+
+
 ## Aprendizaje sobre la actividad del motor
 
 En `--dialogue`, `/mente` muestra la última decisión, sus alternativas, los
@@ -60,7 +132,8 @@ sin entrenamiento del regulador.
 consultas en cinco mundos sintéticos. Se obtuvieron las mismas respuestas,
 estados y lagunas, sin agotamientos. Solo 100 consultas sin premisas temporales
 activaron la elección de estrategia. El contador de búsqueda pasó de 44 195 a
-41 825 unidades. El de regulación sumó otras 2 290, con presupuesto propio.
+41 825 unidades. La regulación añadió 2 290 unidades de primer orden y 290
+de segundo orden, para 44 405 en total.
 El resultado depende de la frecuencia de las repeticiones. En las 50 consultas
 de recuperación sin repetición, la regulación añadió más trabajo del que ahorró.
 Estos contadores no incluyen todos los costes de SQLite, CPU o memoria y no

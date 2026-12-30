@@ -11,6 +11,7 @@ import json
 
 from . import trajectory as tr
 from .associative import AssociativeEngine, Meter
+from .second_order import SecondOrder
 
 FAMILIES = ("query","initiative","sleep")
 MEMORY = 64  # Episodes, and unresolved choices, kept per context and family.
@@ -24,6 +25,13 @@ WORK = MEMORY*(MEMORY+4)+ACTIONS
 def _name(value):
     if not isinstance(value,str) or not 1<=len(value)<=NAME:
         raise ValueError("Nombre fuera de rango")
+
+
+def _booleans(traits):
+    if len(traits)>TRAITS or any(type(v) is not bool for v in traits.values()):
+        raise ValueError("Los rasgos deben ser booleanos y acotados")
+    for name in traits:
+        _name(name)
 
 
 def _family(value):
@@ -109,7 +117,7 @@ def select(actions, predictions, rows, state, meter):
 class Regulation:
     """Bounded evidence about the engine's own operations, scoped to its context."""
 
-    def __init__(self, engine: AssociativeEngine):
+    def __init__(self, engine: AssociativeEngine, *, write_enabled: bool = True):
         self.engine = engine
         self.last = None
         # `executescript` would commit a transaction opened by the caller.
@@ -123,6 +131,7 @@ class Regulation:
             "CREATE INDEX IF NOT EXISTS m10_choices ON m10_choice(ctx,family,id)",
             "CREATE INDEX IF NOT EXISTS m10_episodes ON m10_episode(ctx,family,id)"):
             engine.db.execute(statement)
+        self.second = SecondOrder(engine,MEMORY,ACTIONS,write_enabled)
 
     @contextmanager
     def _transaction(self):
@@ -142,17 +151,23 @@ class Regulation:
         finally:
             db.execute("RELEASE m10")
 
-    def choose(self, family: str, signals: dict[str,bool], actions: tuple[str,...]) -> dict:
-        """Predict every admissible action and select one. Untried actions stay neutral."""
+    def choose(self, family: str, signals: dict[str,bool], actions: tuple[str,...], *,
+               reading: dict[str,bool] | None = None) -> dict:
+        """Predict every admissible action and select one. Untried actions stay neutral.
+
+        `reading` replaces only what the second order perceives of the completed step.
+        `predictions` and `work` are first-order; `intervention` reports its own work.
+        """
         _family(family)
-        if len(signals)>TRAITS or any(type(v) is not bool for v in signals.values()):
-            raise ValueError("Los rasgos deben ser booleanos y acotados")
+        _booleans(signals)
+        if reading is not None:
+            _booleans(reading)
         if not 1<=len(actions)<=ACTIONS or len(set(actions))!=len(actions):
             raise ValueError("Acciones vacías, repetidas o excesivas")
-        for name in (*signals,*actions):
+        for name in actions:
             _name(name)
         ctx,state = self.engine.ctx,json.dumps(signals,sort_keys=True,ensure_ascii=False)
-        meter = Meter(WORK)
+        meter,overhead = Meter(WORK),Meter(self.second.limit)
         with self._transaction() as db:
             # Only the latest outcomes of an action in one state count, so it can be revised.
             rows = db.execute("""SELECT action,signals,progress,cost FROM (
@@ -167,13 +182,28 @@ class Regulation:
             predictions = {a:predict(signals,episodes.get(a,{}),meter) for a in actions}
             action,competition = select(actions,predictions,rows,state,meter)
             chosen = predictions[action]
+
+            def decide(anticipated,meter):
+                return select(actions,{**predictions,**anticipated},rows,state,meter)
+
+            intervention,step = self.second.intervene(
+                family,signals,actions,action,predictions,decide,reading,overhead)
+            if intervention["applied"]:  # Select again, now under the criterion as stored.
+                anticipated = {a:v for a,v in intervention["criterion"]["anticipated"].items()
+                               if a in predictions}
+                action,competition = decide(anticipated,overhead)
+                chosen = {**predictions,**anticipated}[action]
+            intervention["work"] = overhead.used
+            self.second.work += overhead.used
             ref = db.execute("""INSERT INTO m10_choice(ctx,family,signals,action,predicted,expected)
                 VALUES(?,?,?,?,?,?)""",(ctx,family,state,action,chosen["progress"],
                                         chosen["cost"])).lastrowid
             db.execute("""DELETE FROM m10_choice WHERE id IN (SELECT id FROM m10_choice
                 WHERE ctx=? AND family=? ORDER BY id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
+            self.second.record(ref,family,step,intervention)
         self.last = dict(id=ref,family=family,signals=json.loads(state),action=action,
-                         predictions=predictions,competition=competition,work=meter.used)
+                         predictions=predictions,competition=competition,work=meter.used,
+                         intervention=intervention)
         return self.last
 
     def learn(self, choice: dict, progress: bool, cost: int) -> None:
@@ -190,14 +220,19 @@ class Regulation:
                     choice["family"],choice["signals"],choice["action"]):
                 raise ValueError("Elección inexistente, alterada o ya resuelta")
             db.execute("DELETE FROM m10_choice WHERE id=?",(choice["id"],))
-            db.execute("""INSERT INTO m10_episode(
+            episode = db.execute("""INSERT INTO m10_episode(
                 ctx,family,signals,action,predicted,expected,progress,cost)
-                VALUES(?,?,?,?,?,?,?,?)""",(ctx,row[0],*row[1:],progress,cost))
+                VALUES(?,?,?,?,?,?,?,?)""",(ctx,row[0],*row[1:],progress,cost)).lastrowid
+            self.second.learn(choice["id"],row[2],episode,progress,cost)
             # Forget superseded repetitions first, so a frequent state cannot erase a rare one.
             db.execute("""DELETE FROM m10_episode WHERE id IN (SELECT id FROM (
                 SELECT id,ROW_NUMBER() OVER(PARTITION BY action,signals ORDER BY id DESC) AS age
                 FROM m10_episode WHERE ctx=? AND family=?)
                 ORDER BY age>?,id DESC LIMIT -1 OFFSET ?)""",(ctx,row[0],tr.CAPACITY,MEMORY))
+
+    def inspect(self) -> dict:
+        """Its own operations, learned sequences and selection criteria, as JSON data."""
+        return self.second.inspect(self.history())
 
     def history(self) -> list[dict]:
         """Retained episodes of this context, newest first, with what was anticipated."""

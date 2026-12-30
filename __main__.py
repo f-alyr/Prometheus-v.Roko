@@ -35,14 +35,15 @@ def print_answer(answer):
             print(f"¿{gap}?")
 
 
-def dialogue(engine,budget,options,previous=None):
+def dialogue(engine,budget,options,previous=None,*,write_enabled=True):
     from .cycle import Cycle
     from .regulator import Regulator
 
-    regulator = Regulator(engine,budget=budget,query_budget=options["budget"])
+    regulator = Regulator(engine,budget=budget,query_budget=options["budget"],
+                          write_enabled=write_enabled)
     offered = False
 
-    print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /mente muestra decisiones internas. /salir termina.")
+    print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /mente muestra decisiones. /operaciones muestra lo aprendido. /salir termina.")
     def new_cycle():
         return Cycle(engine,budget=budget,query_budget=options["budget"])
 
@@ -80,6 +81,9 @@ def dialogue(engine,budget,options,previous=None):
         if text=="/salir":
             break
         try:
+            if text=="/operaciones":
+                print(json.dumps(regulator.regulation.inspect(),ensure_ascii=False,indent=2))
+                continue
             if text=="/mente":
                 print(json.dumps(dict(last=regulator.regulation.last,history=regulator.history()),ensure_ascii=False))
                 continue
@@ -198,6 +202,10 @@ def main():
     parser.add_argument("--retract")
     parser.add_argument("--sleep",action="store_true")
     parser.add_argument("--inspect",action="store_true")
+    parser.add_argument("--operations",action="store_true",
+                        help="Inspeccionar operaciones internas del contexto")
+    parser.add_argument("--freeze-criteria",action="store_true",
+                        help="Calcular propuestas sin escribir cambios de segundo orden en diálogo")
     parser.add_argument("--history",action="store_true",help="Ver experiencias de regulación del contexto")
     parser.add_argument("--initiative", action="store_true",
                         help="Busca una pregunta en la memoria consolidada")
@@ -207,7 +215,7 @@ def main():
     parser.add_argument("--budget",type=int,default=50000)
     parser.add_argument("--query-budget",type=int,default=512)
     args = parser.parse_args()
-    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.history,args.ask,args.initiative,args.dialogue)):
+    if not any((args.resolve,args.learn,args.retract,args.sleep,args.inspect,args.operations,args.history,args.ask,args.initiative,args.dialogue)):
         parser.print_help()
         return
     with AssociativeEngine(args.db,args.context) as engine:
@@ -225,6 +233,9 @@ def main():
             print(result)
             if args.dialogue and not args.initiative and result["state"]=="ready":
                 opening = initiative(engine,options)
+        if args.operations:
+            from .metacognition import Regulation
+            print(json.dumps(Regulation(engine).inspect(),ensure_ascii=False,indent=2))
         if args.history:
             from .regulator import Regulator
             print(json.dumps(Regulator(engine).history(),ensure_ascii=False,indent=2))
@@ -236,7 +247,7 @@ def main():
             print(json.dumps(asdict(engine.ask(args.ask,**options)),
                              ensure_ascii=False,indent=2))
         if args.dialogue:
-            dialogue(engine,args.budget,options,opening)
+            dialogue(engine,args.budget,options,opening,write_enabled=not args.freeze_criteria)
 
 
 if __name__=="__main__":

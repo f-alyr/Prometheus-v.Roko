@@ -24,11 +24,13 @@ def recovered(answer: Answer) -> bool | None:
 
 
 class Regulator:
-    def __init__(self, engine: AssociativeEngine, budget: int = 50000, query_budget: int = 512):
+    def __init__(self, engine: AssociativeEngine, budget: int = 50000, query_budget: int = 512,
+                 *, write_enabled: bool = True):
         self.engine = engine
         self.budget = budget
         self.query_budget = query_budget
-        self.regulation = Regulation(engine)
+        self.regulation = (Regulation(engine) if write_enabled else
+                           Regulation(engine,write_enabled=False))
         self._sleep: tuple[dict,int,int] | None = None  # Choice, revision and cost.
         self._offer: tuple[dict,Answer] | None = None
         self._batch = False  # The previous event was also a lesson.

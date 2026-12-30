@@ -28,3 +28,26 @@ py -3.12 -m pytest -q tests
 La comprobación independiente con `--check` reprodujo los resultados deterministas. La puerta 4 permite estudiar una predicción asociativa nueva y su refutación. No acredita emergencia lógica. El control de símbolos opacos iguala los niveles 2–4. En 5–6 el adaptador recibe la condición del entorno y usa la apertura como requisito para buscar diferencias. No extrae por sí mismo el rasgo desde el contenido recuperado. El contraste con símbolos opacos mezcla acceso al detalle y permiso para refinar.
 
 El protocolo fijó una verificación independiente. Claude también ejecutó una comprobación técnica adicional de reproducibilidad. No se usaron esas repeticiones para ajustar el modelo. No se recomienda integrar la tabla en el núcleo por el ahorro observado. Sí se justifica un control en que solo el detalle reconstruido revele el contexto, dando a todos los brazos la misma oportunidad de revisarlo.
+
+## Resolución localizada (2026-12-29)
+
+**Estado.** Ese control está hecho en [../localized](../localized/README.md), sobre 0a69e8e. Una medición con semillas 0–7. Pasaron 392 pruebas de regresión y 18 experimentales (8 anteriores y 10 nuevas). Núcleo y piloto anterior sin cambios. Validación independiente completada con `--check` y cuatro pruebas críticas. Publicación exclusiva en experiment/resolucion-referencial.
+
+**Dónde se detuvo.** A y C no abren, B abre con reservas y D no se ejecutó. La política aprendida abre la región correcta al nivel del azar y cuesta 2,4 veces la fija.
+
+**Lo decisivo.** El brazo que lee todo tampoco transfiere a casos nuevos (0,53). Falta demostrar que `Regulation` asocia un rasgo decisivo visible antes de volver a estudiar dónde buscarlo.
+
+**Para validar.**
+
+```
+py -3.12 experiments/localized/pilot.py --check
+py -3.12 -m pytest -q experiments/referential experiments/localized
+py -3.12 -m pytest -q tests
+```
+
+**Para retomar.**
+1. Experimento mínimo: solo contenido explícito, un contexto local y 0, 1, 3 y 7 rasgos irrelevantes.
+2. Si falla, decidir el diseño de la asociación contextual antes de tocar la resolución.
+3. Si funciona, revisar la seguridad interna (dos coincidencias bastan para 0,75) y el crédito de las aperturas.
+
+**No hacer.** Ajustar umbrales sobre las semillas 0–7, ejecutar D con las puertas cerradas ni citar B como prueba de recuperación de contenido: el brazo opaco también la cumple.

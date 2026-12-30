@@ -3,9 +3,10 @@ from collections import Counter
 from random import Random
 
 from micro_cognitive_engine import AssociativeEngine
+from micro_cognitive_engine.cycle import Cycle
 
 
-def run(seed, sources=2, broken=False, refute=False):
+def run(seed, sources=2, broken=False, refute=False, automatic=False):
     rng = Random(seed)
     names = iter(rng.sample([f"n{i}" for i in range(10000)], 100))
     with AssociativeEngine() as engine:
@@ -23,7 +24,8 @@ def run(seed, sources=2, broken=False, refute=False):
                     engine.teach(f"which {r} {a}", f"{a} {r} {b}")
         engine.sleep()
         question = f"which {goal} {x}"
-        prompt = engine.initiative().question
+        cycle = Cycle(engine) if automatic else None
+        prompt = (cycle.start() if cycle else engine.initiative()).question
         if prompt is None:
             return "silent"
         if prompt.text != question:
@@ -34,8 +36,18 @@ def run(seed, sources=2, broken=False, refute=False):
         if proposed.state != "hypothesis" or proposed.text != f"{x} {goal} {z}":
             return "unexpected"
         actual = next(names) if refute else z
-        engine.observe(f"{x} {goal} {actual}")
-        engine.sleep()
+        if cycle:
+            # Test that an unfamiliar fragment does not adopt the predicted answer.
+            revision = engine.db.execute("SELECT revision FROM m8_state").fetchone()
+            cycle.reply(next(names))
+            if engine.db.execute("SELECT revision FROM m8_state").fetchone() != revision:
+                return "spurious"
+            cycle.reply(f"{x} {goal} {actual}" if refute else actual)
+            if engine.ask(question).text != f"{x} {goal} {actual}" or engine.inspect().get("transfers"):
+                return "unconsolidated"
+        else:
+            engine.observe(f"{x} {goal} {actual}")
+            engine.sleep()
         a,b,c = (next(names) for _ in range(3))
         fresh = engine.ask(f"which {goal} {a}", context=[f"{a} {left} {b}",f"{b} {right} {c}"])
         if refute:
@@ -44,7 +56,9 @@ def run(seed, sources=2, broken=False, refute=False):
 
 
 if __name__ == "__main__":
-    for sources, broken, refute in [(1, False, False), (2, True, False),
-                                    (2, False, False), (2, False, True)]:
-        print(sources, broken, refute, Counter(run(seed, sources, broken, refute)
-                                              for seed in range(50)))
+    for automatic in (False, True):
+        for sources, broken, refute in [(1, False, False), (2, True, False),
+                                        (2, False, False), (2, False, True)]:
+            results = Counter(run(seed, sources, broken, refute, automatic)
+                              for seed in range(50))
+            print("cycle" if automatic else "manual", sources, broken, refute, results)

@@ -52,6 +52,7 @@ class Answer:
     trial: int | None = None
     attention: tuple[tr.Focus, ...] = ()
     question: ab.Question | None = None  # What the engine would ask next.
+    question_context: str | None = None
     provenance: tuple[dict, ...] = ()  # Transferred operations used by the proof.
 
 
@@ -241,11 +242,15 @@ class AssociativeEngine:
 
     def _write(self,q,a,source):
         with self.db:
-            added = self.db.execute("INSERT OR IGNORE INTO m8_memory(ctx,source,q,a) VALUES(?,?,?,?)",
-                                    (self.ctx,source,q,a)).rowcount
-            if added:
-                self._invalidate()
-            return bool(added)
+            return self._insert(q,a,source)
+
+    def _insert(self,q,a,source):
+        """The caller owns the transaction."""
+        added = self.db.execute("INSERT OR IGNORE INTO m8_memory(ctx,source,q,a) VALUES(?,?,?,?)",
+                                (self.ctx,source,q,a)).rowcount
+        if added:
+            self._invalidate()
+        return bool(added)
 
     def retract(self,source: str) -> int:
         with self.db:
@@ -255,6 +260,11 @@ class AssociativeEngine:
                 self._invalidate()
             return count
 
+    def needs_sleep(self) -> bool:
+        """New observations invalidate the snapshot. A clean read needs no writer lock."""
+        return bool(self.db.execute("SELECT model IS NULL FROM m8_state WHERE ctx=?",
+                                    (self.ctx,)).fetchone()[0])
+
     def sleep(self, budget: int = 50000) -> dict:
         if not 1<=budget<=1000000:
             raise ValueError("Presupuesto fuera del intervalo permitido")
@@ -262,56 +272,60 @@ class AssociativeEngine:
         try:
             with self.db:
                 self.db.execute("BEGIN IMMEDIATE")
-                rev,old,paths,schemas = self.db.execute("""SELECT revision,
-                    json_extract(model,'$.version'),json_type(model,'$.divergences'),
-                    json_type(model,'$.schemas') FROM m8_state WHERE ctx=?""",(self.ctx,)).fetchone()
-                if old == 9 and paths and schemas:
-                    return dict(state="current",cost=0,revision=rev)
-                rows = []
-                for row in self.db.execute("SELECT id,q,a FROM m8_memory WHERE ctx=? ORDER BY id",
-                                           (self.ctx,)):
-                    meter.take(1+len(row[1].split())+len(row[2].split()))
-                    rows.append(row)
-                patterns = frames(rows,meter)
-                relations = sorted({r for _,r in patterns})
-                graph = extract(rows,relations,meter)
-                partial = []
-                rules = compose(graph,meter,partial)
-                # A rule is itself an operation. Record higher-order expansion opportunities.
-                meta = []
-                for i,(goal,left,right,outer_rows) in enumerate(rules):
-                    for j,(inner,_,_,inner_rows) in enumerate(rules):
-                        meter.take()
-                        if i==j or inner not in (left,right):
-                            continue
-                        meter.take(len(outer_rows)+len(inner_rows))
-                        known = {(w[0],w[2]):w[5] for w in inner_rows}
-                        for side,required in enumerate((left,right)):
-                            if inner!=required:
-                                continue
-                            bridges = {(w[side],w[side+1]) for w in outer_rows} & known.keys()
-                            if min(len({p[k] for p in bridges}) for k in (0,1))>=2:
-                                meta.append([i,j,side,[known[p] for p in sorted(bridges)]])
-                model = dict(patterns=patterns,rules=rules,meta=meta,edges=graph)
-                model.update(tr.crystallize(graph,rules,meta,meter))
-                try:
-                    model["divergences"] = tr.divergences(graph,meter)
-                except Exhausted:
-                    pass  # They only guide attention, so a later sleep can add them.
-                try:
-                    model["schemas"],model["transfers"] = ab.induce(rules,partial,model["plans"],meter)
-                except Exhausted:
-                    pass  # The basic model works without them.
-                self._cache = None
-                self.db.execute("UPDATE m8_state SET model=? WHERE ctx=?",
-                                (json.dumps(model,ensure_ascii=False),self.ctx))
-                return dict(state="ready",revision=rev,cost=meter.used,frames=len(patterns),
-                            rules=len(rules),meta=len(meta),plans=len(model["plans"]),
-                            projections=len(model["projections"]), paths_ready="divergences" in model,
-                            schemas=len(model.get("schemas",())),
-                            transfers=len(model.get("transfers",())),schemas_ready="schemas" in model)
+                return self._consolidate(meter)
         except Exhausted:
             return dict(state="budget",cost=meter.used)
+
+    def _consolidate(self,meter):
+        """The caller owns the transaction and rolls it back if this raises Exhausted."""
+        rev,old,paths,schemas = self.db.execute("""SELECT revision,
+            json_extract(model,'$.version'),json_type(model,'$.divergences'),
+            json_type(model,'$.schemas') FROM m8_state WHERE ctx=?""",(self.ctx,)).fetchone()
+        if old == 9 and paths and schemas:
+            return dict(state="current",cost=0,revision=rev)
+        rows = []
+        for row in self.db.execute("SELECT id,q,a FROM m8_memory WHERE ctx=? ORDER BY id",
+                                   (self.ctx,)):
+            meter.take(1+len(row[1].split())+len(row[2].split()))
+            rows.append(row)
+        patterns = frames(rows,meter)
+        relations = sorted({r for _,r in patterns})
+        graph = extract(rows,relations,meter)
+        partial = []
+        rules = compose(graph,meter,partial)
+        # A rule is itself an operation. Record higher-order expansion opportunities.
+        meta = []
+        for i,(goal,left,right,outer_rows) in enumerate(rules):
+            for j,(inner,_,_,inner_rows) in enumerate(rules):
+                meter.take()
+                if i==j or inner not in (left,right):
+                    continue
+                meter.take(len(outer_rows)+len(inner_rows))
+                known = {(w[0],w[2]):w[5] for w in inner_rows}
+                for side,required in enumerate((left,right)):
+                    if inner!=required:
+                        continue
+                    bridges = {(w[side],w[side+1]) for w in outer_rows} & known.keys()
+                    if min(len({p[k] for p in bridges}) for k in (0,1))>=2:
+                        meta.append([i,j,side,[known[p] for p in sorted(bridges)]])
+        model = dict(patterns=patterns,rules=rules,meta=meta,edges=graph)
+        model.update(tr.crystallize(graph,rules,meta,meter))
+        try:
+            model["divergences"] = tr.divergences(graph,meter)
+        except Exhausted:
+            pass  # They only guide attention, so a later sleep can add them.
+        try:
+            model["schemas"],model["transfers"] = ab.induce(rules,partial,model["plans"],meter)
+        except Exhausted:
+            pass  # The basic model works without them.
+        self._cache = None
+        self.db.execute("UPDATE m8_state SET model=? WHERE ctx=?",
+                        (json.dumps(model,ensure_ascii=False),self.ctx))
+        return dict(state="ready",revision=rev,cost=meter.used,frames=len(patterns),
+                    rules=len(rules),meta=len(meta),plans=len(model["plans"]),
+                    projections=len(model["projections"]), paths_ready="divergences" in model,
+                    schemas=len(model.get("schemas",())),
+                    transfers=len(model.get("transfers",())),schemas_ready="schemas" in model)
 
     def inspect(self):
         row = self.db.execute("SELECT model FROM m8_state WHERE ctx=?",(self.ctx,)).fetchone()
@@ -353,7 +367,8 @@ class AssociativeEngine:
                 for form,role in model["patterns"]:
                     prompts.setdefault(role,form)
                 question = ab.probe(model,prompts,meter)
-                return Answer("question" if question else "unknown",cost=meter.used,question=question)
+                return Answer("question" if question else "unknown",cost=meter.used,question=question,
+                              question_context=self.ctx if question else None)
         except Exhausted:
             return Answer("budget",cost=meter.used)
 
@@ -537,7 +552,8 @@ class AssociativeEngine:
                             if key:
                                 found = ab.compose_question(model,prompts,key,"gap",(),
                                                             {missing[key][1]},meter)
-                        return replace(answer,question=found,cost=meter.used)
+                        return replace(answer,question=found,cost=meter.used,
+                                       question_context=self.ctx if found else None)
                     except Exhausted:
                         return replace(answer,cost=meter.used)
 

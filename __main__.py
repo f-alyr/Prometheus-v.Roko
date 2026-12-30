@@ -36,9 +36,23 @@ def print_answer(answer):
 
 
 def dialogue(engine,budget,options,previous=None):
-    print("Enseña con pregunta => respuesta. /sueño consolida. /iniciativa busca una pregunta. /salir termina.")
-    if previous and previous.question:
+    from .cycle import Cycle
+
+    print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /salir termina.")
+    def new_cycle():
+        return Cycle(engine,budget=budget,query_budget=options["budget"])
+
+    cycle = new_cycle()
+    waiting_for = None
+    trace = None
+
+    if previous is None and options["jumps"]:
+        previous = cycle.start()
+    elif previous and previous.question:
+        cycle.focus(previous)
+    if previous and (previous.question or previous.state=="budget"):
         print_answer(previous)
+
     while True:
         try:
             text = input().strip()
@@ -49,25 +63,88 @@ def dialogue(engine,budget,options,previous=None):
         if text=="/salir":
             break
         try:
-            if text.startswith("/resultado ") and previous and previous.trial:
-                print(engine.resolve(previous.trial,text.partition(" ")[2]))
-            elif text in ("/sueño", "/iniciativa"):
+            if text=="/ruta":
+                print(json.dumps(trace if trace is not None else
+                                 (asdict(previous) if previous else {}),ensure_ascii=False))
+                continue
+            if text=="/omitir":
+                cycle = new_cycle()
+                previous = waiting_for = trace = None
+                print("Pregunta omitida.")
+                continue
+            if text.startswith("/resultado "):
+                if previous and previous.trial:
+                    print(engine.resolve(previous.trial,text.partition(" ")[2]))
+                else:
+                    print("No hay un ensayo pendiente.")
+                continue
+            if text in ("/sueño", "/iniciativa"):
                 if text=="/sueño":
                     result = engine.sleep(budget)
                     print(result)
                     if result["state"]!="ready":
                         continue
-                candidate = initiative(engine,options)
-                if candidate.question or text=="/iniciativa" or candidate.state=="budget":
-                    previous = candidate
+                previous = cycle.start() if options["jumps"] else Answer("disabled")
+                waiting_for = trace = None
+                if previous.question or text=="/iniciativa" or previous.state=="budget":
                     print_answer(previous)
-            elif text=="/ruta":
-                print(json.dumps(asdict(previous) if previous else {},ensure_ascii=False))
-            elif "=>" not in text and ("?" in text or text.startswith("¿")):
+                continue
+            if text.startswith("/"):
+                print("Comando desconocido.")
+                continue
+            if "=>" not in text and ("?" in text or text.startswith("¿")):
+                # Batch free observations until the next query needs them.
+                if engine.needs_sleep() and engine.sleep(budget)["state"]=="budget":
+                    print("Presupuesto insuficiente para consolidar las observaciones.")
+                    continue
                 previous = engine.ask(text,**options)
+                cycle = new_cycle()
+                waiting_for = trace = None
+                if previous.question:
+                    cycle.focus(previous)
+                    waiting_for = text
                 print_answer(previous)
+                continue
+            if cycle.pending and cycle.pending.question and "=>" not in text:
+                question = cycle.pending.question
+                result = cycle.reply(text)
+                trace = dict(question=asdict(question),reply=result)
+                if result["state"]=="budget":
+                    print("Sin presupuesto para completar el ciclo. Respuesta sin registrar.")
+                    continue
+                if result["state"]=="stale":
+                    print("La memoria cambió. Respuesta sin registrar.")
+                    previous = cycle.pending
+                    waiting_for = None
+                    if previous:
+                        print_answer(previous)
+                    continue
+                if result["state"]!="learned":
+                    print("No pude identificar una respuesta única. Usa la frase completa o /omitir.")
+                    continue
+                print("Respuesta registrada y consolidada.")
+                previous = cycle.pending
+                if waiting_for:
+                    # Revisit the original query once, without recording a second trial.
+                    resumed = engine.ask(waiting_for,**{**options,"record":False})
+                    if not resumed.question:
+                        waiting_for = None
+                    trace["resumed"] = asdict(resumed)
+                    if resumed.text or resumed.question:
+                        print_answer(resumed)
+                        if resumed.question:
+                            cycle.focus(resumed)
+                            previous = resumed
+                            continue
+                if previous and previous.question:
+                    print_answer(previous)
+                continue
+            if lesson(engine,text,"dialogue"):
+                cycle = new_cycle()
+                previous = waiting_for = trace = None
+                print("Registrado.")
             else:
-                print("Registrado." if lesson(engine,text,"dialogue") else "Ya estaba registrado.")
+                print("Ya estaba registrado.")
         except ValueError as exc:
             print(exc)
 

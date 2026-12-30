@@ -10,17 +10,56 @@ Desde la raíz del repositorio, con el paquete instalado, se puede probar en
 una sesión temporal. El ejemplo no toca la base de datos de trabajo.
 
 ```powershell
-py -3.12 -m micro_cognitive_engine --db ":memory:" --learn examples/iniciativa.txt --sleep --dialogue
+py -3.12 -m micro_cognitive_engine --db ":memory:" --learn examples/iniciativa.txt --dialogue
 ```
 
-El motor pregunta «¿qué instrumento aprende mirta?». Usa `/ruta` para
-inspeccionar las operaciones, los episodios y las predicciones que distinguiría
-la pregunta. Para responder, escribe una observación completa, por ejemplo
-«Mirta aprende a tocar el oboe.», y ejecuta `/sueño`. En una sesión nueva
-prueba con «Mirta aprende a tocar el piano.» para refutar la analogía.
-El motor todavía necesita el marco aprendido para interpretar la respuesta.
-El archivo de enseñanza contiene la pregunta de otras personas, nunca la
-pregunta ni la respuesta del caso de Mirta.
+### Responder en contexto
+
+Prometheus inicia el diálogo con «¿qué instrumento aprende mirta?». Prueba
+«El oboe» y luego «¿Qué instrumento aprende Mirta?». El motor recupera la
+observación completa. Para probar la transferencia, introduce estos turnos
+sin ejecutar comandos entre ellos.
+
+```text
+Celia estudia con la maestra Luisa.
+La maestra Luisa enseña a tocar el arpa.
+¿Qué instrumento aprende Celia?
+```
+
+La respuesta sobre Celia lleva la marca de hipótesis. En otra sesión, responde
+a la pregunta inicial con «Mirta aprende a tocar el piano.» para refutar la
+analogía. La lección no contiene la respuesta de Mirta. Para conservar lo
+aprendido, sustituye `:memory:` por una ruta de SQLite.
+
+Mientras haya una pregunta pendiente, se comprueba si el valor breve ocupa una
+posición compatible en las operaciones de la memoria. Puede incluir parte del
+marco aprendido. La predicción del motor no se consulta para completar el dato.
+Un valor nuevo requiere la oración completa, con el sujeto y el marco adecuados.
+Los límites de longitud se infieren de los valores conocidos para las expresiones
+de varias palabras. Esto puede descartar nombres compuestos válidos o confundir
+una enumeración desconocida con un solo nombre. No hay interpretación general
+del lenguaje libre.
+
+Una respuesta no identificada deja abierta la pregunta. Usa `/omitir` para
+abandonarla sin guardar nada, o `/ruta` para inspeccionar la última decisión.
+Una pregunta nueva cambia el foco. Si hace falta una premisa, el motor puede
+pedirla y retomar la consulta inicial una vez por respuesta. El contexto
+temporal de `--given` no se incorpora a la memoria.
+
+### Cuándo se consolida
+
+En diálogo, el ciclo comprueba al inicio si hay evidencia sin procesar.
+Cuando la respuesta completa una relación todavía abierta, almacena solo la
+observación con fuente `cycle` y consolida dentro de la misma transacción.
+Si no alcanza el presupuesto, revierte la escritura. Después puede plantear
+otra pregunta. Las observaciones libres se agrupan hasta la próxima consulta,
+inicio de ciclo o sueño explícito. Esta política de activación está programada.
+No existe un temporizador ni una política aprendida de descanso.
+
+La API expone `Cycle(engine)`. `start()` busca una pregunta, `focus(answer)`
+adopta una pregunta de la consulta actual y `reply(text)` devuelve un estado,
+la observación y el resultado del sueño. `pending` contiene la siguiente
+pregunta, si existe. El foco es temporal y las observaciones persisten en SQLite.
 
 Durante el sueño, las relaciones de cada composición y de parejas anidadas se
 sustituyen por posiciones. Las repeticiones de una misma relación conservan su
@@ -48,7 +87,10 @@ caso que distinga hipótesis rivales. La traza queda en `answer.question` y
 ### Controles reproducibles
 
 `py -3.12 -m micro_cognitive_engine.examples.compare_initiative` genera 50
-variantes por condición con etiquetas aleatorias. Con dos dominios fuente y
+variantes por condición con etiquetas aleatorias, tanto en modo manual como
+con el ciclo automático. Este último recibe primero un fragmento desconocido
+que debe ignorar, y luego una respuesta breve compatible o una refutación
+completa. Con dos dominios fuente y
 una cadena local conectada, el motor preguntó por el dato previsto y aplicó
 la relación a otro ejemplo tras confirmación en 50/50 casos. Cuando se cambió
 solo la respuesta externa, las mismas 50 predicciones iniciales fueron erróneas

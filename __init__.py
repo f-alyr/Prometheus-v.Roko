@@ -1,7 +1,9 @@
 """The 0.8 public kernel never imports legacy linguistic operators."""
 from micro_cognitive_engine.associative import AssociativeEngine, Answer
 
-__all__ = ["AssociativeEngine", "Answer"]
+from .cycle import Cycle
+
+__all__ = ["AssociativeEngine", "Answer", "Cycle"]
 
 
 def __getattr__(name):

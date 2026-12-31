@@ -1,6 +1,6 @@
 # Integración cognitiva · protocolo previo
 
-**Estado: preliminar.** Los márgenes se propusieron antes de ejecutar ninguna vida y no se han tocado después. Entradas, presupuesto y definición de uso se conciliaron con el motor integrado al depurar con la semilla 108. Codex y el autor deben congelarlo todo antes de abrir las reservas. Diseño de referencia: [PLAN](../../PLAN_INTEGRACION.md) y [AUDITORÍA](../../AUDITORIA_INTEGRACION.md).
+**Congelado por Codex antes de abrir las reservas 160–167.** Los márgenes se propusieron antes de ejecutar ninguna vida y no se han tocado después. Entradas, presupuesto y definición de uso se conciliaron con el motor integrado al depurar con la semilla 108. El motor queda en d39e3c5 y el instrumento en 2531b77. Diseño de referencia: [PLAN](../../PLAN_INTEGRACION.md) y [AUDITORÍA](../../AUDITORIA_INTEGRACION.md).
 
 ```
 py -3.12 experiments/integration/pilot.py --ensayo            # semilla 108, no guarda nada
@@ -121,7 +121,7 @@ Es un diagnóstico descriptivo. «Predicción» es la lectura que cada motor com
 
 Una capacidad sin `used` se declara **sin evaluar**.
 
-## Criterios propuestos
+## Criterios congelados
 
 Pareados por semilla, integrado menos estable, con ocho semillas.
 
@@ -143,3 +143,14 @@ I es obligatorio: si falla, los demás no se interpretan. Se informan todos, tam
 - Las rutas usan estados sin ruido, porque la reflexión exige igualdad exacta. No miden reflexión en escenas ricas.
 - El trabajo lógico lo declara cada motor y no mide consumo eléctrico.
 - El diálogo tiene pocas consultas. Comprueba conservación, no mejora.
+
+## Decisiones finales antes de las reservas
+
+Se mantiene U como cobertura mínima. Informar también las frecuencias absolutas y relativas de uso. El detalle plano frente al declarado por regiones es parte de la comparación conjunta. Puede cambiar la facilidad para reconocer un estado aun si nunca se abre una región. No permite aislar la contribución individual.
+
+Se conservan los criterios M, C, K, U e I publicados en el borrador. Para confrontar también el objetivo más estricto del plan inicial, informar por separado si la mejora alcanza diez puntos, si el coste por solución queda por debajo o igual al estable y si la pérdida en el primer intento de pasos excepcionales es nula. No se recomendará integrar automáticamente aun si todos se cumplen.
+
+Huellas normalizadas de los fuentes de ejecución verificadas con 108 antes de medir.
+
+- Main 4c813a2 · `5dfd145c0e0f59dfe12520eb61aa8fca509623dd4c1ba00442135c6c62a056b5`
+- Integrado d39e3c5 · `b20b941cec1d98afc3a1428a4107f9abb7d315fc24d43c1a91dae8a5e95ae393`

@@ -5,3 +5,5 @@
 ## Bitácora
 
 - Inicio. Claude prepara protocolo e instrumento longitudinales. Se compararán dosis, diversidad, información, excepciones y orden de exposición con sondas independientes. Reservas 240–247 cerradas.
+
+- ce2baee inició la rama. [Diseño preliminar de Claude](experiments/learning_dynamics/PROTOCOL.md) con sondas fijas y contrastes pareados de información, dosis, orden y retorno. El criterio de transición contempla falsas alarmas. Instrumentación y verificación en curso.

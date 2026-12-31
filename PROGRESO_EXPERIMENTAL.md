@@ -2,7 +2,7 @@
 
 **Alcance** Implementación autorizada tras revisión de c66fd80 y evaluación conjunta en esta rama. Se conserva el núcleo con sus dinámicas actuales. Se excluyen latencia reversible experimental, cristalización reconstructiva, ignorancia selectiva y nuevos mecanismos de descanso.
 
-**Estado** Implementación y preparación del protocolo en curso. Reservas cerradas.
+**Estado** Propuesta de comparación en revisión. Esperar la API y depurar solo con 108.
 
 ## Referencias verificadas
 
@@ -16,3 +16,4 @@
 - 6778035 documentó rutas. [Auditoría y mapa](AUDITORIA_INTEGRACION.md). Claude identifica dos capacidades presentes, tres parciales y tres que requieren trasladar operaciones experimentales. Codex verificó la identidad del núcleo y el registro transaccional de la elección. Se descarta cambiar la acción después de choose. La proyección de estados no tiene garantía de preservar excepciones.
 - c50892f publicó el mapa. [Plan final para revisión](PLAN_INTEGRACION.md). Se conserva el ciclo choose/learn, la igualdad exacta de estados, las familias estables y el sueño propio. Revisar las regiones declaradas, el aislamiento de procedimientos y la atribución por paso. La futura comparación conjunta no contempla ablaciones. Sin código, migraciones, pruebas ni fusiones.
 - c66fd80 cerró el diseño. El autor aprueba regiones declaradas, contexto dedicado y separación de consecuencias. Prevalecen dos ajustes sobre el plan original. Selección común sin prioridad fija por origen y reevaluación de la meta observada en la decisión posterior. Solo dos configuraciones, sin fusión ni ablaciones.
+- a8bddac registró el encargo. [Protocolo preliminar](experiments/integration/PROTOCOL.md). Dos procesos independientes por semilla, mundos emparejados, 106 tareas por vida incluidas demostraciones y cuatro sesiones de diálogo. Revisar igualdad de presupuestos, continuidad de metas y definiciones de uso efectivo antes de congelar.

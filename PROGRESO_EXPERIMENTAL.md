@@ -13,3 +13,5 @@ Rama experimental desde 212aeff. [Directorio del experimento](experiments/catego
 - f8f60e5 verificado con 547 pruebas. Ensayo 119 conforme en S8, V8 y V9. [Protocolo congelado](experiments/category_constitution/PROTOCOL.md). Se distinguen operaciones nuevas con rasgos familiares y transformación completa de nombres. Pendiente evaluación de reservas.
 
 - 3e2cff3 congeló el protocolo. [Datos preliminares](experiments/category_constitution/results.json) de 16 vidas y 64 sondas. Formación local en 8 de 8 semillas, sin uso superior en la condición relacional prevista. Sin ganancia estricta. Réplica en curso.
+
+- a741e21 contiene los resultados. [Informe final](experiments/category_constitution/README.md). Réplica idéntica en la parte determinista. Hubo reutilización local sin transferencia estricta ni recursión autónoma demostradas. 536 frente a 537 tareas, coste por resolución +1,9 %. Experimento cerrado, sin ajustes ni fusión.

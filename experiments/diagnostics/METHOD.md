@@ -76,3 +76,12 @@ Se cruza con la etiqueta original, el tipo de paso y la fase. Se anota aparte si
 - La cascada es ordenada: una decisión puede cumplir varias causas y solo cuenta la primera.
 - Son las mismas vidas ya publicadas. Explica esos resultados y no los replica en otros mundos.
 - El motor estable no declara etapas internas ni posición. Algunas medidas solo existen para el integrado.
+
+## Ajustes tras depurar con 108
+
+Hechos antes de abrir 160–167. No cambian hipótesis ni definiciones. Añaden:
+
+- El motivo del veto cuando recae sobre la acción correcta (`state` o `condition`) y la última decisión de cada tarea fallida.
+- La regla que decide un empate: menor coste u orden.
+- Si la evidencia leída de la acción elegida incluye esta condición (`propia`) o solo otras (`ajena`).
+- Filas y candidatos al medir la ganancia de la variación.

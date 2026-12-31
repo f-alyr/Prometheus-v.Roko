@@ -23,15 +23,38 @@ def recovered(answer: Answer) -> bool | None:
     return None  # A hypothesis may be wrong and a conflict settles nothing.
 
 
+def regions(answer: Answer | None) -> dict:
+    """Declared parts of the previous answer. Only its activity, never its words."""
+    if answer is None:
+        return {}
+    kinds = {jump.kind for jump in answer.decisions}
+    reason = answer.question.reason if answer.question else None
+    return dict(
+        jumps={**{kind:kind in kinds for kind in ("bridge","projection","join","schema")},
+               "accepted":any(jump.accepted for jump in answer.decisions),
+               "reconsidered":any(jump.reconsidered for jump in answer.decisions)},
+        gaps={"open":bool(answer.gaps),**{k:reason==k for k in ("gap","test","divergence")}},
+        proof={**{kind:_uses(answer.proof,kind) for kind in ("fact","compose","project","schema")},
+               "transferred":bool(answer.provenance),"trial":answer.trial is not None})
+
+
+def _uses(proof, kind):
+    """Whether a proof has a step of this kind. Its steps are nested tuples."""
+    return bool(proof) and isinstance(proof,tuple) and (
+        proof[0]==kind or any(_uses(part,kind) for part in proof if isinstance(part,tuple)))
+
+
 class Regulator:
     def __init__(self, engine: AssociativeEngine, budget: int = 50000, query_budget: int = 512,
-                 *, write_enabled: bool = True, reflective: bool = False):
+                 *, write_enabled: bool = True, reflective: bool = False, integrated: bool = False):
         self.reflective = reflective
+        self.integrated = integrated
         self.engine = engine
         self.budget = budget
         self.query_budget = query_budget
-        self.regulation = (Regulation(engine) if write_enabled else
-                           Regulation(engine,write_enabled=False))
+        options = {"integrated": True} if integrated else {}
+        self.regulation = (Regulation(engine,**options) if write_enabled else
+                           Regulation(engine,write_enabled=False,**options))
         self._sleep: tuple[dict,int,int] | None = None  # Choice, revision and cost.
         self._offer: tuple[dict,Answer] | None = None
         self._batch = False  # The previous event was also a lesson.
@@ -161,7 +184,9 @@ class Regulator:
         orientation = None
         if self.reflective:
             orientation = self.regulation.choose("orientation",signals,("reflect","continue"))
-        choice = self.regulation.choose("query",signals,("evoke","explore"),
+        # One question is one task: its result is global, and each operation keeps its own.
+        joint = dict(task=self.regulation.begin(),regions=regions(last)) if self.integrated else {}
+        choice = self.regulation.choose("query",signals,("evoke","explore"),**joint,
             **({"reflect": True} if orientation and orientation["action"]=="reflect" else {}))
         overhead = choice.get("reflection",{}).get("work",0)
         if choice["action"]=="evoke":
@@ -179,8 +204,9 @@ class Regulator:
                 left = budget-cost
                 if self.reflective and left:
                     successor = dict(signals,unsettled=True)
-                    self.regulation.learn(choice,False,cost,successor=successor)
-                    choice = self.regulation.choose("query",successor,("explore",))
+                    self.regulation.learn(choice,False,cost,successor=successor,
+                                          **({"local": False} if joint else {}))
+                    choice = self.regulation.choose("query",successor,("explore",),**joint)
                 answer = self.engine.ask(text,budget=left,**options) if left else Answer("budget")
                 answer = replace(answer,cost=cost+answer.cost)
                 if self.reflective and left:
@@ -197,6 +223,8 @@ class Regulator:
             self.regulation.learn(choice,progress,cost,**({"successor":None} if orientation else {}))
         elif answer.trial and choice["action"]=="explore":
             self._trial = answer.trial,choice,cost
+        if joint and not self._trial:  # A hypothesis keeps its task open until it is resolved.
+            self.regulation.finish(joint["task"],recovered(answer))
         self._queried = revision,answer
         return answer
 
@@ -211,6 +239,8 @@ class Regulator:
                 self.regulation.learn(orientation,outcome["correct"],total)
             feedback = {"successor":None} if self.reflective else {}
             self.regulation.learn(choice,outcome["correct"],cost,**feedback)
+            if self.integrated:
+                self.regulation.finish(choice["task"],outcome["correct"])
         return outcome
 
     def _settle_wait(self) -> None:

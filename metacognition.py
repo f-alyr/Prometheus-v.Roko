@@ -118,7 +118,8 @@ def select(actions, predictions, rows, state, meter):
 class Regulation:
     """Bounded evidence about the engine's own operations, scoped to its context."""
 
-    def __init__(self, engine: AssociativeEngine, *, write_enabled: bool = True):
+    def __init__(self, engine: AssociativeEngine, *, write_enabled: bool = True,
+                 integrated: bool = False):
         self.engine = engine
         self.last = None
         self._simulation = None
@@ -142,6 +143,10 @@ class Regulation:
             "CREATE INDEX IF NOT EXISTS m10_episodes ON m10_episode(ctx,family,id)"):
             engine.db.execute(statement)
         self.second = SecondOrder(engine,MEMORY,ACTIONS,write_enabled)
+        self.integration = None
+        if integrated:  # Imported on demand: without the option nothing else is loaded or stored.
+            from .integration import Integration
+            self.integration = Integration(self)
 
     @contextmanager
     def _transaction(self):
@@ -253,13 +258,23 @@ class Regulation:
     def choose(self, family: str, signals: dict[str,bool], actions: tuple[str,...], *,
                reading: dict[str,bool] | None = None, reflect=False, access=True,
                compose=True, subgoals=True, perception=None, depth=tr.DEPTH,
-               reflection_budget=WORK) -> dict:
+               reflection_budget=WORK, regions=None, task=None, integration_budget=WORK) -> dict:
         """Predict every admissible action and select one. Untried actions stay neutral.
 
         `reading` replaces only what the second order perceives of the completed step.
         `predictions` and `work` are first-order; `intervention` reports its own work.
+        `regions` and `task` need the integrated layer, which only takes part in queries.
         """
         _family(family)
+        joined = self.integration is not None and family=="query"
+        if regions is not None or task is not None:
+            if not joined:
+                raise ValueError("Las regiones y tareas requieren la integración y la familia query")
+            if regions is not None:
+                from .integration import check_regions
+                check_regions(regions)
+        if type(integration_budget) is not int or not 1<=integration_budget<=WORK:
+            raise ValueError("Presupuesto de integración inválido")
         _booleans(signals)
         if reading is not None:
             _booleans(reading)
@@ -300,6 +315,21 @@ class Regulation:
                                      subgoals=subgoals,perception=perception,depth=depth,
                                      reflection_budget=reflection_budget)
                 trace["base_action"] = action
+            joint = None
+            if joined:
+                current = dict(predictions)
+                if intervention["applied"]:
+                    current.update(anticipated)
+                base = action
+                action,trace,joint,rest = self.integration.choose(
+                    db,family,signals,actions,base=base,predictions=current,episodes=rows,state=state,
+                    regions=regions,task=task,trace=trace,subgoals=subgoals and compose and access,
+                    budget=integration_budget)
+                if action!=base:
+                    chosen = predictions[action]
+                if trace:
+                    trace.update(base_action=base,chosen_action=action)
+            elif reflect:
                 plan = trace["selected"]
                 if trace["status"] in ("direct","proposed"):
                     if trace["status"]=="proposed":
@@ -319,19 +349,29 @@ class Regulation:
                     WHERE ctx=? AND family=? AND status='pursuing'""",(ctx,family))
             if trace:
                 self._trace(db,ref,family,trace)
-            if trace and action!=trace["base_action"]:
+            if action!=(joint or trace or dict(base_action=action))["base_action"]:
                 self.second.record(ref,family,step,dict(intervention,criterion=None))
             else:
                 self.second.record(ref,family,step,intervention)
+            if joint:
+                self.integration.record(db,ref,family,joint,signals,rest)
         self.last = dict(id=ref,family=family,signals=json.loads(state),action=action,
                          predictions=predictions,competition=competition,work=meter.used,
                          intervention=intervention)
         if trace:
             self.last["reflection"] = trace
+        if joint:
+            self.last.update(integration=joint,task=task)
         return self.last
 
-    def learn(self, choice: dict, progress: bool, cost: int, *, successor=_UNOBSERVED):
-        """Record the observed outcome. A choice is credited once, and only in its context."""
+    def learn(self, choice: dict, progress: bool, cost: int, *, successor=_UNOBSERVED,
+              local: bool | None = None):
+        """Record the observed outcome. A choice is credited once, and only in its context.
+
+        `local` is the observed consequence of an integrated step, apart from its progress.
+        """
+        if local is not None and type(local) is not bool:
+            raise ValueError("La consecuencia local debe ser booleana o desconocida")
         if successor is not _UNOBSERVED and successor is not None:
             _booleans(successor)
         if type(progress) is not bool:
@@ -359,6 +399,12 @@ class Regulation:
                            (choice["id"],ctx))
                 if "reflection" in choice:
                     outcome = dict(status="unverified")
+            work = None
+            if self.integration:
+                changed = successor is not _UNOBSERVED and successor is not None and successor!=choice["signals"]
+                work = self.integration.learn(db,choice["id"],episode,progress,cost,changed,local)
+            if local is not None and work is None:
+                raise ValueError("Solo un paso integrado admite una consecuencia local")
             # Forget superseded repetitions first, so a frequent state cannot erase a rare one.
             db.execute("""DELETE FROM m10_episode WHERE id IN (SELECT id FROM (
                 SELECT id,ROW_NUMBER() OVER(PARTITION BY action,signals ORDER BY id DESC) AS age
@@ -367,12 +413,58 @@ class Regulation:
 
         if outcome and "reflection" in choice:
             choice["reflection"].update(outcome)
+        if work is not None and "integration" in choice:
+            choice["integration"]["learning_work"] = work
         return outcome
+
+    def _joined(self):
+        if not self.integration:
+            raise ValueError("Las tareas requieren la integración")
+        return self.integration
+
+    def begin(self) -> int:
+        """Open a task: its executed operations are the prefix of its next choice."""
+        layer = self._joined()
+        with self._transaction() as db:
+            return layer.begin(db)
+
+    def finish(self, task: int, outcome: bool | None) -> None:
+        """Record the global result. It is never attributed to the steps of the task."""
+        layer = self._joined()
+        with self._transaction() as db:
+            layer.finish(db,task,outcome)
+
+    def tasks(self) -> list[dict]:
+        return self._joined().tasks()
+
+    def pending(self) -> list[dict]:
+        """Open choices as stored, so that a new session can resolve or discard them."""
+        steps = {}
+        if self.integration:
+            steps = dict(self.engine.db.execute(
+                "SELECT choice,task FROM m13_step WHERE ctx=? AND episode IS NULL",(self.engine.ctx,)))
+        return [dict(id=ref,family=family,signals=json.loads(signals),action=action,task=steps.get(ref))
+                for ref,family,signals,action in self.engine.db.execute(
+                    "SELECT id,family,signals,action FROM m10_choice WHERE ctx=? ORDER BY id",(self.engine.ctx,))]
+
+    def discard(self, choice: dict) -> None:
+        """Withdraw a choice that was not executed. It leaves neither credit nor intention."""
+        ctx = self.engine.ctx
+        with self._transaction() as db:
+            if not db.execute("DELETE FROM m10_choice WHERE id=? AND ctx=?",(choice["id"],ctx)).rowcount:
+                raise ValueError("Elección inexistente o ya resuelta")
+            for table in ("m11_turn","m12_trace"):
+                db.execute(f"DELETE FROM {table} WHERE choice=? AND ctx=?",(choice["id"],ctx))
+            if self.integration:
+                self.integration.discard(db,choice["id"])
 
     def inspect(self) -> dict:
         """Its own operations, learned sequences and selection criteria, as JSON data."""
-        return dict(self.second.inspect(self.history()),reflections=self.traces(),
-                    observations={f:self._observations(f) for f in FAMILIES})
+        result = dict(self.second.inspect(self.history()),reflections=self.traces(),
+                      observations={f:self._observations(f) for f in FAMILIES})
+        if self.integration:
+            result["integration"] = self.integration.inspect()
+        return result
 
     def history(self) -> list[dict]:
         """Retained episodes of this context, newest first, with what was anticipated."""

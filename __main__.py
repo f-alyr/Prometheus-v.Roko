@@ -35,12 +35,12 @@ def print_answer(answer):
             print(f"¿{gap}?")
 
 
-def dialogue(engine,budget,options,previous=None,*,write_enabled=True,reflective=False):
+def dialogue(engine,budget,options,previous=None,*,write_enabled=True,reflective=False,integrated=False):
     from .cycle import Cycle
     from .regulator import Regulator
 
     regulator = Regulator(engine,budget=budget,query_budget=options["budget"],
-                          write_enabled=write_enabled,reflective=reflective)
+                          write_enabled=write_enabled,reflective=reflective,integrated=integrated)
     offered = False
 
     print("Enseña con pregunta => respuesta. /omitir deja una pregunta. /ruta muestra la traza. /mente muestra decisiones. /operaciones muestra lo aprendido. /salir termina.")
@@ -203,6 +203,8 @@ def main():
     parser.add_argument("--sleep",action="store_true")
     parser.add_argument("--inspect",action="store_true")
     parser.add_argument("--reflective",action="store_true",help="Regular la reflexión durante el diálogo")
+    parser.add_argument("--integrated",action="store_true",
+                        help="Integrar contraste, referencias, procedimientos y metas. En diálogo incluye --reflective")
     parser.add_argument("--operations",action="store_true",
                         help="Inspeccionar operaciones internas del contexto")
     parser.add_argument("--freeze-criteria",action="store_true",
@@ -236,7 +238,7 @@ def main():
                 opening = initiative(engine,options)
         if args.operations:
             from .metacognition import Regulation
-            print(json.dumps(Regulation(engine).inspect(),ensure_ascii=False,indent=2))
+            print(json.dumps(Regulation(engine,integrated=args.integrated).inspect(),ensure_ascii=False,indent=2))
         if args.history:
             from .regulator import Regulator
             print(json.dumps(Regulator(engine).history(),ensure_ascii=False,indent=2))
@@ -248,7 +250,8 @@ def main():
             print(json.dumps(asdict(engine.ask(args.ask,**options)),
                              ensure_ascii=False,indent=2))
         if args.dialogue:
-            dialogue(engine,args.budget,options,opening,write_enabled=not args.freeze_criteria,reflective=args.reflective)
+            dialogue(engine,args.budget,options,opening,write_enabled=not args.freeze_criteria,
+                     reflective=args.reflective or args.integrated,integrated=args.integrated)
 
 
 if __name__=="__main__":

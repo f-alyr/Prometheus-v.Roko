@@ -9,3 +9,5 @@
 - Desde f5c53cc, [auditoría previa](experiments/differentiation/AUDIT.md). Se conservan estados consecutivos pero faltaba comparar sus cambios. La representación temporal sin nombres será programada. Se evaluará si el contraste adquiere su significado y si los objetos resultantes vuelven a intervenir.
 
 - 4a18139 documentó la auditoría. [Implementación de Claude](experiments/differentiation/IMPLEMENTATION.md) con 20 pruebas dirigidas nuevas, 464 unitarias correctas. Se guarda el cambio antes de su resultado y se reutiliza la representación de pasos por papeles. Persisten límites de dirección, multiplicidad y valores constantes.
+
+- e206da5 verificado con 569 pruebas. [Protocolo congelado](experiments/differentiation/PROTOCOL.md) antes de 220–227. El ensayo definitivo 129 satisface controles de percepción, información, presupuesto y alcance. Se mantendrán incluso las condiciones con fallos previstos.

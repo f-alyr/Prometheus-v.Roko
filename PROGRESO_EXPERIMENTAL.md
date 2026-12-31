@@ -2,7 +2,7 @@
 
 **Alcance** Investigación dirigida de la ejecución ya publicada. Sin cambios de comportamiento, nuevos operadores, refactorizaciones, ablaciones ni fusiones.
 
-**Estado** Preparación. Revisar el método y exigir coincidencia con los resultados por vida antes de interpretar las trazas.
+**Estado** Método publicado. Verificar equivalencia por tarea y cobertura antes de interpretar.
 
 ## Referencias verificadas
 
@@ -13,3 +13,4 @@
 ## Historial
 
 - Claude investiga en dos frentes separados. Uno reconstruye las trazas de retención, discriminación y rutas. Otro documenta recursos reutilizables y sus límites. Codex supervisa la atribución de causas y verifica que las referencias sigan intactas.
+- 2a64fc1 abrió la rama. [Método dirigido](experiments/diagnostics/METHOD.md) de Claude. Distinguir el límite de 64 de la prioridad de descarte de repeticiones. Una tasa combinada intermedia permite detectar mezcla de apoyos pero no demuestra por sí sola pérdida de representación. Separar primeros intentos y reintentos.

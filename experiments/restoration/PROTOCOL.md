@@ -1,4 +1,4 @@
-# Restauración de invariantes · protocolo previo
+# Restauración de invariantes · protocolo congelado
 
 **Propuesto el 30-12-2026, antes de ejecutar ninguna vida y sin conocer la implementación.** Los márgenes se apoyan solo en los resultados publicados de 160–167. Codex lo congela, junto con la huella del motor, antes de abrir las reservas.
 
@@ -113,3 +113,9 @@ Pareados por semilla, restaurado menos referencia, ocho semillas. Cada uno exige
 4. Orden expresa del usuario.
 
 Después no se ajustan motor, márgenes ni instrumento. Se publican todos los resultados, también los desfavorables.
+
+## Cierre previo a las reservas
+
+Motor e instrumento de 957763e. SHA-256 del motor restaurado en ensayo 109
+`24289bd35070c01d3c75face053eff89b83c90c60dd7f121e503e8b8e3d53fde`.
+499 pruebas correctas. I y A conformes en 109. La solicitud de evaluación con semillas nuevas autoriza la ejecución pareada de 180–187 tras publicar este cierre.

@@ -2,7 +2,7 @@
 
 **Alcance** Auditoría estática y diseño para revisión. Sin autorización de implementación. Se conserva el núcleo con sus dinámicas actuales. Se excluyen latencia reversible experimental, cristalización reconstructiva, ignorancia selectiva y nuevos mecanismos de descanso.
 
-**Estado** Auditoría en curso. Siguiente paso, contrastar el mapa con las llamadas del motor y los pilotos.
+**Estado** Contraste de rutas en curso. Pendiente revisar los documentos de Claude.
 
 ## Referencias verificadas
 
@@ -12,3 +12,4 @@
 ## Historial
 
 - Claude recibe el encargo de auditar las ocho capacidades y diseñar una integración conjunta. Codex contrasta rutas reales, compatibilidad de estados y límites de transferencia.
+- cca0d9c abrió la rama. Verificación de Codex en __main__.py y regulator.py. La consulta directa usa AssociativeEngine.ask. El diálogo crea Regulator y la reflexión depende de su opción. Las premisas temporales omiten la decisión de evocación. En 73a6dee, recurrence.Mind usa retention.Keep para opciones distintas de estable. Importar el piloto completo arrastraría infraestructura excluida. Extraer únicamente las operaciones pertinentes.

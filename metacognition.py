@@ -416,7 +416,7 @@ class Regulation:
         if outcome and "reflection" in choice:
             choice["reflection"].update(outcome)
         if work is not None and "integration" in choice:
-            choice["integration"]["learning_work"] = work
+            choice["integration"].update(learning_work=work,constitution=self.integration.events)
         return outcome
 
     def _joined(self):

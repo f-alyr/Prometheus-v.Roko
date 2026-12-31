@@ -83,7 +83,7 @@ Lista de sucesos, vacía si no hubo. La escribe `Regulation.learn`.
 ### 3.3 Estado: `inspect()["integration"]["constituted"]`
 
 ```
-[{id, level, content: {nombre: bool}, sources: [{object, last, action, values, rest, episodes}],
+[{id, level, content: {nombre: bool}, sources: [{object, last, action, value, rest, episodes}],
   hits, misses, exceptions, recent: [[episodio, bool], ...], latent: bool,
   residue: [[episodio, bool, [[nombre, bool], ...]], ...], border, formed, used}]
 ```

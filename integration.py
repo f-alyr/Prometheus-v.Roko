@@ -12,6 +12,10 @@ from experiments/recurrence (73a6dee), and the verdict on a link from experiment
 One notion delimits objects, contrast and restrictions: the frontier, the values already seen
 with that same outcome. Within it evidence is one's own. Outside it there is ignorance, never
 success or contradiction. See experiments/restoration/AUDIT.md.
+
+A relation that objects of different places share gets a reference of its own, `c.#id`, and
+comes back as one more trait of the same contrast. Nothing says beforehand which relations
+exist or what they mean. See experiments/category_constitution/AUDIT.md.
 """
 from __future__ import annotations
 
@@ -55,7 +59,14 @@ TABLES = (
         hits INTEGER, misses INTEGER, recent TEXT, used INTEGER, border TEXT,
         UNIQUE(ctx,family,action,conditions))""",
     "CREATE TABLE IF NOT EXISTS m13_total(ctx TEXT, name TEXT, value INTEGER, PRIMARY KEY(ctx,name))",
-    "CREATE INDEX IF NOT EXISTS m13_steps ON m13_step(ctx,family,episode)")
+    "CREATE INDEX IF NOT EXISTS m13_steps ON m13_step(ctx,family,episode)",
+    # `content` only names smaller ids, so relations cannot form a cycle. `hits`, `misses` and
+    # `exceptions` count uses after it was formed. `residue` keeps what each use had of new.
+    """CREATE TABLE IF NOT EXISTS m13_relation(
+        id INTEGER PRIMARY KEY AUTOINCREMENT, ctx TEXT, family TEXT, level INTEGER, content TEXT,
+        sources TEXT, hits INTEGER, misses INTEGER, exceptions INTEGER, recent TEXT, residue TEXT,
+        border TEXT, formed INTEGER, used INTEGER)""",
+    "CREATE INDEX IF NOT EXISTS m13_relations ON m13_relation(ctx,family,id)")
 
 
 def _dump(value):
@@ -107,11 +118,22 @@ class Ledger:
             self.parts[name] += inner.used
 
 
+def named(names):
+    """The constituted relations among some trait names."""
+    return [int(name[3:]) for name in names if name.startswith("c.#")]
+
+
+def doubted(recent):
+    """Most of its latest consequences went against it."""
+    return smooth(sum(ok for _,ok in recent),len(recent))<.5
+
+
 class Contents:
     """What references point to. Each one is read in full once per decision."""
 
-    def __init__(self, db):
+    def __init__(self, db, relations=()):
         self.db,self.known = db,{}
+        self.relations,self.values = {r["id"]:r for r in relations},{}
 
     def open(self, ref, meter):
         if ref in self.known:
@@ -122,6 +144,47 @@ class Contents:
         meter.take(1+len(content))
         self.known[ref] = content
         return content
+
+    def trait(self, name, step, meter):
+        """One named trait in a state. None if that state says nothing about it."""
+        if name.startswith("c.#"):
+            return self.value(int(name[3:]),step,meter)
+        if name.startswith("d."):
+            _,region,trait = name.split(".",2)
+            return self.open(step.refs[region],meter).get(trait) if region in step.refs else None
+        if name.startswith("r."):
+            return name in step.here if name[2:].split("#")[0] in step.refs else None
+        return step.here.get(name,False if name.startswith("p.") else None)
+
+    def value(self, ref, step, meter):
+        """Does that relation hold? One contrary trait denies it. A missing one leaves it unknown."""
+        key = ref,step.key
+        meter.take()
+        if key not in self.values:
+            result = True if ref in self.relations else None
+            for name,expected in self.relations[ref]["content"].items() if result else ():
+                meter.take()
+                found = None if any(inner>=ref for inner in named([name])) else self.trait(name,step,meter)
+                if found is None:
+                    result = None
+                elif found is not expected:
+                    result = False
+                    break
+            self.values[key] = result
+        return self.values[key]
+
+    def fold(self, conditions):
+        """Say the same with the relations already constituted. Ascending ids: inner ones first."""
+        found = dict(conditions)
+        for ref,relation in self.relations.items():
+            content = relation["content"]
+            if len(content)==1:
+                (name,value), = content.items()
+                if name in found:
+                    found[f"c.#{ref}"] = found.pop(name) is value
+            elif content.items()<=found.items():
+                found = {**{k:v for k,v in found.items() if k not in content},f"c.#{ref}":True}
+        return found
 
 
 # --- Contextual contrast over recorded steps. Rows are (traits, local, cost). Read only. ---
@@ -236,8 +299,10 @@ class Integration:
         self.r,self.engine = regulation,regulation.engine
         for statement in TABLES:
             self.engine.db.execute(statement)
-        if "border" not in {name for _,name,*_ in self.engine.db.execute("PRAGMA table_info(m13_object)")}:
-            self.engine.db.execute("ALTER TABLE m13_object ADD COLUMN border TEXT")
+        self.events = []  # What the latest outcome did to the constituted relations.
+        for table,column in (("m13_object","border"),("m13_step","relations")):
+            if column not in {name for _,name,*_ in self.engine.db.execute(f"PRAGMA table_info({table})")}:
+                self.engine.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT")
 
     @property
     def writes(self):
@@ -323,12 +388,25 @@ class Integration:
                                  border=None if border is None else json.loads(border)))
         return found
 
+    def _relations(self, db, family):
+        """Every constituted relation, inner ones first."""
+        fields = ("id","level","content","sources","hits","misses","exceptions","recent","residue","border","formed","used")
+        found = []
+        for row in db.execute(f"SELECT {','.join(fields)} FROM m13_relation WHERE ctx=? AND family=? ORDER BY id",
+                              (self.engine.ctx,family)):
+            item = {k:json.loads(v) if isinstance(v,str) else v for k,v in zip(fields,row)}
+            found.append(dict(item,latent=doubted(item["recent"])))
+        return found
+
     @staticmethod
-    def _view(step, slots, book, meter):
-        """The same state with some regions at full resolution."""
-        if not slots:
+    def _view(step, slots, book, meter, relations=()):
+        """The same state with some regions at full resolution, and the relations it resolves."""
+        if not slots and not relations:
             return step.here
         shown = dict(step.here)
+        for ref in relations:
+            if (value := book.value(ref,step,meter)) is not None:
+                shown[f"c.#{ref}"] = value
         for region in slots:
             if region in step.refs:
                 del shown[f"r.{region}#{step.refs[region]}"]
@@ -344,6 +422,9 @@ class Integration:
             if name.startswith("d."):
                 _,region,trait = name.split(".",2)
                 if region not in step.refs or book.open(step.refs[region],meter).get(trait) is not value:
+                    return False
+            elif name.startswith("c.#"):
+                if book.trait(name,step,meter) is not value:
                     return False
             elif name.startswith("p.1="):
                 if name[4:]!=step.last:
@@ -395,11 +476,36 @@ class Integration:
             meter.used += inner.used
         return {region:gain for region,gain in gains.items() if gain>0},looked
 
-    def _search(self, now, rows, book, meter):
+    def _encounter(self, ref, now, book, meter):
+        """Recognized if every present value was seen with it. What was not is its residue."""
+        relation,shown = book.relations[ref],self._view(now,now.refs,book,meter)
+        meter.take(len(shown))
+        seen = set(map(tuple,relation["border"]))
+        residue = sorted(list(pair) for pair in shown.items() if pair not in seen)
+        return dict(id=ref,level=relation["level"],value=book.value(ref,now,meter),
+                    state="approximated" if residue else "recognized",residue=residue)
+
+    def _perceive(self, now, book, meter):
+        """Attention admits a few of the relations that this state resolves."""
+        scores,unresolved = {},[]
+        for ref,relation in book.relations.items():
+            if relation["latent"]:
+                continue
+            if book.value(ref,now,meter) is None:
+                missing = [name for name in relation["content"] if book.trait(name,now,meter) is None]
+                if len(missing)<len(relation["content"]):
+                    unresolved.append(dict(id=ref,level=relation["level"],missing=missing))
+            else:
+                n = relation["hits"]+len(relation["sources"])
+                scores[str(ref)] = smooth(n,n+relation["misses"])
+        chosen = sorted(int(f.key) for f in tr.attend(scores,meter))
+        return [self._encounter(ref,now,book,meter) for ref in chosen],unresolved
+
+    def _search(self, now, rows, book, meter, relations=()):
         """Contrast at low resolution. While in doubt, open the region that stands out."""
         def ask(slots, peers=0):
-            here = self._view(now,slots,book,meter)
-            pool = [(frozenset(self._view(s,slots,book,meter).items()),s.local,s.cost) for s in rows]
+            here = self._view(now,slots,book,meter,relations)
+            pool = [(frozenset(self._view(s,slots,book,meter,relations).items()),s.local,s.cost) for s in rows]
             return here,pertinent(here,pool,meter,peers)
 
         slots,opened = [],[]
@@ -423,8 +529,11 @@ class Integration:
             result = closer
         return result,opened,here
 
-    def _judge(self, action, now, steps, objects, book, meter):
-        """What the record says of one action here: reading, object, conditions and verdict."""
+    def _judge(self, action, now, steps, objects, book, meter, relations=()):
+        """What the record says of one action here: reading, object, conditions and verdict.
+
+        `relations` are the constituted ones that this state offers, with how each was met.
+        """
         rows = [s for s in steps if s.action==action and s.last==now.last and s.local is not None]
         out,mine = unread(),objects.get(action,())
         if not rows and not mine:
@@ -460,7 +569,7 @@ class Integration:
                     out.update(retained=summary(kept),retained_id=o["id"])
             against = out["own"]
             if not out["object"] and rows:
-                result,out["opened"],here = self._search(now,rows,book,meter)
+                result,out["opened"],here = self._search(now,rows,book,meter,[r["id"] for r in relations])
                 out.update(contrast={k:result[k] for k in ("progress","rate","cost","support")},
                            path=result["path"],complete=result["complete"],ambiguous=result["ambiguous"],
                            conditions={**{k:here[k] for k,_ in result["path"] if k!=RECENT},f"p.1={now.last}":True})
@@ -468,7 +577,9 @@ class Integration:
                 against = out["own"] = self._within(
                     here,set().union(*(traits for traits,ok,_ in result["pool"] if ok is side)),book,meter)
             # Failures elsewhere are ignorance of this case, not a contradiction.
-            if (not out["veto"] and against and not out["ambiguous"] and out["contrast"] and out["contrast"]["progress"]<=AGAINST and
+            # Nor does an approximation forbid: it guides.
+            guess = {r["id"] for r in relations if r["residue"]} & set(named(k for k,_ in out["path"]))
+            if (not out["veto"] and against and not guess and not out["ambiguous"] and out["contrast"] and out["contrast"]["progress"]<=AGAINST and
                     any(k!=RECENT for k,_ in out["path"])):
                 out["veto"] = "condition"
         except Exhausted:
@@ -531,16 +642,23 @@ class Integration:
         prefix = self._prefix(db,task)
         refs = self._refer(db,regions or {},ledger.parts,totals)
         ledger.meter.used += ledger.parts["reference"]  # Already done, whatever is left.
-        now,book = Step(signals,refs,prefix),Contents(db)
+        now,book = Step(signals,refs,prefix),Contents(db,self._relations(db,family) if self.writes else ())
         steps,objects = self._steps(db,family),self._objects(db,family) if self.writes else {}
         judged,forms,routes,intention = {},{},[],None
         incomplete,asked = [],False
+        met = dict(visible=[],unresolved=[],used=[])
         try:
             with ledger.part("reading") as meter:
                 meter.take(len(steps)+sum(map(len,objects.values())))
+            if book.relations:
+                try:
+                    with ledger.part("constitution",len(actions)+1) as meter:  # As one more action.
+                        met["visible"],met["unresolved"] = self._perceive(now,book,meter)
+                except Exhausted:  # Without them, the contrast is the one there was.
+                    incomplete.append("constitution")
             for i,action in enumerate(actions):  # An equal share: order grants no evidence.
                 with ledger.part("contrast",len(actions)-i+1) as meter:
-                    judged[action] = self._judge(action,now,steps,objects,book,meter)
+                    judged[action] = self._judge(action,now,steps,objects,book,meter,met["visible"])
             settled = any(map(firm,judged.values()))  # Roles are foreign names: they would not count.
             for i,action in enumerate(actions):
                 item = judged[action]
@@ -612,6 +730,10 @@ class Integration:
         combined = {a:combine(readings[a],meter) for a in actions}
         allowed = tuple(a for a in actions if not judged[a]["veto"]) or actions
         action,competition = select(allowed,combined,history or episodes,exact,meter)
+        met["used"] = self._uses(judged[action],{x["source"] for x in combined[action]["attention"]},now,book,meter)
+        for use in met["used"]:
+            totals["constitution.used"] += 1
+            totals[f"constitution.{use['state']}"] += 1
         ledger.parts["selection"] = meter.used
         coverage = self._coverage(action,judged,refs,asked,intention,trace,combined)
         sources = {x["source"] for x in combined[action]["attention"]}
@@ -632,10 +754,18 @@ class Integration:
                                       own=judged[a]["own"],ambiguous=judged[a]["ambiguous"],
                                       retained=judged[a]["retained_id"],foreign=foreign[a])
                                for a in actions},
-                     settled=settled,competition=competition,intention=intention,incomplete=incomplete,audit_work=0)
+                     settled=settled,competition=competition,intention=intention,incomplete=incomplete,constituted=met,audit_work=0)
         item = judged[action]
         shaped = item["contrast"] and item["contrast"]["progress"]>=.5
         return action,trace,joint,(ledger,totals,item["conditions"] if shaped else None)
+
+    def _uses(self, item, sources, now, book, meter):
+        """The relations on the path of the reading that supports the chosen action."""
+        reading = item["object"] or item["contrast"]
+        if not reading or not sources & {"prefix","contrast"}:
+            return []
+        return [dict(self._encounter(ref,now,book,meter),via="object" if item["object"] else "contrast",
+                     anticipated=reading["progress"]>=.5) for ref in named(k for k,_ in item["path"])]
 
     def _contradicted(self, plan, now, placed, judged, steps, book, meter, incomplete):
         """Each link of a route must survive the same restriction, in its own state."""
@@ -665,7 +795,7 @@ class Integration:
         cases = dict(
             modulation=(seen,bool(path) and "contrast" in sources),
             contrast=(seen,"contrast" in sources or any(x["veto"] for x in judged.values())),
-            reference=(bool(refs),any(k.startswith(("r.","d.")) for k in path)),
+            reference=(bool(refs),any(k.startswith(("r.","d.","c.")) for k in path)),
             resolution=(any(x["opened"] for x in judged.values()) or any(k.startswith("d.") for k in path),
                         any(k.startswith("d.") for k in path)),
             procedure=(asked,"procedure" in sources),
@@ -701,10 +831,12 @@ class Integration:
         ctx = self.engine.ctx
         ledger.parts["writing"] += 1
         joint["work"] = dict(ledger.parts,total=sum(ledger.parts.values()))
-        db.execute("""INSERT INTO m13_step(choice,ctx,family,task,signals,refs,prefix,action,conditions,trace)
-            VALUES(?,?,?,?,?,?,?,?,?,?)""",(ref,ctx,family,joint["task"],_dump(signals),_dump(joint["refs"]),
+        used = joint["constituted"]["used"]
+        db.execute("""INSERT INTO m13_step(choice,ctx,family,task,signals,refs,prefix,action,conditions,trace,relations)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?)""",(ref,ctx,family,joint["task"],_dump(signals),_dump(joint["refs"]),
                                             json.dumps(joint["prefix"]),joint["action"],
-                                            _dump(conditions) if conditions else None,_dump(joint)))
+                                            _dump(conditions) if conditions else None,_dump(joint),
+                                            _dump(used) if used else None))
         db.execute("""DELETE FROM m13_step WHERE ctx=? AND episode IS NULL AND choice NOT IN
             (SELECT id FROM m10_choice WHERE ctx=?)""",(ctx,ctx))
         db.execute("""UPDATE m13_step SET trace=NULL WHERE ctx=? AND trace IS NOT NULL AND choice NOT IN
@@ -715,12 +847,12 @@ class Integration:
 
     def learn(self, db, ref, episode, progress, cost, changed, local):
         """Close the step with what was observed. Returns the work, or None if it is not one."""
-        ctx = self.engine.ctx
-        row = db.execute("""SELECT family,task,signals,refs,prefix,action,conditions FROM m13_step
+        ctx,self.events = self.engine.ctx,[]
+        row = db.execute("""SELECT family,task,signals,refs,prefix,action,conditions,relations FROM m13_step
             WHERE choice=? AND ctx=? AND episode IS NULL""",(ref,ctx)).fetchone()
         if not row:
             return None
-        family,task,signals,refs,prefix,action,conditions = row
+        family,task,signals,refs,prefix,action,conditions,used = row
         advanced = progress or changed or local is True
         db.execute("UPDATE m13_step SET episode=?,local=?,advanced=?,progress=?,cost=? WHERE choice=?",
                    (episode,local,advanced,progress,cost,ref))
@@ -732,11 +864,15 @@ class Integration:
         step = Step(json.loads(signals),json.loads(refs),tuple(json.loads(prefix)),action,episode,local,
                     advanced,progress,cost)
         if self.writes and local is not None:
+            book = Contents(db,self._relations(db,family))
             try:
                 with ledger.part("objects") as meter:
-                    ledger.parts["writing"] += self._shape(db,family,step,json.loads(conditions or "{}"),meter)
+                    ledger.parts["writing"] += self._shape(db,family,step,json.loads(conditions or "{}"),book,meter)
+                with ledger.part("constitution") as meter:
+                    ledger.parts["writing"] += self._constitute(db,family,step,json.loads(used or "[]"),book,meter)
             except Exhausted:
                 totals["incomplete"] += 1
+            totals += Counter(f"constitution.{e['event']}" for e in self.events)
         plan = db.execute("SELECT plan,status FROM m12_trace WHERE choice=? AND ctx=?",(ref,ctx)).fetchone()
         if plan:
             trace = json.loads(plan[0])
@@ -751,7 +887,9 @@ class Integration:
         db.execute("""DELETE FROM m13_ref WHERE ctx=? AND id NOT IN (
             SELECT j.value FROM m13_step s,json_each(s.refs) j WHERE s.ctx=? UNION
             SELECT CAST(substr(j.key,instr(j.key,'#')+1) AS INTEGER) FROM m13_object o,json_each(o.conditions) j
-            WHERE o.ctx=? AND j.key LIKE 'r.%')""",(ctx,ctx,ctx))
+            WHERE o.ctx=? AND j.key LIKE 'r.%' UNION
+            SELECT CAST(substr(j.key,instr(j.key,'#')+1) AS INTEGER) FROM m13_relation c,json_each(c.content) j
+            WHERE c.ctx=? AND j.key LIKE 'r.%')""",(ctx,ctx,ctx,ctx))
         self._count(db,totals+Counter({f"work.{k}":v for k,v in ledger.parts.items()}))
         return sum(ledger.parts.values())
 
@@ -766,9 +904,9 @@ class Integration:
                 found[pair] = None
         return list(map(list,found))[-BORDER:]
 
-    def _shape(self, db, family, step, conditions, meter):
+    def _shape(self, db, family, step, conditions, book, meter):
         """Revise the objects this outcome belongs to, and form one if it confirmed its reading."""
-        ctx,book,n = self.engine.ctx,Contents(db),0
+        ctx,n = self.engine.ctx,0
         known = self._objects(db,family,step.action)[step.action]
         mine = [step.episode,step.local,step.cost]
         rows = None
@@ -795,7 +933,11 @@ class Integration:
                 n += db.execute("UPDATE m13_object SET hits=hits+?,misses=misses+?,recent=?,used=?,border=? WHERE id=?",
                                 (step.local,not step.local,json.dumps(recent[-tr.CAPACITY:]),
                                  step.episode,json.dumps(border,ensure_ascii=False),o["id"])).rowcount
-        if not step.local or not conditions or any(o["conditions"]==conditions for o in known):
+        # The same conditions, said with what is already constituted, are the same object.
+        meter.take((1+len(known))*len(book.relations))
+        conditions = book.fold(conditions)
+        if (not step.local or not conditions or any(book.fold(o["conditions"])==conditions for o in known) or
+                not set(named(conditions))<=book.relations.keys()):
             return n
         seen = covered(conditions)
         good = [s for s in seen if s.local]
@@ -810,15 +952,157 @@ class Integration:
             WHERE ctx=? AND family=? ORDER BY used DESC,id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
         return n+1
 
+    def _trusted(self, db, family, book, meter, action=None):
+        """Reliable objects, each with its place and the relation it sustains there.
+
+        A place is an operation after another one: one transformation in one context.
+        """
+        found = []
+        for o in (o for group in self._objects(db,family,action).values() for o in group):
+            meter.take()
+            recent = self._support(o,())
+            if o["border"] is None or smooth(sum(ok for _,ok,_ in recent),len(recent))<SURE:
+                continue
+            meter.take(len(o["conditions"])+len(book.relations))
+            relation = book.fold(o["conditions"])
+            last = next((k[4:] for k in relation if k.startswith("p.1=")),"")
+            found.append(dict(o,place=[last,o["action"]],recent=recent,
+                              relation={k:v for k,v in relation.items() if not k.startswith("p.1=")}))
+        return found
+
+    @staticmethod
+    def _source(o, value, content):
+        """Provenance of a relation in one place. `rest` is what the other places do not share."""
+        return dict(object=o["id"],last=o["place"][0],action=o["place"][1],value=value,
+                    rest={k:v for k,v in o["relation"].items() if k not in content},
+                    episodes=[e for e,*_ in o["recent"]])
+
+    def _constitute(self, db, family, step, uses, book, meter):
+        """Let this outcome revise the relations it used, and name one that two places share."""
+        touched = {}
+
+        def tell(event, ref, **more):
+            self.events.append(dict(event=event,id=ref,**more))
+
+        def weigh(relation, ok):
+            """Each outcome counts once for a relation, whatever way it reached it."""
+            if any(e==step.episode for e,_ in relation["recent"]):
+                return
+            before = relation["latent"]
+            relation["recent"] = [*relation["recent"],[step.episode,ok]][-tr.CAPACITY:]
+            relation["latent"] = doubted(relation["recent"])
+            if relation["latent"]!=before:
+                tell("latent" if relation["latent"] else "recovered",relation["id"])
+
+        for use in uses:
+            relation = book.relations.get(use["id"])
+            if not relation:
+                continue
+            meter.take(1+len(use["residue"]))
+            touched[use["id"]] = relation
+            if use["residue"]:
+                relation["residue"] = [*relation["residue"],[step.episode,step.local,use["residue"]]][-tr.CAPACITY:]
+            agrees = use["anticipated"] is step.local
+            # Beyond its frontier there was only an approximation: its failure is an exception.
+            event,field = (("confirmed","hits") if agrees else ("excepted","exceptions") if use["residue"]
+                           else ("refuted","misses"))
+            relation[field] += 1
+            relation["used"] = step.episode
+            tell(event,use["id"],state=use["state"],residue=use["residue"])
+            if agrees:
+                relation["border"] = self._enclose(relation["border"],[step],book,meter)
+            if event!="excepted":
+                weigh(relation,agrees)
+
+        if step.local:
+            same = self._trusted(db,family,book,meter,step.action)
+            mine = [o for o in same if o["used"]==step.episode]
+
+            for o in mine:  # Another place that rests on something already named.
+                for ref in named(o["relation"]):
+                    meter.take()
+                    relation,name = book.relations.get(ref),f"c.#{ref}"
+                    if not relation or self._indifferent(o,name,same):
+                        continue
+                    new,sources = self._source(o,o["relation"][name],{name}),relation["sources"]
+                    old = next((s for s in sources if [s["last"],s["action"]]==o["place"]),None)
+                    event = "recurred" if old is None else "inverted" if old["value"] is not new["value"] else None
+                    if event:
+                        relation["sources"] = [*(s for s in sources if s is not old),new][-MEMORY:]
+                        tell(event,ref,place=o["place"])
+                    if event or relation["latent"]:
+                        weigh(relation,True)
+                        touched[ref] = relation
+            # Only what has no name yet asks the other places.
+            nameless = [o for o in mine if len(o["relation"])>1 or any(k.startswith("d.") for k in o["relation"])]
+            found = self._common(nameless,self._trusted(db,family,book,meter),meter) if nameless else None
+            if found:
+                self._name(db,family,step,*found,book,tell)
+        for ref,relation in touched.items():
+            fields = ("sources","recent","residue","border")
+            db.execute("""UPDATE m13_relation SET hits=?,misses=?,exceptions=?,used=?,sources=?,recent=?,residue=?,border=?
+                WHERE id=?""",(*(relation[k] for k in ("hits","misses","exceptions","used")),
+                               *(_dump(relation[k]) for k in fields),ref))
+        return len(touched)+sum(e["event"] in ("formed","retired") for e in self.events)
+
+    @staticmethod
+    def _indifferent(o, name, trusted):
+        """This place works with both values: it does not depend on that trait."""
+        return any(x["place"]==o["place"] and x["relation"].get(name) is (not o["relation"][name]) for x in trusted)
+
+    def _common(self, mine, trusted, meter):
+        """What two places share: one distinction, on either side, or one same conjunction.
+
+        A single trait that is visible without opening anything needs no other name.
+        """
+        for o in mine:
+            for other in trusted:
+                meter.take(1+len(o["relation"]))
+                if other["place"]==o["place"]:
+                    continue
+                a,b = o["relation"],other["relation"]
+                for name in sorted(k for k in a if k in b and k.startswith("d.")):
+                    if not self._indifferent(o,name,trusted) and not self._indifferent(other,name,trusted):
+                        return {name:a[name]},(o,True),(other,a[name] is b[name])
+                same = {k:v for k,v in a.items() if b.get(k) is v}
+                if len(same)>1:
+                    return same,(o,True),(other,True)
+        return None
+
+    def _name(self, db, family, step, content, one, two, book, tell):
+        """Give the shared relation a reference. When full, only one that nothing names leaves."""
+        ctx,relations = self.engine.ctx,book.relations
+        if len(relations)>=MEMORY:
+            held = set(named(k for group in self._objects(db,family).values() for o in group for k in o["conditions"]))
+            held |= set(named(k for r in relations.values() for k in r["content"]))
+            free = [r for ref,r in relations.items() if ref not in held]
+            if not free:
+                return
+            gone = min(free,key=lambda r: (not r["latent"],r["used"],r["id"]))["id"]
+            db.execute("DELETE FROM m13_relation WHERE id=?",(gone,))
+            tell("retired",gone)
+        level = 1+max((relations[ref]["level"] for ref in named(content)),default=0)
+        sources = sorted((self._source(o,value,content) for o,value in (one,two)),key=lambda s: s["object"])
+        border = [pair for o,_ in (two,one) for pair in o["border"]]
+        border = list(map(list,dict.fromkeys(map(tuple,border))))[-BORDER:]
+        recent = sorted([e,ok] for o,_ in (one,two) for e,ok,_ in o["recent"])[-tr.CAPACITY:]
+        ref = db.execute("""INSERT INTO m13_relation(ctx,family,level,content,sources,hits,misses,exceptions,
+            recent,residue,border,formed,used) VALUES(?,?,?,?,?,0,0,0,?,'[]',?,?,?)""",
+            (ctx,family,level,_dump(content),_dump(sources),_dump(recent),_dump(border),step.episode,step.episode)).lastrowid
+        tell("formed",ref,level=level,content=content,sources=sources)
+
     def inspect(self):
         db,ctx = self.engine.db,self.engine.ctx
         size = lambda table,*fields: db.execute("SELECT count(*),COALESCE(sum("+"+".join(
             f"length(CAST(COALESCE({f},'') AS BLOB))" for f in fields)+f"),0) FROM {table} WHERE ctx=?",(ctx,)).fetchone()
         tables = dict(m13_task=("ops",),m13_ref=("region","content"),m13_object=("conditions","recent","border"),
                       m13_step=("signals","refs","prefix","conditions","trace"))
+        relations = self._relations(db,FAMILY)
+        if relations:
+            tables["m13_relation"] = ("content","sources","recent","residue","border")
         objects = [o for group in self._objects(db,FAMILY).values() for o in group]
         return dict(
-            tasks=self.tasks(),objects=sorted(objects,key=lambda o: o["id"]),
+            tasks=self.tasks(),objects=sorted(objects,key=lambda o: o["id"]),constituted=relations,
             references=[dict(id=i,region=region,content=json.loads(content)) for i,region,content in
                         db.execute("SELECT id,region,content FROM m13_ref WHERE ctx=? ORDER BY id",(ctx,))],
             steps=[dict(choice=i,task=t,action=a,prefix=json.loads(p),local=None if ok is None else bool(ok),

@@ -9,7 +9,7 @@ py -3.12 experiments/learning_dynamics/pilot.py --reservas --check  # réplica d
 py -3.12 -m pytest -q experiments/learning_dynamics                 # instrumento. Los motores solo viven 139
 ```
 
-**Las semillas 240–247 están cerradas. No se ejecutan sin orden expresa y posterior del usuario.** `--reservas` no sobrescribe `results.json` y `--check` nunca escribe.
+**Se reservan 240–247 hasta publicar el cierre.** `--reservas` no sobrescribe `results.json` y `--check` nunca escribe.
 
 ## Pregunta
 
@@ -30,7 +30,7 @@ El piloto se niega a correr si alguna huella no es la publicada. Ambos usan la m
 
 **Unidad de práctica:** cuatro escenas de la familia `cambios`. Salvo indicación, son las cuatro situaciones (contexto × apertura señalada) de un dominio con nombres nuevos. La dosis se cuenta en unidades.
 
-**Puntos de control de los troncos:** 0, 1, 2, 3, 4, 6, 8, 12, 16, 24 y 32 unidades. El máximo son 128 escenas, varias veces la ventana de 64 pasos del motor.
+**Puntos de control de los troncos:** 0, 1, 2, 3, 4, 6, 8, 12, 16, 24 y 32 unidades. En todos se cierra y se vuelve a abrir el motor. `diversa` se pregunta en los once. Los demás, en 0, 4, 8, 12, 16, 24 y 32. El máximo son 128 escenas, varias veces la ventana de 64 pasos del motor.
 
 **Sondas fijas.** En cada punto se hacen las mismas preguntas, con la misma redacción, en todos los brazos. Cada pregunta corre sola, en una copia desechable de la misma base. La práctica nunca las ve. Las excepciones son `identica` y, en `local`, `ancla`: siguen lo que vivió cada brazo.
 
@@ -108,9 +108,9 @@ Solo en `actual`, el único motor que declara relaciones sin nombres. Se aplica 
 | `representacion` | Otra pregunta `estricta` del mismo punto, con la respuesta contraria, tiene la misma descripción interna de diferencias |
 | `no_usada` | Hay lectura favorable al papel correcto y se eligió otra acción |
 | `no_consultada` | No se consultó ninguna relación, y en ese punto una `estricta` de la misma situación sí tuvo lectura favorable |
-| `inaccesible` | Esa pregunta tuvo antes lectura favorable de una relación que **sigue guardada**, y ya no habla |
-| `desaparecida` | La tuvo, y esa relación **ya no está guardada** |
-| `evidencia_caducada` | La tuvo, pero apoyada solo en episodios, sin relación guardada |
+| `inaccesible` | Esa pregunta tuvo antes lectura favorable, una relación con sus mismas condiciones **está guardada**, y ya no habla |
+| `desaparecida` | La tuvo, esa relación estuvo guardada en algún punto y **ya no lo está** |
+| `evidencia_caducada` | La tuvo, pero ninguna relación guardada llegó a tener esas condiciones: solo episodios |
 | `no_adquirida` | Nunca hubo lectura favorable |
 
 La identidad de una relación es su papel y sus condiciones, con las referencias sustituidas por su contenido. No depende del número de fila.
@@ -126,14 +126,14 @@ En `identica`, `ancla` y `excepcion`, para ambos motores, se registra aparte si 
 
 ## Transiciones
 
-No se suponen. En la curva `estricta` de una semilla, un intervalo es candidato si cumple todo:
+No se suponen. Se buscan en `diversa`, la única curva densa, en ambos motores. En la curva `estricta` de una semilla, un intervalo es candidato si cumple todo:
 
 1. Sube al menos 0,375 entre dos puntos contiguos.
 2. Antes hay meseta: ningún punto anterior supera en más de 0,125 al de partida.
 3. Después se sostiene: ningún punto posterior baja más de 0,125 del de llegada.
 4. Concentra al menos el 60 % de la distancia entre el mínimo y el máximo de la curva.
 
-**Falsa alarma.** El mismo criterio se aplica a 2000 curvas simuladas sin salto, con probabilidad lineal en el índice del punto entre los extremos observados. Cada situación acierta o falla en bloque, el supuesto que más saltos falsos produce.
+**Falsa alarma.** El mismo criterio se aplica a 2000 curvas simuladas sin salto, con probabilidad lineal en el índice del punto entre los extremos observados. Cada situación acierta o falla en bloque, un supuesto de dependencia perfecta dentro de cada situación. La tasa simulada describe este escenario y no constituye una cota universal.
 
 **Antecedentes.** De cada candidato se informan los valores en el punto previo, el de partida y el de llegada de: lectura favorable disponible, relaciones guardadas, relaciones nuevas, ventaja, transformaciones cubiertas y errores al practicar. Hay **precursor** si la disponibilidad sube al menos 0,25 en el intervalo anterior al salto. Un precursor no es una causa.
 
@@ -181,13 +181,18 @@ Se comprueba sin motores, con semillas de juguete:
 
 Se habían leído los resultados publicados de diferenciación y el código del motor. Los márgenes repiten los de aquel protocolo cuando existe equivalente. Para medir duraciones se corrió su `--ensayo` publicado (semilla 129) y se vieron sus aciertos. De este diseño no se había ejecutado nada.
 
+**Cambio posterior al primer ensayo.** Un `--ensayo` (139) duró 164 s. Para abreviar, los troncos distintos de `diversa` pasaron de 11 a 7 puntos preguntados, y las transiciones quedaron limitadas a `diversa`. De aquel ensayo se vio qué criterios se cumplían (solo L14, L17 y L18) y las cifras de L14 y L15. No cambió ninguna experiencia, pregunta, margen ni regla. **Corrección del instrumento tras el segundo ensayo.** Se vieron, además, el régimen y las causas de tres tipos en `diversa`. La clase `evidencia_caducada` contaba lecturas con relación guardada, porque el motor no declara su fila cuando habla por contraste. Ahora la identidad sale de las condiciones de la propia lectura, como ya decía este texto. No cambió ningún margen.
+
+Un ensayo de una semilla no puede cumplir ningún «+x»: p nunca baja de 0,5.
+
 ## Límites
 
 - **Persistir hasta 32 unidades no demuestra un límite.** Otra dosis u otra experiencia podría resolverlo.
 - **La causa se deduce de lo que declara el motor.** Es asociación entre traza y conducta, no intervención.
 - **`no_consultada` usa una pregunta gemela**, no la propia.
-- **Reiniciar en cada punto** forma parte de la práctica. Es igual en todos los brazos.
+- **Reiniciar en cada punto de control**, se pregunte o no, forma parte de la práctica. Es igual en todos los brazos.
 - **Igual dosis no es igual número de pasos:** los errores también ocupan ventana. Se registran ambos.
+- **Igual dosis tampoco garantiza haber visto cada solución.** Una escena se corta tras cuatro intentos más que su longitud. En el ensayo quedaron sin completar 173 de 3424, sumando brazos y motores. Se informa por punto y motivo.
 - **`bloques` separa las escenas de un dominio.** Orden de contextos y dispersión del dominio van juntos.
 - **Mundos sintéticos, sin ruido, y ocho semillas.** No alcanzar un margen no demuestra ausencia de efecto.
 - **Las preguntas de una situación no son independientes.** Por eso la unidad estadística es la semilla.
@@ -196,6 +201,10 @@ Se habían leído los resultados publicados de diferenciación y el código del 
 
 1. Pruebas del instrumento en verde y `--ensayo` con L17 y L18 conformes.
 2. Codex congela protocolo y piloto.
-3. Orden expresa del usuario.
+3. Evaluación solicitada por el usuario, una vez cumplidos los dos pasos anteriores.
 
 Después se publican todos los resultados, también los desfavorables.
+
+## Cierre
+
+Tras 62 pruebas correctas y ensayo 139 conforme en L17 y L18 se congelan protocolo, piloto e instrumentos antes de abrir 240–247. Las huellas publicadas en 4dc2bb2 identifican los dos motores y se verifican al ejecutar. Los ensayos no forman parte de la evidencia.

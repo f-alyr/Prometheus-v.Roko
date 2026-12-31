@@ -189,6 +189,17 @@ class Regulator:
         choice = self.regulation.choose("query",signals,("evoke","explore"),**joint,
             **({"reflect": True} if orientation and orientation["action"]=="reflect" else {}))
         overhead = choice.get("reflection",{}).get("work",0)
+        def abstain(unexecuted, spent):
+            self.regulation.discard(unexecuted)
+            if orientation:
+                self.regulation.discard(orientation)
+            self.regulation.finish(joint["task"],None)
+            answer = Answer("unknown",cost=spent)
+            self._queried = revision,answer
+            return answer
+
+        if joint and choice["integration"]["abstain"]:
+            return abstain(choice,0)
         if choice["action"]=="evoke":
             meter = Meter(budget)
             if available and revision==self._revision():
@@ -207,6 +218,8 @@ class Regulator:
                     self.regulation.learn(choice,False,cost,successor=successor,
                                           **({"local": False} if joint else {}))
                     choice = self.regulation.choose("query",successor,("explore",),**joint)
+                    if joint and choice["integration"]["abstain"]:
+                        return abstain(choice,cost)
                 answer = self.engine.ask(text,budget=left,**options) if left else Answer("budget")
                 answer = replace(answer,cost=cost+answer.cost)
                 if self.reflective and left:

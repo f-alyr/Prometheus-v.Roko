@@ -20,7 +20,7 @@ from math import comb, log
 
 from . import abstraction as ab, trajectory as tr
 from .associative import Exhausted, Meter
-from .metacognition import ACTIONS, MEMORY, WORK, _booleans, _name, select
+from .metacognition import MEMORY, WORK, _booleans, _name, select
 
 CAPABILITIES = ("modulation","contrast","reference","resolution","procedure","prefix","reflection","goal")
 FAMILY = "query"      # Sleep, initiative and orientation keep their own regulation.
@@ -329,7 +329,6 @@ class Integration:
 
         slots,opened = [],[]
         here,result = ask(slots)
-        first = result
         while not sure(result["progress"]) and len(slots)<OPEN and result["complete"]:
             offers = {region:gain for region,ref in now.refs.items() if region not in slots
                       and (gain := result["loose"].get(f"r.{region}#{ref}",0))>0}
@@ -345,12 +344,12 @@ class Integration:
             opened.append(dict(region=best.key,gain=round(best.score,3),before=result["progress"],
                                after=closer["progress"]))
             result = closer
-        return result,first,opened,here
+        return result,opened,here
 
     def _judge(self, action, now, steps, objects, book, meter):
         """What the record says of one action here: reading, object, conditions and verdict."""
         rows = [s for s in steps if s.action==action and s.last==now.last and s.local is not None]
-        out = dict(contrast=None,object=None,path=[],conditions=None,opened=[],before=None,veto=None,
+        out = dict(contrast=None,object=None,path=[],conditions=None,opened=[],veto=None,
                    complete=True,considered=0,object_id=None)
         if not rows:
             return out
@@ -374,10 +373,9 @@ class Integration:
                                contrast=summary([(None,s.local,s.cost) for s in covered]),
                                path=[(k,"supports") for k in o["conditions"] if not k.startswith("p.1=")])
             if not out["object"]:
-                result,first,out["opened"],here = self._search(now,rows,book,meter)
-                fields = ("progress","rate","cost","support")
-                out.update(contrast={k:result[k] for k in fields},path=result["path"],complete=result["complete"],
-                           before={k:first[k] for k in fields},
+                result,out["opened"],here = self._search(now,rows,book,meter)
+                out.update(contrast={k:result[k] for k in ("progress","rate","cost","support")},
+                           path=result["path"],complete=result["complete"],
                            conditions={**{k:here[k] for k,_ in result["path"] if k!=RECENT},f"p.1={now.last}":True})
             if not out["veto"] and out["contrast"]["progress"]<=AGAINST and any(k!=RECENT for k,_ in out["path"]):
                 out["veto"] = "condition"
@@ -444,7 +442,7 @@ class Integration:
         now,book = Step(signals,refs,prefix),Contents(db)
         steps,objects = self._steps(db,family),self._objects(db,family) if self.writes else {}
         judged,forms,routes,intention = {},{},[],None
-        blank = dict(contrast=None,object=None,path=[],conditions=None,opened=[],before=None,veto=None,
+        blank = dict(contrast=None,object=None,path=[],conditions=None,opened=[],veto=None,
                      complete=False,considered=0,object_id=None)
         incomplete,asked = [],False
         try:
@@ -479,48 +477,43 @@ class Integration:
                        if plan and (subgoals or len(plan["steps"])==1)]
         with ledger.part("validation") as meter:
             routes = [(source,plan) for source,plan in routes
-                      if not self._contradicted(plan,now,judged,steps,book,meter,incomplete)]
+                      if not self._contradicted(plan,now,task is not None,judged,steps,book,meter,incomplete)]
 
         # The same history that inhibits repetition, now in the full state of the step.
         history = [(s.action,s.key,s.progress or s.advanced,s.cost) for s in steps]
         exact = now.key if steps else state
 
-        def decide(judged,forms,routes,meter):
-            best = {}
-            for source,plan in routes:  # One route per action. The intention comes first in ties.
-                rival = best.get(plan["steps"][0])
-                if rival is None or (-plan["rate"],plan["cost"])<(-rival[1]["rate"],rival[1]["cost"]):
-                    best[plan["steps"][0]] = source,plan
-            readings = {}
-            for a in actions:
-                item,mine = judged[a],[s for s in steps if s.action==a]
-                same = [s for s in mine if s.last==now.last]
-                route = best.get(a) if not item["veto"] else None
-                readings[a] = found = {}
-                # A step that opened a continuation, or that belongs to another position, is
-                # not a failure here. A route already includes the episodes of its first link.
-                if (predictions[a]["rate"] is not None and (same or not mine) and
-                        not any(s.local and not s.progress for s in same) and
-                        not (route and len(route[1]["steps"])>1)):
-                    found["stable"] = predictions[a]
-                if item["contrast"]:
-                    found["contrast"] = item["contrast"]
-                if not item["veto"]:  # Neither frequency nor reflection reopens a contradicted action.
-                    if item["object"]:
-                        found["prefix"] = item["object"]
-                    if forms.get(a):
-                        found["procedure"] = forms[a]
-                    if route:
-                        found[route[0]] = travelled(route[1])
-            combined = {a:combine(readings[a],meter) for a in actions}
-            allowed = tuple(a for a in actions if not judged[a]["veto"]) or actions
-            action,competition = select(allowed,combined,history or episodes,exact,meter)
-            return action,competition,combined,best
-
-        with ledger.part("selection") as spare:
-            meter = Meter(WORK)  # Selecting is bounded and never optional.
-            action,competition,combined,best = decide(judged,forms,routes,meter)
-            spare.used = meter.used
+        meter = Meter(WORK)  # Selecting is bounded and never optional.
+        best = {}
+        for source,plan in routes:  # One route per action. The intention comes first in ties.
+            rival = best.get(plan["steps"][0])
+            if rival is None or (-plan["rate"],plan["cost"])<(-rival[1]["rate"],rival[1]["cost"]):
+                best[plan["steps"][0]] = source,plan
+        readings = {}
+        for a in actions:
+            item,mine = judged[a],[s for s in steps if s.action==a]
+            same = [s for s in mine if s.last==now.last]
+            route = best.get(a) if not item["veto"] else None
+            readings[a] = found = {}
+            # A step that opened a continuation, or that belongs to another position, is
+            # not a failure here. A route already includes the episodes of its first link.
+            if (predictions[a]["rate"] is not None and (same or not mine) and
+                    not any(s.local and not s.progress for s in same) and
+                    not (route and len(route[1]["steps"])>1)):
+                found["stable"] = predictions[a]
+            if item["contrast"]:
+                found["contrast"] = item["contrast"]
+            if not item["veto"]:  # Neither frequency nor reflection reopens a contradicted action.
+                if item["object"]:
+                    found["prefix"] = item["object"]
+                if forms.get(a):
+                    found["procedure"] = forms[a]
+                if route:
+                    found[route[0]] = travelled(route[1])
+        combined = {a:combine(readings[a],meter) for a in actions}
+        allowed = tuple(a for a in actions if not judged[a]["veto"]) or actions
+        action,competition = select(allowed,combined,history or episodes,exact,meter)
+        ledger.parts["selection"] = meter.used
         coverage = self._coverage(action,judged,refs,asked,intention,trace,combined)
         sources = {x["source"] for x in combined[action]["attention"]}
         winner = next((best[action] for s in ("goal","reflection") if s in sources),None)
@@ -543,13 +536,14 @@ class Integration:
         shaped = item["contrast"] and item["contrast"]["progress"]>=.5
         return action,trace,joint,(ledger,totals,item["conditions"] if shaped else None)
 
-    def _contradicted(self, plan, now, judged, steps, book, meter, incomplete):
+    def _contradicted(self, plan, now, placed, judged, steps, book, meter, incomplete):
         """Each link of a route must survive the same restriction, in its own state."""
         for i,action in enumerate(plan["steps"]):
             if i==0:
                 veto = judged[action]["veto"] if action in judged else None
             elif i<=len(plan["states"]):
-                at = Step(plan["states"][i-1],{},(*now.prefix,*plan["steps"][:i]))
+                # Without a task there are no positions, neither here nor in the evidence.
+                at = Step(plan["states"][i-1],{},(*now.prefix,*plan["steps"][:i]) if placed else ())
                 item = self._judge(action,at,steps,{},book,meter)
                 if not item["complete"]:
                     incomplete.append(f"validation:{action}")

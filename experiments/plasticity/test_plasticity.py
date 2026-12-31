@@ -58,6 +58,24 @@ def test_access_interpolates_between_strength_and_context():
     assert .3<pp.access(.3,.7,.5)<.7
 
 
+def test_the_priority_does_not_depend_on_length_alone():
+    assert pp.priority(1.,0)==1 and pp.priority(.3,1)==.3
+    assert pp.priority(.3**4,4)==pytest.approx(.3)
+    assert pp.priority(.2*.8,2)==pytest.approx(.4)
+
+
+def test_the_control_looks_at_every_limit(lives):
+    base = dict(peso=1,veto=False,resuelto=False,tipo="sintesis",fuente=False)
+    assert pp.control([base])==dict(rutas_con_veto=0,sintesis_sin_fuente=0)
+    assert pp.control([dict(base,veto=True),dict(base,resuelto=True)])==dict(rutas_con_veto=1,sintesis_sin_fuente=1)
+    world,problems,_,_ = lives[1]
+    rows,_ = pp.attempt(world,world.twin(False)[0],problems,dict(mundo="x",relacion="afin",densidad=2,fuente=False,previo=False),SEED)
+    for name in pp.CONDITIONS:
+        for limit in pp.LIMITS:
+            mine = [r for r in rows if r["condicion"]==name and r["limite"]==limit]
+            assert mine and pp.control(mine)==dict(rutas_con_veto=0,sintesis_sin_fuente=0)
+
+
 def test_no_exponent_crosses_a_veto(lives):
     for world,motor,_,ask in walks(lives):
         link = world.n["p2"],world.n["G"]

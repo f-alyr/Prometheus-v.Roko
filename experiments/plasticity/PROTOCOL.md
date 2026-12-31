@@ -1,6 +1,6 @@
-# Protocolo · Diseño aprobado para depuración
+# Protocolo · Diseño congelado
 
-**Estado: sin congelar, sin código y sin ejecutar.** Los motivos están en [AUDIT.md](AUDIT.md) y los conceptos en [THEORY.md](THEORY.md).
+**Congelado por Codex tras depurar con 104 y antes de abrir 120–127.** Los motivos están en [AUDIT.md](AUDIT.md) y los conceptos en [THEORY.md](THEORY.md).
 
 ## 1. Pregunta
 
@@ -18,7 +18,7 @@ Todas las condiciones empiezan por A. Si A da una solución aceptada, terminan a
 
 1. Expandir el nodo abierto de mayor prioridad, leyendo sus continuaciones.
 2. Descartar los enlaces con `h=0`, los ciclos y las rutas de más de 6 enlaces.
-3. Prioridad de una ruta: producto de `A` en sus enlaces. Empates: ruta más corta y luego orden de etiquetas, que son aleatorias.
+3. Prioridad de una ruta: **media geométrica** de `A` en sus enlaces, `(∏A)^(1/L)` con `L` enlaces, en todas las condiciones que ordenan por `A`. La ruta inicial vale 1. Sustituye al producto, que penalizaba la longitud ([PRELIMINARY.md](PRELIMINARY.md), §1). Empates: ruta más corta y luego orden de etiquetas, que son aleatorias.
 4. Al alcanzar la meta, contrastar. Si se rechaza, seguir hasta agotar el presupuesto o la frontera.
 
 **Sin umbral de acceso.** B puede alcanzar cualquier enlace. λ solo cambia el orden.
@@ -44,7 +44,7 @@ Grados: λ ∈ {0,75; 0,5; 0,25; 0}. **Principal: 0,5**, punto medio elegido sin
 - Límite principal: **8 expansiones y 8 × 4360 unidades lógicas**, lo que se agote antes. El trabajo de A se cobra aparte y es idéntico para todas.
 - Expansiones, lecturas y contrastes consumen el mismo contador.
 - **Todas pagan calcular `w` y `p`**, aunque no los usen. Se informa aparte del ahorro que tendría cada una sin ese pago.
-- Descriptivo: 4 y 16 expansiones.
+- Descriptivo: 4 y 16 expansiones. A 16 se informa también el resumen sin fuente.
 
 ## 6. Inhibición y contraste
 
@@ -129,7 +129,7 @@ Diferencias emparejadas por semilla. «Supera» exige alcanzar el margen medio y
 | 5 | Supera al azar | C supera a E en 0,05 **global y en neutro** |
 | 6 | Conserva | Memoria idéntica, *suficiente* igual que en A y suite completa aprobada |
 
-**Control de validez del instrumento:** con λ=0, ningún enlace vetado aparece en una ruta. En el gemelo sin fuente, ninguna condición con contraste resuelve la síntesis. Si falla, no se interpreta el resto.
+**Control de validez del instrumento,** con 4, 8 y 16 expansiones: ningún enlace vetado aparece en una ruta aceptada, en ninguna condición ni grado. En el gemelo sin fuente, ninguna condición con contraste resuelve la síntesis. Si falla en algún límite, no se interpreta el resto.
 
 El criterio 1 es débil: A no conoce la meta. El 6 se cumple en parte por construcción, porque todas empiezan por A. Cₛ muestra el daño que eso evita.
 
@@ -150,7 +150,7 @@ El criterio 1 es débil: A no conoce la meta. El 6 se cumple en parte por constr
 
 | Programado | Adquirido |
 |---|---|
-| Recorrido, producto de prioridades, λ, zona de D, regla de veto, umbrales del contraste y presupuesto | Enlaces, frecuencias, pertinencia contextual, condiciones de fallo y enlaces vetados |
+| Recorrido, media geométrica de prioridades, λ, zona de D, regla de veto, umbrales del contraste y presupuesto | Enlaces, frecuencias, pertinencia contextual, condiciones de fallo y enlaces vetados |
 
 ## 12. Pruebas previas a congelar
 
@@ -168,3 +168,23 @@ El criterio 1 es débil: A no conoce la meta. El 6 se cumple en parte por constr
 - El ámbito `c0` nunca respalda los enlaces periféricos útiles. Falta un entorno donde el contexto sí los anticipe, que favorecería a B.
 - Ocho semillas y margen de 0,05 dan poca potencia para efectos pequeños. No superar un criterio no prueba igualdad.
 - No se evalúan descanso, aprendizaje a partir de lo ejecutado ni elección autónoma de λ.
+
+## 14. Aclaraciones aprobadas
+
+| Punto | Decisión |
+|---|---|
+| Ámbito de las trayectorias | Cada una, útil o distractora, usa un ámbito sorteado entre `c1` y `c3`. Solo la dominante ocurre en `c0`. Así el ámbito no delata cuál sirve |
+| Éxitos y fallos condicionados | 4 parejas que solo difieren en la señal causal |
+| Fin de episodio | `fin`, `fallo` o `VETO`, como última operación observada |
+| Frecuencia de `u→U` | La de los enlaces útiles |
+| Inicio del episodio | Se da como situación. La PLR predice lo que sigue |
+| Alcanzar la meta | Al expandir el nodo anterior. La meta no necesita su propia expansión |
+| Señales del contraste | Solo las seis actuales, sin operaciones anteriores. `p` sí incluye las anteriores, como la PLR |
+| Paso a medias | Si excede las unidades, no produce resultado y se cobra el límite |
+| Azar | Elige de manera uniforme entre los nodos abiertos |
+| F | Tampoco contrasta la ruta de A |
+| Coste del criterio 3 | Búsqueda y contraste, sin A ni adquisición, con fuente |
+| Población del criterio 4 | Todos los problemas, con y sin fuente |
+| Transferencia | *Neutro*, densidad 2 y con fuente. El dominio previo tiene la misma estructura y otras etiquetas |
+
+Los presupuestos de 4, 8 y 16 son cortes del mismo recorrido. Las lecturas repetidas se guardan en caché, pero se cobran siempre.

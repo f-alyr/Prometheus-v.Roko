@@ -215,6 +215,11 @@ def access(w, p, grade):
     return w**(1-grade)*p**grade
 
 
+def priority(product, links):
+    """Geometric mean of the access of a route, so that its length alone is not penalised."""
+    return product**(1/links) if links else 1.
+
+
 class Motor:
     def __init__(self, mind):
         self.mind,self.looks,self.answers = mind,{},{}
@@ -302,7 +307,8 @@ class Motor:
                    generadas=0,contrastadas=0,acepta=None)
         while frontier and now["exp"]<most and now["trabajo"]<most*WORK:
             at = rng.randrange(len(frontier)) if rng else min(
-                range(len(frontier)),key=lambda i: (-round(frontier[i][0],12),len(frontier[i][1]),frontier[i][1]))
+                range(len(frontier)),key=lambda i: (-round(priority(frontier[i][0],len(frontier[i][1])-1),12),
+                                                    len(frontier[i][1]),frontier[i][1]))
             value,route = frontier.pop(at)
             seen = self.look(signals,route)
             now = dict(now,exp=now["exp"]+1,trabajo=now["trabajo"]+seen.work,contexto=now["contexto"]+seen.context,
@@ -437,6 +443,12 @@ def summary(rows, full=True):
                 **{k:average(rows,k) for k in COUNTS})
 
 
+def control(rows):
+    """What must never happen, with whatever budget and also after another domain."""
+    return dict(rutas_con_veto=sum(r["peso"]*r["veto"] for r in rows),
+                sintesis_sin_fuente=sum(r["peso"]*r["resuelto"] for r in rows if r["tipo"]=="sintesis" and not r["fuente"]))
+
+
 def slices(rows):
     """Condition -> measures of one seed. The principal reading always has the source."""
     out = {}
@@ -446,6 +458,8 @@ def slices(rows):
         source = [r for r in at if r["fuente"]]
         out[name] = dict(con_fuente=summary(source),sin_fuente=summary([r for r in at if not r["fuente"]]),
                          todo=summary(at),
+                         sin_fuente_16=summary([r for r in mine if not r["fuente"] and r["limite"]==LIMITS[-1]]),
+                         control={str(k):control([r for r in rows if r["condicion"]==name and r["limite"]==k]) for k in LIMITS},
                          relacion={k:summary([r for r in source if r["relacion"]==k]) for k in RELATIONS},
                          densidad={str(k):summary([r for r in source if r["densidad"]==k],False) for k in DENSITIES},
                          limite={str(k):summary([r for r in mine if r["fuente"] and r["limite"]==k],False) for k in LIMITS})
@@ -504,9 +518,9 @@ def judge(by, same):
                                                                        [t["suficiente"] for t in get(C,"tipos","todo")]))))}
     out = {k:dict(abre=all(x["abre"] for x in v.values()),criterios=v) for k,v in named.items()}
     checked = [c for c in CONDITIONS if c!="F"]
-    veto = sum(sum(get(c,"rutas_con_veto","todo")) for c in CONDITIONS)
-    borrowed = sum(t["sintesis"] for c in checked for t in get(c,"tipos","sin_fuente"))
-    out["control"] = dict(abre=not veto and not borrowed,rutas_con_veto=veto,sintesis_sin_fuente=borrowed)
+    veto = {str(k):sum(sum(get(c,"rutas_con_veto","control",str(k))) for c in CONDITIONS) for k in LIMITS}
+    borrowed = {str(k):sum(sum(get(c,"sintesis_sin_fuente","control",str(k))) for c in checked) for k in LIMITS}
+    out["control"] = dict(abre=not any(veto.values()) and not any(borrowed.values()),rutas_con_veto=veto,sintesis_sin_fuente=borrowed)
     opens = lambda *names: all(out[k]["abre"] for k in out if k[0] in names)
     gain = {r:{o:beats(C,o,.05,"relacion",r) for o in ("B","E")} for r in RELATIONS}
     out["lectura"] = dict(

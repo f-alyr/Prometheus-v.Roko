@@ -13,3 +13,5 @@
 - b2b9931 fijó el protocolo. [Datos de 272 ejecuciones](experiments/learning_dynamics/results.json) y [curvas](experiments/learning_dynamics/curves) reproducidas desde los datos. L17 y L18 conformes. La generalización mejora con exposición diversa pero fallan los contracasos. En curso réplica completa e informe.
 
 - 037f028 publicó observaciones y curvas. [Informe de Claude revisado por Codex](experiments/learning_dynamics/README.md). Se recalcularon las 18 pruebas de criterio, regímenes, transiciones y resúmenes desde las 272 corridas. Coincidencia completa. Pendiente la repetición con motores.
+
+- Cierre. Tras 8b069d1, la réplica con ambos motores devolvió «Idéntico» para las 272 ejecuciones. Curvas y CSV verificados. No se detectó salto sostenido en las ocho semillas de diferenciación. Solo cambiaron el estudio y esta bitácora respecto de 4dc2bb2. Sin fusión.

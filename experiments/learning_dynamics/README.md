@@ -210,7 +210,7 @@ py -3.12 experiments/learning_dynamics/pilot.py --reservas --check  # repite amb
 py -3.12 experiments/learning_dynamics/curves.py --check            # comprueba figuras y CSV, sin motores
 ```
 
-Se recalcularon criterios, regímenes, transiciones y resumen desde `corridas`, y coinciden con lo publicado. `curves.py --check` respondió «Idéntico». La réplica completa con ambos motores está en curso.
+Se recalcularon criterios, regímenes, transiciones y resumen desde `corridas`, y coinciden con lo publicado. `curves.py --check` respondió «Idéntico». Codex repitió las 272 ejecuciones de ambos motores con --check y obtuvo «Idéntico». Pasaron las 62 pruebas del instrumento. No se modificaron las dinámicas cognitivas ni se ajustó el piloto tras abrir las reservas.
 
 | Pieza | SHA-256 |
 |---|---|

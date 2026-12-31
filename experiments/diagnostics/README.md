@@ -98,7 +98,7 @@ La región decisiva se abre en 266 casos y su rasgo entra en el camino en 52. Ah
 - **Señales.** El rasgo decisivo siempre estaba en la entrada. En ningún caso faltaba la señal.
 - **Acceso.** En 143 errores (15 %) el éxito estaba guardado fuera de las filas que se leen al decidir. La restricción de acceso puede bastar para explicar esos casos. Las tasas mixtas también pueden proceder de combinar lecturas parciales. No se identifica causalidad por la tasa sola.
 - **«Operación» es veto.** Los 114 errores con esa etiqueta tienen la acción correcta vetada por condición. Resuelve la duda del informe original: es la restricción, no la ejecución.
-- **El veto se repite.** Recae sobre la correcta en 202 errores (12 %). De ellos, 101 están en el primer paso y nacen de solo 12 llegadas, en 5 de 8 semillas. En 22 de las 170 tareas fallidas, la última decisión tenía la correcta vetada. Qué rasgo lo activa no se midió.
+- **El veto se repite.** Recae sobre la correcta en 202 errores (12 %). De ellos, 101 están en el primer paso y nacen de solo 12 llegadas, en 5 de 8 semillas. En 22 de las 170 tareas fallidas, la última decisión tenía la correcta vetada. El [detalle posterior](DETAIL.md) identifica los rasgos concretos. Los 114 errores operacionales se concentran en 17 llegadas. En 109 se aplicó una referencia y en cinco una señal de ruido. En 103 había evidencia opuesta con ganancia coincidente dentro de 10⁻⁹. El orden del nombre solo resuelve empates exactos.
 - **Repetición.** 334 errores (20 %) repiten una acción ya rechazada en esa misma posición de la tarea. En el estable, el 10 %.
 
 En el estable no hay vetos. Sus 131 errores con la correcta mejor valorada vienen del criterio de segundo orden (123) y de la reflexión (8).
@@ -156,6 +156,15 @@ Los diez empates son compatibles con la explicación de HISTORY.md. El paralelis
 
 No se encontró un error de programación que por sí solo explique los cuatro problemas. Los límites de capacidad y el modo de lectura son decisiones de implementación. No permiten deducir una limitación general del MCE. El problema de clasificación está en la etiqueta del evaluador, que reúne acceso, veto y representación.
 
+## Orden propuesto de revisión, sin intervenciones
+
+1. **Alcance de la evidencia.** Revisar los 14 fallos adicionales de rutas y las 17 llegadas con veto operacional. Examinar si la frontera de aplicación que ya consulta `_judge` para objetos también permitiría detectar lecturas de otro nodo. Contrastar señales opuestas antes de tratar una coincidencia como veto. Riesgo de perder respuestas correctas con poca evidencia.
+2. **Continuidad de procedencia.** Revisar la caducidad conjunta de `m13_step`, `m13_ref` y objetos antes de considerar ampliar la memoria. Contrastar con la recuperación por contenido y las referencias históricas descritas en [HISTORY.md](HISTORY.md). Un objeto sin apoyo vigente no debería validarse por su sola persistencia.
+3. **Variación y excepción.** Examinar por separado la evidencia de la operación anterior y el detalle que la apertura localizada permite recuperar. La aplicación del mismo contraste en la región interior es un candidato. Reducir un umbral global podría reforzar el distractor.
+4. **Trabajo de rutas.** Revisar si la selección por contexto y la prefijación existente permiten evitar leer objetos ajenos o recalcular roles. Mantener contabilizados el acceso, la validación y los reintentos. El ahorro es hipotético.
+
+Son posibilidades para una revisión posterior. No se modificó ningún parámetro, operador ni tabla.
+
 ## Alternativas no descartadas
 
 | Conclusión | Otra explicación posible | Qué la distinguiría |
@@ -174,7 +183,7 @@ No se encontró un error de programación que por sí solo explique los cuatro p
 - **«Dominada» es un criterio de conducta.** Dos aciertos seguidos pueden ser casuales.
 - **La ganancia se midió en el primer eslabón**, con la región decisiva abierta y la mejor de las dos variantes. Un camino más largo podría cambiarla.
 - **Muestras pequeñas.** Excepciones legibles (6), errores propios de ruta (14) y llegadas con veto inicial (12).
-- **Sin medir:** el rasgo que activa cada veto y las condiciones `r.` huérfanas que señala HISTORY.md.
+- **Seguimiento.** [Vetos y referencias huérfanas](DETAIL.md). Diez de los 105 objetos de A quedaron con una referencia caducada. En nueve volvió el contenido con otro identificador. No se observó que esta fuera la única barrera para elegir bien.
 
 ## Verificación
 
@@ -183,7 +192,7 @@ No se encontró un error de programación que por sí solo explique los cuatro p
 - En cada tarea se recontaron trabajo, decisiones, primeros intentos y errores por etiqueta: 5252 decisiones del estable y 4528 del integrado, sin diferencias.
 - Los costes de ruta suman 71 175 y 174 167, como en el informe original.
 - **Un intento previo sobre 160–167 se interrumpió** por un error al agrupar en `diagnose.py`. No guardó ni mostró resultados. Se corrigió, se ensayó con 108 y se repitió.
-- `--check` está escrito, pero no se ha ejecutado.
+- El observador adicional `detail.py` volvió a obtener el mismo resultado completo y lo contrastó con `results.json`. No se necesitó una tercera ejecución de `--check`.
 
 ```
 py -3.12 experiments/diagnostics/diagnose.py --ensayo   # semilla 108, no guarda nada

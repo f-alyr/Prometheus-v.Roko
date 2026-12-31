@@ -1,0 +1,3858 @@
+{
+ "verificacion": {
+  "results_json_reproducido": true,
+  "results": "3fd4cc6b5d8ef75309086e1a2bc2baa72da7f1bdef580f13605f0a240f841bc0",
+  "detail": "bef5cd62e9d2619998de314051dfa959df0be09457d30872f5d40fa50360faca",
+  "vidas_identicas": 16,
+  "motores": {
+   "estable": "5dfd145c0e0f59dfe12520eb61aa8fca509623dd4c1ba00442135c6c62a056b5",
+   "integrado": "b20b941cec1d98afc3a1428a4107f9abb7d315fc24d43c1a91dae8a5e95ae393"
+  },
+  "decisiones": {
+   "estable": 5252,
+   "integrado": 4528
+  },
+  "datos": "25ddbd79176b6f02241ade210976533e4b5fc24c00c4ba70b30e57b35de82908",
+  "diagnose": "4628928eafef37b8d4ab322b0d9e00f0755288bab409f88d6321cffe21239239"
+ },
+ "totales": {
+  "decisiones_en_la_vuelta": {
+   "retencion_A": {
+    "frontera": {
+     "no": 1,
+     "si": 63
+    },
+    "habla": {
+     "si": 17
+    },
+    "ninguno_aplicable": {
+     "no": 5
+    },
+    "procedencia": {
+     "no": 81,
+     "si": 54
+    }
+   },
+   "retorno_A": {
+    "frontera": {
+     "no": 16,
+     "si": 148
+    },
+    "habla": {
+     "no": 4,
+     "si": 181
+    },
+    "ninguno_aplicable": {
+     "no": 12
+    },
+    "procedencia": {
+     "no": 53,
+     "si": 71
+    },
+    "referencia_y_frontera": {
+     "no": 1
+    }
+   }
+  },
+  "errores_operacion": {
+   "camino": {
+    "uno": {
+     "referencia.decisiva": 40,
+     "referencia.distractora": 31,
+     "referencia.neutra": 38,
+     "señal.ruido": 5
+    }
+   },
+   "paso": {
+    "0": {
+     "referencia": 97
+    },
+    "2": {
+     "referencia": 8
+    },
+    "3": {
+     "referencia": 1,
+     "señal": 5
+    },
+    "5": {
+     "referencia": 3
+    }
+   },
+   "rechazos": {
+    "0": {
+     "bloqueo": 97
+    },
+    "2": {
+     "otra_condicion": 8
+    },
+    "3": {
+     "otra_condicion": 6
+    },
+    "5": {
+     "otra_posicion": 3
+    }
+   },
+   "tipos": {
+    "uno": {
+     "referencia": 109,
+     "señal": 5
+    }
+   },
+   "vecindad": {
+    "0 de 2": 111,
+    "0 de 3": 3
+   },
+   "via": {
+    "busqueda": {
+     "referencia.decisiva en contra + señal.bloqueo a favor": 4,
+     "referencia.neutra en contra + señal.bloqueo a favor": 10,
+     "señal.bloqueo a favor": 74,
+     "señal.bloqueo a favor + señal.ruido a favor": 9,
+     "señal.rara a favor": 6,
+     "señal.ruido a favor": 5,
+     "sin_empate": 6
+    }
+   }
+  },
+  "errores_todos": {
+   "camino": {
+    "uno": {
+     "interior.decisivo": 13,
+     "interior.distractor": 8,
+     "interior.neutro": 6,
+     "referencia.decisiva": 62,
+     "referencia.distractora": 56,
+     "referencia.neutra": 52,
+     "señal.ruido": 5
+    }
+   },
+   "paso": {
+    "0": {
+     "referencia": 101
+    },
+    "2": {
+     "interior": 22,
+     "referencia": 55
+    },
+    "3": {
+     "referencia": 2,
+     "señal": 5
+    },
+    "5": {
+     "interior": 5,
+     "referencia": 12
+    }
+   },
+   "rechazos": {
+    "0": {
+     "bloqueo": 101
+    },
+    "2": {
+     "otra_condicion": 72,
+     "otra_condicion+otra_posicion": 5
+    },
+    "3": {
+     "otra_condicion": 7
+    },
+    "5": {
+     "otra_posicion": 17
+    }
+   },
+   "tipos": {
+    "uno": {
+     "interior": 27,
+     "referencia": 170,
+     "señal": 5
+    }
+   },
+   "vecindad": {
+    "0 de 2": 157,
+    "0 de 3": 27,
+    "0 de 4": 14,
+    "0 de 5": 2,
+    "0 de 6": 2
+   },
+   "via": {
+    "busqueda": {
+     "referencia.decisiva en contra + señal.bloqueo a favor": 4,
+     "referencia.neutra en contra": 8,
+     "referencia.neutra en contra + señal.bloqueo a favor": 10,
+     "señal.bloqueo a favor": 77,
+     "señal.bloqueo a favor + señal.ruido a favor": 10,
+     "señal.rara a favor": 7,
+     "señal.ruido a favor": 7,
+     "sin_empate": 79
+    }
+   }
+  },
+  "llegadas_operacion": {
+   "camino": {
+    "uno": {
+     "referencia.decisiva": 4,
+     "referencia.distractora": 6,
+     "referencia.neutra": 6,
+     "señal.ruido": 1
+    }
+   },
+   "paso": {
+    "0": {
+     "referencia": 12
+    },
+    "2": {
+     "referencia": 2
+    },
+    "3": {
+     "referencia": 1,
+     "señal": 1
+    },
+    "5": {
+     "referencia": 1
+    }
+   },
+   "rechazos": {
+    "0": {
+     "bloqueo": 12
+    },
+    "2": {
+     "otra_condicion": 2
+    },
+    "3": {
+     "otra_condicion": 2
+    },
+    "5": {
+     "otra_posicion": 1
+    }
+   },
+   "tipos": {
+    "uno": {
+     "referencia": 16,
+     "señal": 1
+    }
+   },
+   "vecindad": {
+    "0 de 2": 16,
+    "0 de 3": 1
+   },
+   "via": {
+    "busqueda": {
+     "referencia.decisiva en contra + señal.bloqueo a favor": 1,
+     "referencia.neutra en contra + señal.bloqueo a favor": 1,
+     "señal.bloqueo a favor": 9,
+     "señal.bloqueo a favor + señal.ruido a favor": 1,
+     "señal.rara a favor": 2,
+     "señal.ruido a favor": 1,
+     "sin_empate": 2
+    }
+   }
+  },
+  "objetos_al_empezar": {
+   "autonoma_A": {
+    "no": {
+     "no": {
+      "si": {
+       "si": 52
+      }
+     }
+    }
+   },
+   "autonoma_B": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 6
+      },
+      "si": {
+       "no": 44,
+       "si": 45
+      }
+     }
+    },
+    "si": {
+     "no": {
+      "no": {
+       "no": 2
+      },
+      "si": {
+       "no": 4,
+       "si": 1
+      }
+     },
+     "si": {
+      "no": {
+       "no": 3
+      }
+     }
+    }
+   },
+   "autonoma_C": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "autonoma_R": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "cambio_A": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 5
+      },
+      "si": {
+       "no": 33,
+       "si": 40
+      }
+     }
+    },
+    "si": {
+     "no": {
+      "si": {
+       "no": 1,
+       "si": 2
+      }
+     }
+    }
+   },
+   "cambio_R": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "ensena_A": {},
+   "ensena_B": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 6
+      },
+      "si": {
+       "no": 43,
+       "si": 46
+      }
+     }
+    },
+    "si": {
+     "no": {
+      "no": {
+       "no": 2
+      },
+      "si": {
+       "no": 3,
+       "si": 2
+      }
+     },
+     "si": {
+      "no": {
+       "no": 3
+      }
+     }
+    }
+   },
+   "ensena_C": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "ensena_R": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "retencion_A": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 95
+      }
+     }
+    },
+    "si": {
+     "si": {
+      "no": {
+       "no": 10
+      }
+     }
+    }
+   },
+   "retorno_A": {
+    "no": {
+     "no": {
+      "no": {
+       "no": 4
+      },
+      "si": {
+       "no": 35,
+       "si": 50
+      }
+     }
+    },
+    "si": {
+     "no": {
+      "no": {
+       "no": 1
+      },
+      "si": {
+       "no": 3,
+       "si": 3
+      }
+     },
+     "si": {
+      "no": {
+       "no": 1
+      }
+     }
+    }
+   }
+  },
+  "objetos_en_la_vuelta": {
+   "retencion_A": {
+    "no": {
+     "no": {
+      "no": 6
+     },
+     "si": {
+      "no": 89
+     }
+    },
+    "si": {
+     "no": {
+      "no": 1,
+      "si": 9
+     }
+    }
+   },
+   "retorno_A": {
+    "no": {
+     "no": {
+      "no": 4,
+      "si": 1
+     },
+     "si": {
+      "no": 91
+     }
+    },
+    "si": {
+     "no": {
+      "si": 1
+     }
+    }
+   }
+  },
+  "vetos": {
+   "correcta_ejecutada": 0,
+   "errores": 202,
+   "llegadas": 31,
+   "llegadas_operacion": 17,
+   "operacion": 114
+  }
+ },
+ "semillas": [
+  {
+   "semilla": 160,
+   "cuentas": {
+    "vetos": {
+     "errores": 61,
+     "operacion": 34,
+     "llegadas": 7,
+     "llegadas_operacion": 4,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 34
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 20,
+       "referencia.distractora": 9,
+       "referencia.neutra": 5
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 29
+      },
+      "2": {
+       "referencia": 5
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 20,
+       "señal.bloqueo a favor + señal.ruido a favor": 9,
+       "señal.ruido a favor": 5
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 29
+      },
+      "2": {
+       "otra_condicion": 5
+      }
+     },
+     "vecindad": {
+      "0 de 2": 34
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 4
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 2,
+       "referencia.distractora": 1,
+       "referencia.neutra": 1
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 3
+      },
+      "2": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 2,
+       "señal.bloqueo a favor + señal.ruido a favor": 1,
+       "señal.ruido a favor": 1
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 3
+      },
+      "2": {
+       "otra_condicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 4
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "interior": 8,
+       "referencia": 53
+      }
+     },
+     "camino": {
+      "uno": {
+       "interior.decisivo": 8,
+       "referencia.decisiva": 20,
+       "referencia.distractora": 18,
+       "referencia.neutra": 15
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 30
+      },
+      "2": {
+       "interior": 8,
+       "referencia": 23
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.neutra en contra": 8,
+       "señal.bloqueo a favor": 20,
+       "señal.bloqueo a favor + señal.ruido a favor": 10,
+       "señal.ruido a favor": 7,
+       "sin_empate": 16
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 30
+      },
+      "2": {
+       "otra_condicion": 31
+      }
+     },
+     "vecindad": {
+      "0 de 2": 53,
+      "0 de 3": 8
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 7
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 4,
+         "si": 7
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 5,
+         "si": 6
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1,
+         "si": 1
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 3,
+         "si": 9
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 3,
+         "si": 9
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "si": {
+        "no": 13
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "si": {
+        "no": 12
+       }
+      },
+      "si": {
+       "no": {
+        "no": 1,
+        "si": 1
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 10
+      },
+      "ninguno_aplicable": {
+       "no": 2
+      },
+      "procedencia": {
+       "no": 9,
+       "si": 10
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 2,
+       "si": 18
+      },
+      "habla": {
+       "si": 18
+      },
+      "ninguno_aplicable": {
+       "no": 2
+      },
+      "procedencia": {
+       "no": 6,
+       "si": 6
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 14,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 9,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor + señal.ruido a favor"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "referencia.neutra en contra"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 2,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "interior.decisivo"
+     ],
+     "vecindad": [
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 10,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 11,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "autonoma_B",
+     "tarea": 7,
+     "paso": 2,
+     "errores": 7,
+     "operacion": 5,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "señal.ruido a favor"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 161,
+   "cuentas": {
+    "vetos": {
+     "errores": 35,
+     "operacion": 3,
+     "llegadas": 7,
+     "llegadas_operacion": 1,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 3
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 3
+      }
+     },
+     "paso": {
+      "5": {
+       "referencia": 3
+      }
+     },
+     "via": {
+      "busqueda": {
+       "sin_empate": 3
+      }
+     },
+     "rechazos": {
+      "5": {
+       "otra_posicion": 3
+      }
+     },
+     "vecindad": {
+      "0 de 2": 3
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 1
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 1
+      }
+     },
+     "paso": {
+      "5": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "sin_empate": 1
+      }
+     },
+     "rechazos": {
+      "5": {
+       "otra_posicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 1
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "interior": 13,
+       "referencia": 22
+      }
+     },
+     "camino": {
+      "uno": {
+       "interior.decisivo": 5,
+       "interior.distractor": 8,
+       "referencia.decisiva": 10,
+       "referencia.distractora": 8,
+       "referencia.neutra": 4
+      }
+     },
+     "paso": {
+      "2": {
+       "interior": 8,
+       "referencia": 10
+      },
+      "5": {
+       "interior": 5,
+       "referencia": 12
+      }
+     },
+     "via": {
+      "busqueda": {
+       "sin_empate": 35
+      }
+     },
+     "rechazos": {
+      "2": {
+       "otra_condicion": 13,
+       "otra_condicion+otra_posicion": 5
+      },
+      "5": {
+       "otra_posicion": 17
+      }
+     },
+     "vecindad": {
+      "0 de 2": 18,
+      "0 de 3": 7,
+      "0 de 4": 10
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 6
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 4,
+         "si": 5
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 3,
+         "si": 7
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 10
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "si": {
+        "no": 11
+       }
+      },
+      "si": {
+       "no": {
+        "si": 1
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 6
+      },
+      "habla": {
+       "si": 2
+      },
+      "procedencia": {
+       "no": 11,
+       "si": 4
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 1,
+       "si": 15
+      },
+      "habla": {
+       "si": 29
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 7,
+       "si": 11
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 12,
+     "paso": 5,
+     "errores": 4,
+     "operacion": 0,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 8,
+     "paso": 5,
+     "errores": 5,
+     "operacion": 0,
+     "caminos": [
+      "interior.decisivo"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 10,
+     "paso": 5,
+     "errores": 4,
+     "operacion": 0,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 2,
+     "operacion": 0,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 4"
+     ],
+     "rechazos": [
+      "otra_condicion+otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 7,
+     "paso": 5,
+     "errores": 4,
+     "operacion": 3,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "autonoma_B",
+     "tarea": 9,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "interior.distractor"
+     ],
+     "vecindad": [
+      "0 de 4"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "autonoma_C",
+     "tarea": 9,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2",
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_condicion",
+      "otra_condicion+otra_posicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 162,
+   "cuentas": {
+    "vetos": {
+     "errores": 17,
+     "operacion": 13,
+     "llegadas": 3,
+     "llegadas_operacion": 2,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 13
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 13
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 13
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 13
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 13
+      }
+     },
+     "vecindad": {
+      "0 de 2": 13
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 2
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 2
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 2
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 2
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 2
+      }
+     },
+     "vecindad": {
+      "0 de 2": 2
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "interior": 4,
+       "referencia": 13
+      }
+     },
+     "camino": {
+      "uno": {
+       "interior.neutro": 4,
+       "referencia.neutra": 13
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 13
+      },
+      "2": {
+       "interior": 4
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 13,
+       "sin_empate": 4
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 13
+      },
+      "2": {
+       "otra_condicion": 4
+      }
+     },
+     "vecindad": {
+      "0 de 2": 13,
+      "0 de 5": 2,
+      "0 de 6": 2
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 7
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 2
+        },
+        "si": {
+         "no": 5,
+         "si": 4
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 2,
+         "si": 10
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 6,
+         "si": 7
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 6,
+         "si": 7
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 14
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 12
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 13
+       }
+      },
+      "si": {
+       "no": {
+        "si": 1
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 8
+      },
+      "habla": {
+       "si": 2
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 10,
+       "si": 8
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 4,
+       "si": 25
+      },
+      "habla": {
+       "no": 1,
+       "si": 17
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 5,
+       "si": 6
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 15,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 0,
+     "paso": 0,
+     "errores": 3,
+     "operacion": 3,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 4,
+     "operacion": 0,
+     "caminos": [
+      "interior.neutro"
+     ],
+     "vecindad": [
+      "0 de 5",
+      "0 de 6"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 163,
+   "cuentas": {
+    "vetos": {
+     "errores": 12,
+     "operacion": 9,
+     "llegadas": 2,
+     "llegadas_operacion": 1,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 9
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 9
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 9
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 9
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 9
+      }
+     },
+     "vecindad": {
+      "0 de 2": 9
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 1
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.neutra": 1
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 1
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 1
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "interior": 2,
+       "referencia": 10
+      }
+     },
+     "camino": {
+      "uno": {
+       "interior.neutro": 2,
+       "referencia.neutra": 10
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 10
+      },
+      "2": {
+       "interior": 2
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.bloqueo a favor": 10,
+       "sin_empate": 2
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 10
+      },
+      "2": {
+       "otra_condicion": 2
+      }
+     },
+     "vecindad": {
+      "0 de 2": 10,
+      "0 de 3": 2
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 6
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 3,
+         "si": 4
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 3,
+         "si": 6
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "si": {
+        "no": 9
+       }
+      },
+      "si": {
+       "no": {
+        "si": 1
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "si": {
+        "no": 10
+       }
+      },
+      "si": {
+       "no": {
+        "si": 1
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 8
+      },
+      "habla": {
+       "si": 4
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 10,
+       "si": 7
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 1,
+       "si": 16
+      },
+      "habla": {
+       "si": 23
+      },
+      "ninguno_aplicable": {
+       "no": 2
+      },
+      "procedencia": {
+       "no": 5,
+       "si": 15
+      },
+      "referencia_y_frontera": {
+       "no": 1
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 10,
+     "paso": 2,
+     "errores": 2,
+     "operacion": 0,
+     "caminos": [
+      "interior.neutro"
+     ],
+     "vecindad": [
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "autonoma_A",
+     "tarea": 15,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 9,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 164,
+   "cuentas": {
+    "vetos": {
+     "errores": 34,
+     "operacion": 25,
+     "llegadas": 5,
+     "llegadas_operacion": 4,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 25
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 10,
+       "referencia.distractora": 7,
+       "referencia.neutra": 8
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 22
+      },
+      "2": {
+       "referencia": 3
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.decisiva en contra + señal.bloqueo a favor": 4,
+       "señal.bloqueo a favor": 18,
+       "sin_empate": 3
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 22
+      },
+      "2": {
+       "otra_condicion": 3
+      }
+     },
+     "vecindad": {
+      "0 de 2": 22,
+      "0 de 3": 3
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 4
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 1,
+       "referencia.distractora": 2,
+       "referencia.neutra": 1
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 3
+      },
+      "2": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.decisiva en contra + señal.bloqueo a favor": 1,
+       "señal.bloqueo a favor": 2,
+       "sin_empate": 1
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 3
+      },
+      "2": {
+       "otra_condicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 3,
+      "0 de 3": 1
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "referencia": 34
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 10,
+       "referencia.distractora": 14,
+       "referencia.neutra": 10
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 24
+      },
+      "2": {
+       "referencia": 10
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.decisiva en contra + señal.bloqueo a favor": 4,
+       "señal.bloqueo a favor": 20,
+       "sin_empate": 10
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 24
+      },
+      "2": {
+       "otra_condicion": 10
+      }
+     },
+     "vecindad": {
+      "0 de 2": 24,
+      "0 de 3": 10
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 7
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 6,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 8,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 7,
+         "si": 7
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 8,
+         "si": 6
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 15
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 13
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": 2
+       },
+       "si": {
+        "no": 13
+       }
+      },
+      "si": {
+       "no": {
+        "si": 1
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 6
+      },
+      "habla": {
+       "si": 2
+      },
+      "procedencia": {
+       "no": 8,
+       "si": 7
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 5,
+       "si": 28
+      },
+      "habla": {
+       "no": 1,
+       "si": 16
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 6,
+       "si": 5
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 9,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 8,
+     "caminos": [
+      "referencia.neutra"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "autonoma_A",
+     "tarea": 12,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "autonoma_A",
+     "tarea": 13,
+     "paso": 0,
+     "errores": 4,
+     "operacion": 4,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "referencia.decisiva en contra + señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 1,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 3,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 2,
+     "paso": 2,
+     "errores": 2,
+     "operacion": 0,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 3"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 165,
+   "cuentas": {
+    "vetos": {
+     "errores": 5,
+     "operacion": 5,
+     "llegadas": 1,
+     "llegadas_operacion": 1,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "señal": 5
+      }
+     },
+     "camino": {
+      "uno": {
+       "señal.ruido": 5
+      }
+     },
+     "paso": {
+      "3": {
+       "señal": 5
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.rara a favor": 5
+      }
+     },
+     "rechazos": {
+      "3": {
+       "otra_condicion": 5
+      }
+     },
+     "vecindad": {
+      "0 de 2": 5
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "señal": 1
+      }
+     },
+     "camino": {
+      "uno": {
+       "señal.ruido": 1
+      }
+     },
+     "paso": {
+      "3": {
+       "señal": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.rara a favor": 1
+      }
+     },
+     "rechazos": {
+      "3": {
+       "otra_condicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 1
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "señal": 5
+      }
+     },
+     "camino": {
+      "uno": {
+       "señal.ruido": 5
+      }
+     },
+     "paso": {
+      "3": {
+       "señal": 5
+      }
+     },
+     "via": {
+      "busqueda": {
+       "señal.rara a favor": 5
+      }
+     },
+     "rechazos": {
+      "3": {
+       "otra_condicion": 5
+      }
+     },
+     "vecindad": {
+      "0 de 2": 5
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 6
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 3,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 4,
+         "si": 6
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "si": 1
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 2
+        },
+        "si": {
+         "no": 5,
+         "si": 4
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "no": {
+         "no": 1
+        }
+       },
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 2
+        },
+        "si": {
+         "no": 5,
+         "si": 4
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "no": {
+         "no": 1
+        }
+       },
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 11
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "si": {
+        "no": 13
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": 2
+       },
+       "si": {
+        "no": 9
+       }
+      },
+      "si": {
+       "no": {
+        "si": 2
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 7
+      },
+      "habla": {
+       "si": 3
+      },
+      "procedencia": {
+       "no": 12,
+       "si": 4
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 2,
+       "si": 13
+      },
+      "habla": {
+       "no": 1,
+       "si": 29
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 8,
+       "si": 8
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "retorno_A",
+     "tarea": 1,
+     "paso": 3,
+     "errores": 5,
+     "operacion": 5,
+     "caminos": [
+      "señal.ruido"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "señal.rara a favor"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 166,
+   "cuentas": {
+    "vetos": {
+     "errores": 34,
+     "operacion": 25,
+     "llegadas": 5,
+     "llegadas_operacion": 4,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 25
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 10,
+       "referencia.distractora": 15
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 24
+      },
+      "3": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.neutra en contra + señal.bloqueo a favor": 10,
+       "señal.bloqueo a favor": 14,
+       "señal.rara a favor": 1
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 24
+      },
+      "3": {
+       "otra_condicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 25
+     }
+    },
+    "llegadas_operacion": {
+     "tipos": {
+      "uno": {
+       "referencia": 4
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 1,
+       "referencia.distractora": 3
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 3
+      },
+      "3": {
+       "referencia": 1
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.neutra en contra + señal.bloqueo a favor": 1,
+       "señal.bloqueo a favor": 2,
+       "señal.rara a favor": 1
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 3
+      },
+      "3": {
+       "otra_condicion": 1
+      }
+     },
+     "vecindad": {
+      "0 de 2": 4
+     }
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "referencia": 34
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 18,
+       "referencia.distractora": 16
+      }
+     },
+     "paso": {
+      "0": {
+       "referencia": 24
+      },
+      "2": {
+       "referencia": 8
+      },
+      "3": {
+       "referencia": 2
+      }
+     },
+     "via": {
+      "busqueda": {
+       "referencia.neutra en contra + señal.bloqueo a favor": 10,
+       "señal.bloqueo a favor": 14,
+       "señal.rara a favor": 2,
+       "sin_empate": 8
+      }
+     },
+     "rechazos": {
+      "0": {
+       "bloqueo": 24
+      },
+      "2": {
+       "otra_condicion": 8
+      },
+      "3": {
+       "otra_condicion": 2
+      }
+     },
+     "vecindad": {
+      "0 de 2": 34
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 7
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 3,
+         "si": 5
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1,
+         "si": 1
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 6,
+         "si": 4
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       },
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 6,
+         "si": 4
+        }
+       }
+      },
+      "si": {
+       "no": {
+        "si": {
+         "no": 1
+        }
+       },
+       "si": {
+        "no": {
+         "no": 1
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 10
+        }
+       }
+      },
+      "si": {
+       "si": {
+        "no": {
+         "no": 2
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "no": {
+        "si": 1
+       },
+       "si": {
+        "no": 11
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "si": {
+        "no": 10
+       }
+      },
+      "si": {
+       "no": {
+        "si": 2
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "si": 9
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 10,
+       "si": 8
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "si": 19
+      },
+      "habla": {
+       "no": 1,
+       "si": 21
+      },
+      "ninguno_aplicable": {
+       "no": 3
+      },
+      "procedencia": {
+       "no": 7,
+       "si": 10
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "autonoma_A",
+     "tarea": 9,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "autonoma_A",
+     "tarea": 13,
+     "paso": 0,
+     "errores": 10,
+     "operacion": 10,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "referencia.neutra en contra + señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "autonoma_A",
+     "tarea": 15,
+     "paso": 0,
+     "errores": 4,
+     "operacion": 4,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "bloqueo"
+     ],
+     "empates": [
+      "señal.bloqueo a favor"
+     ]
+    },
+    {
+     "fase": "cambio_A",
+     "tarea": 9,
+     "paso": 3,
+     "errores": 2,
+     "operacion": 1,
+     "caminos": [
+      "referencia.distractora"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "señal.rara a favor"
+     ]
+    },
+    {
+     "fase": "retorno_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 8,
+     "operacion": 0,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 2"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    }
+   ]
+  },
+  {
+   "semilla": 167,
+   "cuentas": {
+    "vetos": {
+     "errores": 4,
+     "operacion": 0,
+     "llegadas": 1,
+     "llegadas_operacion": 0,
+     "correcta_ejecutada": 0
+    },
+    "errores_operacion": {
+     "tipos": {},
+     "camino": {},
+     "paso": {},
+     "via": {},
+     "rechazos": {},
+     "vecindad": {}
+    },
+    "llegadas_operacion": {
+     "tipos": {},
+     "camino": {},
+     "paso": {},
+     "via": {},
+     "rechazos": {},
+     "vecindad": {}
+    },
+    "errores_todos": {
+     "tipos": {
+      "uno": {
+       "referencia": 4
+      }
+     },
+     "camino": {
+      "uno": {
+       "referencia.decisiva": 4
+      }
+     },
+     "paso": {
+      "2": {
+       "referencia": 4
+      }
+     },
+     "via": {
+      "busqueda": {
+       "sin_empate": 4
+      }
+     },
+     "rechazos": {
+      "2": {
+       "otra_condicion": 4
+      }
+     },
+     "vecindad": {
+      "0 de 4": 4
+     }
+    },
+    "objetos_al_empezar": {
+     "ensena_A": {},
+     "autonoma_A": {
+      "no": {
+       "no": {
+        "si": {
+         "si": 6
+        }
+       }
+      }
+     },
+     "cambio_A": {
+      "no": {
+       "no": {
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      }
+     },
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 5,
+         "si": 5
+        }
+       }
+      }
+     },
+     "ensena_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 6,
+         "si": 5
+        }
+       }
+      }
+     },
+     "autonoma_B": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 1
+        },
+        "si": {
+         "no": 6,
+         "si": 5
+        }
+       }
+      }
+     },
+     "ensena_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     },
+     "autonoma_C": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     },
+     "ensena_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     },
+     "autonoma_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     },
+     "cambio_R": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": {
+         "no": 12
+        }
+       }
+      }
+     }
+    },
+    "objetos_en_la_vuelta": {
+     "retorno_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 10
+       }
+      }
+     },
+     "retencion_A": {
+      "no": {
+       "no": {
+        "no": 1
+       },
+       "si": {
+        "no": 11
+       }
+      }
+     }
+    },
+    "decisiones_en_la_vuelta": {
+     "retencion_A": {
+      "frontera": {
+       "no": 1,
+       "si": 9
+      },
+      "habla": {
+       "si": 4
+      },
+      "procedencia": {
+       "no": 11,
+       "si": 6
+      }
+     },
+     "retorno_A": {
+      "frontera": {
+       "no": 1,
+       "si": 14
+      },
+      "habla": {
+       "si": 28
+      },
+      "ninguno_aplicable": {
+       "no": 1
+      },
+      "procedencia": {
+       "no": 9,
+       "si": 10
+      }
+     }
+    }
+   },
+   "llegadas": [
+    {
+     "fase": "retorno_A",
+     "tarea": 0,
+     "paso": 2,
+     "errores": 4,
+     "operacion": 0,
+     "caminos": [
+      "referencia.decisiva"
+     ],
+     "vecindad": [
+      "0 de 4"
+     ],
+     "rechazos": [
+      "otra_condicion"
+     ],
+     "empates": [
+      "sin_empate"
+     ]
+    }
+   ]
+  }
+ ]
+}

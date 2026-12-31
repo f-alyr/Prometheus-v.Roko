@@ -2,10 +2,11 @@
 
 Base verificada [f020ff6](https://github.com/f-alyr/Prometheus-v.Roko/blob/f020ff6/PROGRESO_EXPERIMENTAL.md). Congelación 503ef66, resultados 6161a65 en 1248 mundos y 489 pruebas registradas y recogidas localmente. PLR en vigilia. Main 4c813a2. Sin fusiones.
 
-**Estado y continuación** — Código y protocolo congelados en sufficiency. Medición delegada. Reproducir con py -3.12 experiments/reconstruction/sufficiency/pilot.py --check.
+**Estado y continuación** — A medida. Reproducción con --reservas --check y regresiones en curso. Sin bloqueos.
 
 ## Bitácora
 
 - Investigación secuencial. A contrasta riqueza y repetición a presupuesto fijo. B probará recuperación autónoma y bytes reales en copias. C estudiará liberar la influencia histórica sin relajar la validez. Todas pendientes.
 - dd5e5cc abrió la rama. [Auditoría](experiments/reconstruction/AUDIT.md) y [teoría](experiments/reconstruction/THEORY.md). Reutilizar el recorrido de plasticidad, mantener intacto el contraste y medir aparte la resolución de metas ya habituales. Para B, recargar exclusivamente los datos conservados.
 - 721d20f publicó auditoría. [Ensayo A](experiments/reconstruction/sufficiency/PRELIMINARY.md) solo 105, 16 pruebas nuevas. La mejora en objetivos periféricos puede perjudicar la ruta dominante. Mantener cinco réplicas, margen 0,10 y métrica neta. Distractores mediante corpus irrelevante, densidad fija.
+- d360611 congeló A. [Datos A](experiments/reconstruction/sufficiency/results.json) 2400 memorias. Δ principal −0,176 a +0,304. La meta habitual cae al 3,3 %. Riqueza sobre cantidad favorable en 6/8, insuficiente para declarar predominio. B sigue siendo evaluable independientemente.

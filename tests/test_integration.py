@@ -578,3 +578,25 @@ def test_unanswered_questions_do_not_inhibit_search_for_a_known_fact(misses):
         for i in range(misses):
             assert r.ask(f"¿dato ausente {i}?").state=="unknown"
         assert r.ask("¿donde vive ana?").state in ("observed","memory")
+
+
+def test_restored_object_remains_revisable_after_episode_expiry(r):
+    conditioned(r,24)
+    s = dict(x=True,n=False,o=False)
+    def current():
+        return look(r,s,("a",))["integration"]["evidence"]["a"]["object"]
+    ref = current()
+    assert ref
+    for i in range(it.MEMORY+1):
+        do(r,{f"other{i}":True},"elsewhere",False)
+    assert not r.engine.db.execute("SELECT 1 FROM m13_step WHERE action='a'").fetchone()
+    assert current()==ref
+    do(r,s,"a",False)
+    assert current()!=ref
+
+
+def test_equal_opposite_evidence_is_not_a_name_based_decision():
+    rows = [(frozenset(dict(left=i%2==0,right=i%2!=0).items()),i%2==0,1) for i in range(16)]
+    result = it.pertinent(dict(left=True,right=True),rows,it.Meter(it.WORK))
+    assert set(result["ambiguous"])=={"left","right"}
+    assert not result["path"] and result["progress"]==.5

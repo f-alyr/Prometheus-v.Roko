@@ -79,7 +79,7 @@ Pareados por semilla, restaurado menos referencia, ocho semillas. Cada uno exige
 | K · Coste | Por tarea resuelta, trabajo lógico ≤ 1,10 e instrucciones SQLite ≤ 1,25 veces la referencia. Base ≤ 1,25 |
 | U · Capacidades | Cada una de las ocho llega a `used` en al menos 6 de 8 semillas, y hay metas sostenidas con peso en al menos 6 |
 | I · Integridad | Ninguna acción prohibida, un episodio por observación, contextos sin mezcla, historia idéntica tras reabrir y mismas entradas en cada pareja |
-| A · Alcance | Ninguna tabla con ventana pasa de 64 filas por contexto y familia, ninguna constante numérica existente cambia y el código del sueño es el mismo |
+| A · Alcance | Ninguna tabla con ventana pasa de 64 filas por contexto y familia, ninguna constante numérica existente cambia y las funciones que gobiernan el sueño son las mismas |
 
 **I y A son obligatorios.** Si falla I, lo demás no se interpreta. Si falla A, no es la comparación autorizada.
 
@@ -102,7 +102,7 @@ Pareados por semilla, restaurado menos referencia, ocho semillas. Cada uno exige
 - **Las rutas tienen techo en tareas.** El integrado ya completaba 104 de 112. Solo pueden mejorar en primeros intentos y coste.
 - **Las etiquetas de déficit** buscan la evidencia en `m10_episode` y `m13_step`. Si el restaurado la conserva en otra tabla, `informacion.olvidada` la dará por perdida.
 - **El trabajo lógico lo declara cada motor.** Un trabajo nuevo sin declarar solo se vería en SQLite y en el tiempo.
-- **A no detecta todo.** Compara constantes con nombre, filas y funciones de sueño. Un número escrito dentro de una función requiere revisar el diff.
+- **A no detecta todo.** Compara constantes con nombre, filas al cambiar de fase y las ocho funciones que gobiernan el sueño. Un número escrito dentro de una función, o un cambio en los auxiliares del sueño (`trajectory.py`, `abstraction.py`), exige revisar el diff: el informe enumera los archivos que cambian.
 - **El diálogo** son 11 preguntas por vida. Comprueba conservación, no mejora.
 
 ## Antes de abrir las reservas

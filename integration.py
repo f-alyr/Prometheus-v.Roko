@@ -8,6 +8,10 @@ apply to all, attention shares one unit among the readings of an action, and the
 `contrast` and `pertinent` come from experiments/invariance, provisional objects and roles
 from experiments/recurrence (73a6dee), and the verdict on a link from experiments/plasticity
 (f020ff6). Latent inhibition and experimental sleep were left out.
+
+One notion delimits objects, contrast and restrictions: the frontier, the values already seen
+with that same outcome. Within it evidence is one's own. Outside it there is ignorance, never
+success or contradiction. See experiments/restoration/AUDIT.md.
 """
 from __future__ import annotations
 
@@ -16,11 +20,11 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import cached_property
 import json
-from math import comb, log
+from math import comb, isclose, log
 
 from . import abstraction as ab, trajectory as tr
 from .associative import Exhausted, Meter
-from .metacognition import MEMORY, WORK, _booleans, _name, select
+from .metacognition import MEMORY, TRAITS, WORK, _booleans, _name, select
 
 CAPABILITIES = ("modulation","contrast","reference","resolution","procedure","prefix","reflection","goal")
 FAMILY = "query"      # Sleep, initiative and orientation keep their own regulation.
@@ -29,6 +33,7 @@ OPEN,CHAIN = 2,4      # Regions opened, and conditions chained, in one reading.
 SURE,AGAINST = .75,.25  # Two unanimous outcomes, for or against. Not a logical veto.
 RECENT = "recent"     # The recent half of the evidence competes as one more trait.
 LIVE = ("pursuing","reached","unverified")
+BORDER = 2*(TRAITS*(1+REGIONS)+2)  # Both values of every trait that one state can show.
 NEUTRAL = dict(progress=.5,rate=None,cost=None,attention=[])
 TABLES = (
     # `ops` holds what was really executed. `outcome` is global and credits no step.
@@ -43,10 +48,12 @@ TABLES = (
         choice INTEGER PRIMARY KEY, ctx TEXT, family TEXT, task INTEGER, signals TEXT, refs TEXT,
         prefix TEXT, action TEXT, conditions TEXT, trace TEXT, episode INTEGER, local INTEGER,
         advanced INTEGER, progress INTEGER, cost INTEGER)""",
-    # `recent` keeps [episode, local, cost]: its provenance and its reliability.
+    # `recent` keeps [episode, local, cost]: its provenance and its reliability. `border` keeps
+    # the values seen when it was right, regions by content. Neither needs the episode itself.
     """CREATE TABLE IF NOT EXISTS m13_object(
         id INTEGER PRIMARY KEY AUTOINCREMENT, ctx TEXT, family TEXT, action TEXT, conditions TEXT,
-        hits INTEGER, misses INTEGER, recent TEXT, used INTEGER, UNIQUE(ctx,family,action,conditions))""",
+        hits INTEGER, misses INTEGER, recent TEXT, used INTEGER, border TEXT,
+        UNIQUE(ctx,family,action,conditions))""",
     "CREATE TABLE IF NOT EXISTS m13_total(ctx TEXT, name TEXT, value INTEGER, PRIMARY KEY(ctx,name))",
     "CREATE INDEX IF NOT EXISTS m13_steps ON m13_step(ctx,family,episode)")
 
@@ -149,13 +156,14 @@ def contrast(now, pool, meter):
     return found
 
 
-def pertinent(now, rows, meter):
+def pertinent(now, rows, meter, peers=0):
     """Chain the traits that matter in the neighbourhood left by the previous ones.
 
-    A trait is irrelevant when its evidence does not pay for having looked among all the
-    candidates and "none of them". Running out of work leaves the neighbourhood reached.
+    The original price covers all candidates and "none of them", including
+    `peers` of them in regions that stay closed. When equal evidence points both ways, no name
+    decides: the neighbourhood reached answers. So it does when work runs out.
     """
-    pool,path,loose,complete = rows,[],{},True
+    pool,path,loose,complete,ambiguous = rows,[],{},True,[]
     now = {**now,RECENT:True}
     try:
         while len(path)<CHAIN and 0<sum(ok for _,ok,_ in pool)<len(pool):
@@ -164,17 +172,37 @@ def pertinent(now, rows, meter):
             for name,(gain,*_) in found.items():
                 loose[name] = max(gain,loose.get(name,gain))
             focus = tr.attend({name:gain for name,(gain,*_) in found.items()},meter)
-            if not focus or focus[0].score<=log(1+len(found)):
+            if not focus:
                 break
-            _,relation,pool = found[focus[0].key]
-            path.append((focus[0].key,relation))
+            best,gain = focus[0].key,focus[0].score
+            looked = len(found)+peers
+            if gain<=log(1+looked):
+                break
+            tied = [k for k,(g,*_) in found.items() if isclose(g,gain,abs_tol=1e-9)]
+            if len({found[k][1] for k in tied})>1:
+                ambiguous = tied
+                break
+            _,relation,pool = found[best]
+            path.append((best,relation))
     except Exhausted:
         complete = False
-    return dict(summary(pool),path=path,loose=loose,complete=complete)
+    return dict(summary(pool),path=path,loose=loose,complete=complete,ambiguous=ambiguous,pool=pool)
 
 
 def sure(progress):
     return max(progress,1-progress)>=SURE
+
+
+def unread(complete=True):
+    """What is said of an action before reading anything. `own` has to be shown."""
+    return dict(contrast=None,object=None,path=[],conditions=None,opened=[],veto=None,complete=complete,
+                considered=0,object_id=None,own=False,ambiguous=[],retained=None,retained_id=None)
+
+
+def firm(item):
+    """Own evidence, enough and in favour. While there is any, foreign evidence adds nothing."""
+    return not item["veto"] and any(r and r["progress"]>=SURE for r in (
+        item["object"],item["retained"],item["contrast"] if item["own"] else None))
 
 
 def roles(prefix, action):
@@ -208,6 +236,8 @@ class Integration:
         self.r,self.engine = regulation,regulation.engine
         for statement in TABLES:
             self.engine.db.execute(statement)
+        if "border" not in {name for _,name,*_ in self.engine.db.execute("PRAGMA table_info(m13_object)")}:
+            self.engine.db.execute("ALTER TABLE m13_object ADD COLUMN border TEXT")
 
     @property
     def writes(self):
@@ -284,11 +314,13 @@ class Integration:
 
     def _objects(self, db, family, action=None):
         found = defaultdict(list)
-        for i,a,conditions,hits,misses,recent in db.execute("""SELECT id,action,conditions,hits,misses,recent
+        for i,a,conditions,hits,misses,recent,used,border in db.execute("""SELECT id,action,conditions,
+                hits,misses,recent,used,border
                 FROM m13_object WHERE ctx=? AND family=? AND action=COALESCE(?,action) ORDER BY id""",
                 (self.engine.ctx,family,action)):
             found[a].append(dict(id=i,action=a,conditions=json.loads(conditions),hits=hits,misses=misses,
-                                 recent=json.loads(recent)))
+                                 recent=json.loads(recent),used=used,
+                                 border=None if border is None else json.loads(border)))
         return found
 
     @staticmethod
@@ -320,23 +352,68 @@ class Integration:
                 return False
         return True
 
+    @staticmethod
+    def _within(here, seen, book, meter):
+        """Was every present value seen in that evidence? A new reference is asked by its traits."""
+        meter.take(1+len(here))
+        new = [name for name,value in here.items() if (name,value) not in seen]
+        if any(not name.startswith("r.") for name in new):
+            return False
+        for name in new:
+            region,ref = name[2:].split("#")
+            known = {pair for pair in seen if pair[0].startswith(f"d.{region}.")}
+            for other,_ in seen:
+                if other.startswith(f"r.{region}#"):
+                    known |= {(f"d.{region}.{k}",v) for k,v in book.open(int(other.split("#")[1]),meter).items()}
+            if not {(f"d.{region}.{k}",v) for k,v in book.open(int(ref),meter).items()}<=known:
+                return False
+        return True
+
+    @staticmethod
+    def _support(o, known):
+        """Its latest outcomes, whether or not their episodes are still in the record."""
+        if o["border"] is None:  # Stored before frontiers: only what can still be read.
+            return [x for x in o["recent"] if x[0] in known]
+        return [x for x in o["recent"] if 0<x[0]<=o["used"]]
+
+    def _offers(self, now, rows, closed, loose, book, meter):
+        """Which closed region stands out? The same contrast, one level down, over its traits."""
+        inner,gains,looked = Meter((meter.limit-meter.used)//2),{},Counter()
+
+        def inside(step):
+            return {f"d.{region}.{k}":v for region in closed if region in step.refs
+                    for k,v in book.open(step.refs[region],inner).items()}
+        try:
+            found = contrast(inside(now),[(frozenset(inside(s).items()),s.local,s.cost) for s in rows],inner)
+            for name,(gain,*_) in found.items():
+                region = name.split(".",2)[1]
+                gains[region] = max(gain,gains.get(region,gain))
+                looked[region] += 1
+        except Exhausted:  # Too much detail to look inside: whole contents still tell them apart.
+            gains = {region:loose.get(f"r.{region}#{now.refs[region]}",0) for region in closed}
+        finally:
+            meter.used += inner.used
+        return {region:gain for region,gain in gains.items() if gain>0},looked
+
     def _search(self, now, rows, book, meter):
         """Contrast at low resolution. While in doubt, open the region that stands out."""
-        def ask(slots):
+        def ask(slots, peers=0):
             here = self._view(now,slots,book,meter)
             pool = [(frozenset(self._view(s,slots,book,meter).items()),s.local,s.cost) for s in rows]
-            return here,pertinent(here,pool,meter)
+            return here,pertinent(here,pool,meter,peers)
 
         slots,opened = [],[]
         here,result = ask(slots)
         while not sure(result["progress"]) and len(slots)<OPEN and result["complete"]:
-            offers = {region:gain for region,ref in now.refs.items() if region not in slots
-                      and (gain := result["loose"].get(f"r.{region}#{ref}",0))>0}
-            if not offers:
+            closed = [region for region in now.refs if region not in slots]
+            if not closed:
                 break
             try:
+                offers,looked = self._offers(now,rows,closed,result["loose"],book,meter)
+                if not offers:
+                    break
                 best = tr.attend(offers,meter)[0]
-                here,closer = ask([*slots,best.key])
+                here,closer = ask([*slots,best.key],looked.total()-looked[best.key])
             except Exhausted:  # The reading at the previous resolution still answers.
                 result = dict(result,complete=False)
                 break
@@ -349,35 +426,50 @@ class Integration:
     def _judge(self, action, now, steps, objects, book, meter):
         """What the record says of one action here: reading, object, conditions and verdict."""
         rows = [s for s in steps if s.action==action and s.last==now.last and s.local is not None]
-        out = dict(contrast=None,object=None,path=[],conditions=None,opened=[],veto=None,
-                   complete=True,considered=0,object_id=None)
-        if not rows:
+        out,mine = unread(),objects.get(action,())
+        if not rows and not mine:
             return out
         try:
             meter.take(len(rows))
             if [s.local for s in rows if s.here==now.here][-2:]==[False,False]:
                 out["veto"] = "state"  # The latest outcomes in this exact state agree against it.
-            known,fits = {s.episode for s in rows},[]
-            for o in objects.get(action,()):
+            known,fits,shaken = {s.episode for s in rows},[],[]
+            for o in mine:
                 out["considered"] += 1
-                recent = [(None,ok,cost) for ref,ok,cost in o["recent"] if ref in known]
-                if smooth(sum(ok for _,ok,_ in recent),len(recent))>=SURE and self._holds(o["conditions"],now,book,meter):
-                    fits.append((len(o["conditions"]),o["id"],o,recent))
+                recent = self._support(o,known)
+                trusted = smooth(sum(ok for _,ok,_ in recent),len(recent))>=SURE
+                kept = [x for x in recent if x[0] not in known]
+                if (trusted or kept) and self._holds(o["conditions"],now,book,meter):
+                    (fits if trusted else shaken).append((len(o["conditions"]),o["id"],o,recent if trusted else kept))
             if fits:
                 *_,o,recent = max(fits,key=lambda x: x[:2])
                 covered = [s for s in rows if self._holds(o["conditions"],s,book,meter)]
+                border = (set().union(*(s.here.items() for s in covered if s.local)) if o["border"] is None
+                          else set(map(tuple,o["border"])))
                 # It only speaks within the values already seen when it was right.
-                if now.here.items()<=set().union(*(s.here.items() for s in covered if s.local)):
-                    # Known conditions spare the search, never the contrary evidence.
-                    out.update(object=summary(recent),object_id=o["id"],conditions=o["conditions"],
-                               contrast=summary([(None,s.local,s.cost) for s in covered]),
+                if self._within(now.here,border,book,meter):
+                    # Known conditions spare the search, never the contrary evidence of this side.
+                    covered = [s for s in covered if len(o["conditions"])==1 or s.local or self._within(s.here,border,book,meter)]
+                    out.update(object=summary(recent),object_id=o["id"],conditions=o["conditions"],own=True,
+                               contrast=summary([(None,s.local,s.cost) for s in covered]) if covered else None,
                                path=[(k,"supports") for k in o["conditions"] if not k.startswith("p.1=")])
-            if not out["object"]:
+            elif shaken:
+                # Refuted, it no longer spares the search. What only it remembers is still evidence.
+                *_,o,kept = max(shaken,key=lambda x: x[:2])
+                if self._within(now.here,set(map(tuple,o["border"])),book,meter):
+                    out.update(retained=summary(kept),retained_id=o["id"])
+            against = out["own"]
+            if not out["object"] and rows:
                 result,out["opened"],here = self._search(now,rows,book,meter)
                 out.update(contrast={k:result[k] for k in ("progress","rate","cost","support")},
-                           path=result["path"],complete=result["complete"],
+                           path=result["path"],complete=result["complete"],ambiguous=result["ambiguous"],
                            conditions={**{k:here[k] for k,_ in result["path"] if k!=RECENT},f"p.1={now.last}":True})
-            if not out["veto"] and out["contrast"]["progress"]<=AGAINST and any(k!=RECENT for k,_ in out["path"]):
+                side = result["progress"]>=.5
+                against = out["own"] = self._within(
+                    here,set().union(*(traits for traits,ok,_ in result["pool"] if ok is side)),book,meter)
+            # Failures elsewhere are ignorance of this case, not a contradiction.
+            if (not out["veto"] and against and not out["ambiguous"] and out["contrast"] and out["contrast"]["progress"]<=AGAINST and
+                    any(k!=RECENT for k,_ in out["path"])):
                 out["veto"] = "condition"
         except Exhausted:
             out["complete"] = False
@@ -442,8 +534,6 @@ class Integration:
         now,book = Step(signals,refs,prefix),Contents(db)
         steps,objects = self._steps(db,family),self._objects(db,family) if self.writes else {}
         judged,forms,routes,intention = {},{},[],None
-        blank = dict(contrast=None,object=None,path=[],conditions=None,opened=[],veto=None,
-                     complete=False,considered=0,object_id=None)
         incomplete,asked = [],False
         try:
             with ledger.part("reading") as meter:
@@ -451,9 +541,10 @@ class Integration:
             for i,action in enumerate(actions):  # An equal share: order grants no evidence.
                 with ledger.part("contrast",len(actions)-i+1) as meter:
                     judged[action] = self._judge(action,now,steps,objects,book,meter)
+            settled = any(map(firm,judged.values()))  # Roles are foreign names: they would not count.
             for i,action in enumerate(actions):
                 item = judged[action]
-                if prefix and not item["veto"] and not (item["contrast"] and sure(item["contrast"]["progress"])):
+                if prefix and not settled and not item["veto"] and not (item["contrast"] and sure(item["contrast"]["progress"])):
                     asked = True
                     with ledger.part("procedure",len(actions)-i+1) as meter:
                         try:
@@ -462,7 +553,7 @@ class Integration:
                             incomplete.append(f"procedure:{action}")
         except Exhausted:
             incomplete.append("reading")
-        judged = {a:judged.get(a,blank) for a in actions}
+        judged = {a:judged.get(a) or unread(False) for a in actions}
         incomplete += [f"contrast:{a}" for a in actions if not judged[a]["complete"]]
         if subgoals:
             with ledger.part("goal") as meter:
@@ -489,12 +580,14 @@ class Integration:
             rival = best.get(plan["steps"][0])
             if rival is None or (-plan["rate"],plan["cost"])<(-rival[1]["rate"],rival[1]["cost"]):
                 best[plan["steps"][0]] = source,plan
-        readings = {}
+        readings,foreign = {},{}
         for a in actions:
             item,mine = judged[a],[s for s in steps if s.action==a]
             same = [s for s in mine if s.last==now.last]
             route = best.get(a) if not item["veto"] else None
             readings[a] = found = {}
+            # Access is not pertinence: what was read here may belong to another situation.
+            foreign[a] = {"procedure",*(("stable","contrast") if item["contrast"] and not item["own"] else ())}
             # A step that opened a continuation, or that belongs to another position, is
             # not a failure here. A route already includes the episodes of its first link.
             if (predictions[a]["rate"] is not None and (same or not mine) and
@@ -504,12 +597,18 @@ class Integration:
             if item["contrast"]:
                 found["contrast"] = item["contrast"]
             if not item["veto"]:  # Neither frequency nor reflection reopens a contradicted action.
-                if item["object"]:
-                    found["prefix"] = item["object"]
+                if item["object"] or item["retained"]:
+                    found["prefix"] = item["object"] or item["retained"]
                 if forms.get(a):
                     found["procedure"] = forms[a]
                 if route:
                     found[route[0]] = travelled(route[1])
+        # Foreign evidence guides while nothing of one's own is sure. Then it is only reported.
+        settled = any(r["progress"]>=SURE for a in actions if not judged[a]["veto"]
+                      for source,r in readings[a].items() if source not in foreign[a])
+        foreign = {a:sorted(foreign[a] & readings[a].keys()) for a in actions}
+        if settled:
+            readings = {a:{k:r for k,r in readings[a].items() if k not in foreign[a]} for a in actions}
         combined = {a:combine(readings[a],meter) for a in actions}
         allowed = tuple(a for a in actions if not judged[a]["veto"]) or actions
         action,competition = select(allowed,combined,history or episodes,exact,meter)
@@ -529,9 +628,11 @@ class Integration:
         joint = dict(base_action=base,action=action,task=task,prefix=list(prefix),refs=refs,vetoed=vetoed,
                      abstain=abstain,coverage=coverage,readings={a:combined[a] for a in actions},
                      evidence={a:dict(path=[list(p) for p in judged[a]["path"]],opened=judged[a]["opened"],
-                                      object=judged[a]["object_id"],support=(judged[a]["contrast"] or {}).get("support",0))
+                                      object=judged[a]["object_id"],support=(judged[a]["contrast"] or {}).get("support",0),
+                                      own=judged[a]["own"],ambiguous=judged[a]["ambiguous"],
+                                      retained=judged[a]["retained_id"],foreign=foreign[a])
                                for a in actions},
-                     competition=competition,intention=intention,incomplete=incomplete,audit_work=0)
+                     settled=settled,competition=competition,intention=intention,incomplete=incomplete,audit_work=0)
         item = judged[action]
         shaped = item["contrast"] and item["contrast"]["progress"]>=.5
         return action,trace,joint,(ledger,totals,item["conditions"] if shaped else None)
@@ -646,29 +747,65 @@ class Integration:
             SELECT choice,episode,ROW_NUMBER() OVER(PARTITION BY action,signals,refs,prefix ORDER BY episode DESC) AS age
             FROM m13_step WHERE ctx=? AND family=? AND episode IS NOT NULL)
             ORDER BY age>?,episode DESC LIMIT -1 OFFSET ?)""",(ctx,family,tr.CAPACITY,MEMORY))
+        # A content is kept while a step or an object names it, so its return is recognized.
         db.execute("""DELETE FROM m13_ref WHERE ctx=? AND id NOT IN (
-            SELECT j.value FROM m13_step s,json_each(s.refs) j WHERE s.ctx=?)""",(ctx,ctx))
+            SELECT j.value FROM m13_step s,json_each(s.refs) j WHERE s.ctx=? UNION
+            SELECT CAST(substr(j.key,instr(j.key,'#')+1) AS INTEGER) FROM m13_object o,json_each(o.conditions) j
+            WHERE o.ctx=? AND j.key LIKE 'r.%')""",(ctx,ctx,ctx))
         self._count(db,totals+Counter({f"work.{k}":v for k,v in ledger.parts.items()}))
         return sum(ledger.parts.values())
+
+    def _enclose(self, border, steps, book, meter):
+        """Extend a frontier with the values of these successes. The latest ones are kept."""
+        found = dict.fromkeys(map(tuple,border))
+        for step in steps:
+            shown = self._view(step,step.refs,book,meter)
+            meter.take(len(shown))
+            for pair in shown.items():
+                found.pop(pair,None)
+                found[pair] = None
+        return list(map(list,found))[-BORDER:]
 
     def _shape(self, db, family, step, conditions, meter):
         """Revise the objects this outcome belongs to, and form one if it confirmed its reading."""
         ctx,book,n = self.engine.ctx,Contents(db),0
         known = self._objects(db,family,step.action)[step.action]
         mine = [step.episode,step.local,step.cost]
+        rows = None
+
+        def covered(conditions):
+            nonlocal rows
+            if rows is None:
+                rows = [s for s in self._steps(db,family) if s.action==step.action and s.local is not None]
+            return [s for s in rows if self._holds(conditions,s,book,meter)]
+
         for o in known:
             if self._holds(o["conditions"],step,book,meter):
-                n += db.execute("UPDATE m13_object SET hits=hits+?,misses=misses+?,recent=?,used=? WHERE id=?",
-                                (step.local,not step.local,json.dumps([*o["recent"],mine][-tr.CAPACITY:]),
-                                 step.episode,o["id"])).rowcount
+                border,recent = o["border"],[*o["recent"],mine]
+                if border is None:  # Stored before frontiers: rebuilt from what can still be read.
+                    seen = covered(o["conditions"])
+                    live = {s.episode for s in seen}
+                    recent = [x for x in recent if x[0] in live]
+                    border = self._enclose([],[s for s in seen if s.local],book,meter)
+                elif step.local:
+                    border = self._enclose(border,[step],book,meter)
+                # A prefix alone has no discriminating condition to scope a counterexample.
+                elif len(o["conditions"])>1 and not self._within(step.here,set(map(tuple,border)),book,meter):
+                    recent = o["recent"]  # An exception beyond its frontier confirms it.
+                n += db.execute("UPDATE m13_object SET hits=hits+?,misses=misses+?,recent=?,used=?,border=? WHERE id=?",
+                                (step.local,not step.local,json.dumps(recent[-tr.CAPACITY:]),
+                                 step.episode,json.dumps(border,ensure_ascii=False),o["id"])).rowcount
         if not step.local or not conditions or any(o["conditions"]==conditions for o in known):
             return n
-        rows = [s for s in self._steps(db,family) if s.action==step.action and s.local is not None]
-        covered = [s for s in rows if self._holds(conditions,s,book,meter)]
-        hits = sum(s.local for s in covered)
-        db.execute("""INSERT INTO m13_object(ctx,family,action,conditions,hits,misses,recent,used)
-            VALUES(?,?,?,?,?,?,?,?)""",(ctx,family,step.action,_dump(conditions),hits,len(covered)-hits,
-                                        json.dumps([[s.episode,s.local,s.cost] for s in covered[-tr.CAPACITY:]]),step.episode))
+        seen = covered(conditions)
+        good = [s for s in seen if s.local]
+        border = self._enclose([],good,book,meter)
+        side = set(map(tuple,border))
+        claimed = [s for s in seen if len(conditions)==1 or s.local or self._within(s.here,side,book,meter)]
+        db.execute("""INSERT INTO m13_object(ctx,family,action,conditions,hits,misses,recent,used,border)
+            VALUES(?,?,?,?,?,?,?,?,?)""",(ctx,family,step.action,_dump(conditions),len(good),len(seen)-len(good),
+                                          json.dumps([[s.episode,s.local,s.cost] for s in claimed[-tr.CAPACITY:]]),
+                                          step.episode,json.dumps(border,ensure_ascii=False)))
         db.execute("""DELETE FROM m13_object WHERE id IN (SELECT id FROM m13_object
             WHERE ctx=? AND family=? ORDER BY used DESC,id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
         return n+1
@@ -677,7 +814,7 @@ class Integration:
         db,ctx = self.engine.db,self.engine.ctx
         size = lambda table,*fields: db.execute("SELECT count(*),COALESCE(sum("+"+".join(
             f"length(CAST(COALESCE({f},'') AS BLOB))" for f in fields)+f"),0) FROM {table} WHERE ctx=?",(ctx,)).fetchone()
-        tables = dict(m13_task=("ops",),m13_ref=("region","content"),m13_object=("conditions","recent"),
+        tables = dict(m13_task=("ops",),m13_ref=("region","content"),m13_object=("conditions","recent","border"),
                       m13_step=("signals","refs","prefix","conditions","trace"))
         objects = [o for group in self._objects(db,FAMILY).values() for o in group]
         return dict(

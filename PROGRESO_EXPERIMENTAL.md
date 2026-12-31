@@ -2,7 +2,7 @@
 
 **Alcance** Restauración conjunta mediante los recursos existentes. Se conservan los presupuestos, umbrales y límites de memoria. Sin ablaciones ni fusiones.
 
-**Estado** Implementación conjunta y preparación del instrumento. Reservas cerradas.
+**Estado** Implementación conjunta verificada. Preparación del cierre del protocolo.
 
 ## Referencias verificadas
 
@@ -13,3 +13,4 @@
 
 - Investigación y correcciones encargadas a Claude. Evaluación separada del desarrollo, con dos motores integrados y las mismas experiencias. Codex revisa la compatibilidad, congela y verifica.
 - Desde f32ffe4, [auditoría de Claude](experiments/restoration/AUDIT.md) y [protocolo preliminar](experiments/restoration/PROTOCOL.md). Pérdidas parciales en la integración, entre ellas respaldo dependiente de episodios y desempate arbitrario. Pendiente verificar si corregirlas mejora la conducta.
+- c33abe5 publicó el diseño. Claude implementó motor, piloto y pruebas del instrumento antes de agotar su cuota. Codex resolvió tres regresiones en la delimitación de objetos y verificó retención revisable y empates. 499 pruebas pasan. Ensayo 109 sin infracciones de integridad ni alcance.

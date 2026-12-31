@@ -1,0 +1,1180 @@
+{
+ "criterios": {
+  "0_hay_competencia": {
+   "abre": true,
+   "criterios": {
+    "completa": {
+     "abre": true,
+     "valor": 0.994
+    }
+   }
+  },
+  "10_se_amortiza": {
+   "abre": false,
+   "criterios": {
+    "horizonte": {
+     "abre": false,
+     "razon": 1.06
+    }
+   }
+  },
+  "1_compresion": {
+   "abre": true,
+   "criterios": {
+    "archivo": {
+     "abre": true,
+     "peor": 0.189,
+     "razon": 0.189
+    },
+    "logica": {
+     "abre": true,
+     "peor": 0.145,
+     "razon": 0.145
+    }
+   }
+  },
+  "2_conserva": {
+   "abre": true,
+   "criterios": {
+    "principal": {
+     "abre": true,
+     "diferencia": 0.006,
+     "semillas": 1
+    }
+   }
+  },
+  "3_supera_azar": {
+   "abre": true,
+   "criterios": {
+    "principal": {
+     "abre": true,
+     "diferencia": 0.656,
+     "positivas": 1,
+     "semillas": 1
+    }
+   }
+  },
+  "4_supera_frecuencia": {
+   "abre": true,
+   "criterios": {
+    "principal": {
+     "abre": true,
+     "diferencia": 0.833,
+     "positivas": 1,
+     "semillas": 1
+    }
+   }
+  },
+  "5_excepciones": {
+   "abre": true,
+   "criterios": {
+    "excepcion": {
+     "abre": true,
+     "diferencia": 0.033,
+     "semillas": 1
+    }
+   }
+  },
+  "6_se_abstiene": {
+   "abre": true,
+   "criterios": {
+    "falsas": {
+     "abre": true,
+     "diferencia": -0.002
+    },
+    "mutilada": {
+     "abre": true,
+     "valor": 1.0
+    }
+   }
+  },
+  "7_transfiere": {
+   "abre": true,
+   "criterios": {
+    "fragmento_nuevo": {
+     "abre": true,
+     "diferencia": 0.0,
+     "semillas": 1
+    },
+    "otro_ambito": {
+     "abre": true,
+     "diferencia": 0.006,
+     "semillas": 1
+    }
+   }
+  },
+  "8_se_recupera": {
+   "abre": true,
+   "criterios": {
+    "cambio": {
+     "abre": true,
+     "diferencia": 0.067,
+     "semillas": 1
+    }
+   }
+  },
+  "9_reconstruye": {
+   "abre": true,
+   "criterios": {
+    "conserva": {
+     "abre": true,
+     "diferencia": 0.006,
+     "semillas": 1
+    },
+    "suelta": {
+     "abre": true,
+     "valor": 0.833
+    }
+   }
+  },
+  "control": {
+   "abre": true,
+   "criterios": {
+    "consultar_no_cambia": true,
+    "controles_no_menores": true,
+    "dentro_de_la_ventana": true,
+    "huellas_iguales": true,
+    "original_intacto": true,
+    "sin_fuente_no_hay_sintesis": true
+   }
+  },
+  "lectura": {
+   "consultas_para_amortizar": 1103,
+   "excepcion_frente_a_frecuencia": {
+    "abre": true,
+    "diferencia": 0.5,
+    "positivas": 1,
+    "semillas": 1
+   },
+   "frente_a_cuota": {
+    "abre": true,
+    "diferencia": 0.633,
+    "positivas": 1,
+    "semillas": 1
+   },
+   "razon_zlib": 0.477
+  }
+ },
+ "media": {
+  "B1": {
+   "abstencion": {
+    "excepcion": 0.9667,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 18978.1333,
+    "logicos": 13278.4667,
+    "sin_compactar": 18978.1333,
+    "zlib": 724.4667
+   },
+   "cambio": 0.9333,
+   "compuesta": 0.5028,
+   "conocida_despues": 0.9667,
+   "contenido": {
+    "experiencias": 70.0667,
+    "senales": 420.4
+   },
+   "coste": {
+    "acumulado": {
+     "10": 66148.0,
+     "100": 345637.0,
+     "1000": 3140527.0,
+     "10000": 31089427.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 2830.8,
+    "consulta": 3105.4333,
+    "consulta_por_solucion": 3903.5,
+    "ensayos": 0.0,
+    "escribir": 0.0,
+    "identificar": 0.0
+   },
+   "equivalente": 1.0,
+   "excepcion": 0.9667,
+   "falsas": 0.0022,
+   "fragmento_nuevo": 1.0,
+   "misma_ruta": 1.0,
+   "obsoleta": 0.0667,
+   "otro_ambito": 0.9944,
+   "principal": 0.9944,
+   "principal_8": 0.4778,
+   "sintesis_abstiene": 0.0,
+   "soltadas": 0.0,
+   "tipos": {
+    "alternativa": 1.0,
+    "conocida": 0.9667,
+    "habitual": 1.0,
+    "multiple": 1.0,
+    "rara": 1.0,
+    "sintesis": 1.0
+   }
+  },
+  "B2": {
+   "abstencion": {
+    "excepcion": 0.9667,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 32392.5333,
+    "logicos": 23091.8,
+    "sin_compactar": 32392.5333,
+    "zlib": 724.4667
+   },
+   "cambio": 0.9333,
+   "compuesta": 0.5028,
+   "conocida_despues": 0.9667,
+   "contenido": {
+    "experiencias": 70.0667,
+    "senales": 420.4
+   },
+   "coste": {
+    "acumulado": {
+     "10": 84537.0,
+     "100": 524556.0,
+     "1000": 4924748.0,
+     "10000": 48926668.0
+    },
+    "adquisicion": 35645.9333,
+    "aprender_despues": 2256.0,
+    "consulta": 4889.1022,
+    "consulta_por_solucion": 6145.5,
+    "ensayos": 0.0,
+    "escribir": 0.0,
+    "identificar": 0.0
+   },
+   "equivalente": 1.0,
+   "excepcion": 0.9667,
+   "falsas": 0.0022,
+   "fragmento_nuevo": 1.0,
+   "misma_ruta": 1.0,
+   "obsoleta": 0.0667,
+   "otro_ambito": 0.9944,
+   "principal": 0.9944,
+   "principal_8": 0.5444,
+   "sintesis_abstiene": 0.0,
+   "soltadas": 0.0,
+   "tipos": {
+    "alternativa": 1.0,
+    "conocida": 0.9667,
+    "habitual": 1.0,
+    "multiple": 1.0,
+    "rara": 1.0,
+    "sintesis": 1.0
+   }
+  },
+  "B3": {
+   "abstencion": {
+    "excepcion": 0.9667,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 20548.2667,
+    "logicos": 13636.4667,
+    "sin_compactar": 20548.2667,
+    "zlib": 724.4667
+   },
+   "cambio": 0.9333,
+   "compuesta": 0.5028,
+   "conocida_despues": 0.9667,
+   "contenido": {
+    "experiencias": 70.0667,
+    "senales": 420.4
+   },
+   "coste": {
+    "acumulado": {
+     "10": 64844.0,
+     "100": 325488.0,
+     "1000": 2931928.0,
+     "10000": 28996327.0
+    },
+    "adquisicion": 35883.4,
+    "aprender_despues": 2974.4667,
+    "consulta": 2896.0444,
+    "consulta_por_solucion": 3640.3,
+    "ensayos": 0.0,
+    "escribir": 0.0,
+    "identificar": 0.0
+   },
+   "equivalente": 1.0,
+   "excepcion": 0.9667,
+   "falsas": 0.0022,
+   "fragmento_nuevo": 1.0,
+   "misma_ruta": 1.0,
+   "obsoleta": 0.0667,
+   "otro_ambito": 0.9944,
+   "principal": 0.9944,
+   "principal_8": 0.4778,
+   "sintesis_abstiene": 0.0,
+   "soltadas": 0.0,
+   "tipos": {
+    "alternativa": 1.0,
+    "conocida": 0.9667,
+    "habitual": 1.0,
+    "multiple": 1.0,
+    "rara": 1.0,
+    "sintesis": 1.0
+   }
+  },
+  "B4": {
+   "abstencion": {
+    "excepcion": 1.0,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 3584.0,
+    "logicos": 1948.6667,
+    "sin_compactar": 18978.1333,
+    "zlib": 237.5333
+   },
+   "cambio": 0.1333,
+   "compuesta": 0.0,
+   "conocida_despues": 0.0,
+   "contenido": {
+    "experiencias": 35.1333,
+    "senales": 8.0
+   },
+   "coste": {
+    "acumulado": {
+     "10": 40631.0,
+     "100": 87779.0,
+     "1000": 559259.0,
+     "10000": 5274060.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 1312.3333,
+    "consulta": 523.8667,
+    "consulta_por_solucion": 3929.0,
+    "ensayos": 0.0,
+    "escribir": 158.9333,
+    "identificar": 140.1333
+   },
+   "equivalente": 0.2852,
+   "excepcion": 0.5,
+   "falsas": 0.0,
+   "fragmento_nuevo": 0.0,
+   "misma_ruta": 0.8387,
+   "obsoleta": 0.0,
+   "otro_ambito": 0.1667,
+   "principal": 0.1667,
+   "principal_8": 0.1667,
+   "sintesis_abstiene": 1.0,
+   "soltadas": 0.5889,
+   "tipos": {
+    "alternativa": 0.0,
+    "conocida": 0.0,
+    "habitual": 1.0,
+    "multiple": 0.0,
+    "rara": 0.0,
+    "sintesis": 0.0
+   }
+  },
+  "B5": {
+   "abstencion": {
+    "excepcion": 1.0,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 3584.0,
+    "logicos": 1930.1333,
+    "sin_compactar": 18978.1333,
+    "zlib": 345.4
+   },
+   "cambio": 1.0,
+   "compuesta": 0.8333,
+   "conocida_despues": 1.0,
+   "contenido": {
+    "experiencias": 36.1333,
+    "senales": 12.1333
+   },
+   "coste": {
+    "acumulado": {
+     "10": 2066372.0,
+     "100": 2181212.0,
+     "1000": 3329612.0,
+     "10000": 14813612.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 1355.1333,
+    "consulta": 1276.0,
+    "consulta_por_solucion": 1595.0,
+    "ensayos": 124.5333,
+    "escribir": 158.6667,
+    "identificar": 2018359.8
+   },
+   "equivalente": 0.9889,
+   "excepcion": 1.0,
+   "falsas": 0.0,
+   "fragmento_nuevo": 1.0,
+   "misma_ruta": 0.8404,
+   "obsoleta": 0.0,
+   "otro_ambito": 1.0,
+   "principal": 1.0,
+   "principal_8": 0.5556,
+   "sintesis_abstiene": 0.0,
+   "soltadas": 0.8333,
+   "tipos": {
+    "alternativa": 1.0,
+    "conocida": 1.0,
+    "habitual": 1.0,
+    "multiple": 1.0,
+    "rara": 1.0,
+    "sintesis": 1.0
+   }
+  },
+  "B6": {
+   "abstencion": {
+    "excepcion": 0.7333,
+    "inconexa": 1.0,
+    "sin_salida": 0.7778
+   },
+   "bytes": {
+    "archivo_bytes": 3584.0,
+    "logicos": 1944.5778,
+    "sin_compactar": 18978.1333,
+    "zlib": 326.1111
+   },
+   "cambio": 0.7333,
+   "compuesta": 0.227,
+   "conocida_despues": 0.2667,
+   "contenido": {
+    "experiencias": 36.0444,
+    "senales": 5.8
+   },
+   "coste": {
+    "acumulado": {
+     "10": 50780.0,
+     "100": 189248.0,
+     "1000": 1573924.0,
+     "10000": 15420684.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 1619.7556,
+    "consulta": 1538.5289,
+    "consulta_por_solucion": 5613.6,
+    "ensayos": 0.0,
+    "escribir": 161.2222,
+    "identificar": 140.1333
+   },
+   "equivalente": 0.4358,
+   "excepcion": 0.5,
+   "falsas": 0.0593,
+   "fragmento_nuevo": 0.2667,
+   "misma_ruta": 0.8547,
+   "obsoleta": 0.0,
+   "otro_ambito": 0.3407,
+   "principal": 0.3444,
+   "principal_8": 0.2796,
+   "sintesis_abstiene": 0.7778,
+   "soltadas": 0.1037,
+   "tipos": {
+    "alternativa": 0.1111,
+    "conocida": 0.2667,
+    "habitual": 1.0,
+    "multiple": 0.2222,
+    "rara": 0.3333,
+    "sintesis": 0.1333
+   }
+  },
+  "B7": {
+   "abstencion": {
+    "excepcion": 1.0,
+    "inconexa": 1.0,
+    "sin_salida": 0.8667
+   },
+   "bytes": {
+    "archivo_bytes": 3584.0,
+    "logicos": 1963.3333,
+    "sin_compactar": 18978.1333,
+    "zlib": 306.1333
+   },
+   "cambio": 1.0,
+   "compuesta": 0.1212,
+   "conocida_despues": 0.0,
+   "contenido": {
+    "experiencias": 39.3333,
+    "senales": 0.0
+   },
+   "coste": {
+    "acumulado": {
+     "10": 54629.0,
+     "100": 227677.0,
+     "1000": 1958149.0,
+     "10000": 19262869.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 1580.6667,
+    "consulta": 1922.7467,
+    "consulta_por_solucion": 6554.8,
+    "ensayos": 0.0,
+    "escribir": 168.2667,
+    "identificar": 140.1333
+   },
+   "equivalente": 0.4593,
+   "excepcion": 0.5,
+   "falsas": 0.0267,
+   "fragmento_nuevo": 0.0,
+   "misma_ruta": 0.7625,
+   "obsoleta": 0.0,
+   "otro_ambito": 0.3667,
+   "principal": 0.3667,
+   "principal_8": 0.2111,
+   "sintesis_abstiene": 0.8667,
+   "soltadas": 0.0,
+   "tipos": {
+    "alternativa": 0.0,
+    "conocida": 0.0,
+    "habitual": 1.0,
+    "multiple": 0.1333,
+    "rara": 0.9333,
+    "sintesis": 0.1333
+   }
+  },
+  "mutilada": {
+   "abstencion": {
+    "excepcion": 1.0,
+    "inconexa": 1.0,
+    "sin_salida": 1.0
+   },
+   "bytes": {
+    "archivo_bytes": 3072.0,
+    "logicos": 1561.7333,
+    "sin_compactar": 18978.1333,
+    "zlib": 300.2
+   },
+   "cambio": 1.0,
+   "compuesta": 0.8,
+   "conocida_despues": 1.0,
+   "contenido": {
+    "experiencias": 30.0,
+    "senales": 8.0
+   },
+   "coste": {
+    "acumulado": {
+     "10": 2065736.0,
+     "100": 2175111.0,
+     "1000": 3268863.0,
+     "10000": 14206383.0
+    },
+    "adquisicion": 35093.6,
+    "aprender_despues": 1355.1333,
+    "consulta": 1215.28,
+    "consulta_por_solucion": 1822.9,
+    "ensayos": 124.5333,
+    "escribir": 130.0,
+    "identificar": 2018359.8
+   },
+   "equivalente": 0.8778,
+   "excepcion": 1.0,
+   "falsas": 0.0,
+   "fragmento_nuevo": 1.0,
+   "misma_ruta": 0.7792,
+   "obsoleta": 0.0,
+   "otro_ambito": 0.8333,
+   "principal": 0.8333,
+   "principal_8": 0.5111,
+   "sintesis_abstiene": 1.0,
+   "soltadas": 0.8333,
+   "tipos": {
+    "alternativa": 1.0,
+    "conocida": 1.0,
+    "habitual": 1.0,
+    "multiple": 1.0,
+    "rara": 1.0,
+    "sintesis": 0.0
+   }
+  }
+ },
+ "medidas": {
+  "dentro_de_presupuesto": true,
+  "memorias": 150,
+  "nativo_B1": 299008.0,
+  "segundos_de_proceso": 12.47,
+  "segundos_forja": 3.51,
+  "segundos_seleccion": 7.88,
+  "segundos_total": 5.36
+ },
+ "por_relacion": {
+  "adverso": {
+   "B1": {
+    "cambio": 1.0,
+    "excepcion": 0.9,
+    "principal": 0.9833
+   },
+   "B2": {
+    "cambio": 1.0,
+    "excepcion": 0.9,
+    "principal": 0.9833
+   },
+   "B3": {
+    "cambio": 1.0,
+    "excepcion": 0.9,
+    "principal": 0.9833
+   },
+   "B4": {
+    "cambio": 0.0,
+    "excepcion": 0.5,
+    "principal": 0.1667
+   },
+   "B5": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B6": {
+    "cambio": 0.6,
+    "excepcion": 0.5,
+    "principal": 0.3111
+   },
+   "B7": {
+    "cambio": 1.0,
+    "excepcion": 0.5,
+    "principal": 0.3333
+   },
+   "mutilada": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 0.8333
+   }
+  },
+  "afin": {
+   "B1": {
+    "cambio": 0.8,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B2": {
+    "cambio": 0.8,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B3": {
+    "cambio": 0.8,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B4": {
+    "cambio": 0.2,
+    "excepcion": 0.5,
+    "principal": 0.1667
+   },
+   "B5": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B6": {
+    "cambio": 0.8667,
+    "excepcion": 0.5,
+    "principal": 0.3444
+   },
+   "B7": {
+    "cambio": 1.0,
+    "excepcion": 0.5,
+    "principal": 0.3667
+   },
+   "mutilada": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 0.8333
+   }
+  },
+  "neutro": {
+   "B1": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B2": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B3": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B4": {
+    "cambio": 0.2,
+    "excepcion": 0.5,
+    "principal": 0.1667
+   },
+   "B5": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 1.0
+   },
+   "B6": {
+    "cambio": 0.7333,
+    "excepcion": 0.5,
+    "principal": 0.3778
+   },
+   "B7": {
+    "cambio": 1.0,
+    "excepcion": 0.5,
+    "principal": 0.4
+   },
+   "mutilada": {
+    "cambio": 1.0,
+    "excepcion": 1.0,
+    "principal": 0.8333
+   }
+  }
+ },
+ "por_semilla": {
+  "106": {
+   "B1": {
+    "abstencion": {
+     "excepcion": 0.9667,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 18978.1333,
+     "logicos": 13278.4667,
+     "sin_compactar": 18978.1333,
+     "zlib": 724.4667
+    },
+    "cambio": 0.9333,
+    "compuesta": 0.5028,
+    "conocida_despues": 0.9667,
+    "contenido": {
+     "experiencias": 70.0667,
+     "senales": 420.4
+    },
+    "coste": {
+     "acumulado": {
+      "10": 66148,
+      "100": 345637,
+      "1000": 3140527,
+      "10000": 31089427
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 2830.8,
+     "consulta": 3105.4333,
+     "consulta_por_solucion": 3903.5,
+     "ensayos": 0.0,
+     "escribir": 0.0,
+     "identificar": 0.0
+    },
+    "equivalente": 1.0,
+    "excepcion": 0.9667,
+    "falsas": 0.0022,
+    "fragmento_nuevo": 1.0,
+    "misma_ruta": 1.0,
+    "obsoleta": 0.0667,
+    "otro_ambito": 0.9944,
+    "principal": 0.9944,
+    "principal_8": 0.4778,
+    "sintesis_abstiene": 0.0,
+    "soltadas": 0.0,
+    "tipos": {
+     "alternativa": 1.0,
+     "conocida": 0.9667,
+     "habitual": 1.0,
+     "multiple": 1.0,
+     "rara": 1.0,
+     "sintesis": 1.0
+    }
+   },
+   "B2": {
+    "abstencion": {
+     "excepcion": 0.9667,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 32392.5333,
+     "logicos": 23091.8,
+     "sin_compactar": 32392.5333,
+     "zlib": 724.4667
+    },
+    "cambio": 0.9333,
+    "compuesta": 0.5028,
+    "conocida_despues": 0.9667,
+    "contenido": {
+     "experiencias": 70.0667,
+     "senales": 420.4
+    },
+    "coste": {
+     "acumulado": {
+      "10": 84537,
+      "100": 524556,
+      "1000": 4924748,
+      "10000": 48926668
+     },
+     "adquisicion": 35645.9333,
+     "aprender_despues": 2256.0,
+     "consulta": 4889.1022,
+     "consulta_por_solucion": 6145.5,
+     "ensayos": 0.0,
+     "escribir": 0.0,
+     "identificar": 0.0
+    },
+    "equivalente": 1.0,
+    "excepcion": 0.9667,
+    "falsas": 0.0022,
+    "fragmento_nuevo": 1.0,
+    "misma_ruta": 1.0,
+    "obsoleta": 0.0667,
+    "otro_ambito": 0.9944,
+    "principal": 0.9944,
+    "principal_8": 0.5444,
+    "sintesis_abstiene": 0.0,
+    "soltadas": 0.0,
+    "tipos": {
+     "alternativa": 1.0,
+     "conocida": 0.9667,
+     "habitual": 1.0,
+     "multiple": 1.0,
+     "rara": 1.0,
+     "sintesis": 1.0
+    }
+   },
+   "B3": {
+    "abstencion": {
+     "excepcion": 0.9667,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 20548.2667,
+     "logicos": 13636.4667,
+     "sin_compactar": 20548.2667,
+     "zlib": 724.4667
+    },
+    "cambio": 0.9333,
+    "compuesta": 0.5028,
+    "conocida_despues": 0.9667,
+    "contenido": {
+     "experiencias": 70.0667,
+     "senales": 420.4
+    },
+    "coste": {
+     "acumulado": {
+      "10": 64844,
+      "100": 325488,
+      "1000": 2931928,
+      "10000": 28996327
+     },
+     "adquisicion": 35883.4,
+     "aprender_despues": 2974.4667,
+     "consulta": 2896.0444,
+     "consulta_por_solucion": 3640.3,
+     "ensayos": 0.0,
+     "escribir": 0.0,
+     "identificar": 0.0
+    },
+    "equivalente": 1.0,
+    "excepcion": 0.9667,
+    "falsas": 0.0022,
+    "fragmento_nuevo": 1.0,
+    "misma_ruta": 1.0,
+    "obsoleta": 0.0667,
+    "otro_ambito": 0.9944,
+    "principal": 0.9944,
+    "principal_8": 0.4778,
+    "sintesis_abstiene": 0.0,
+    "soltadas": 0.0,
+    "tipos": {
+     "alternativa": 1.0,
+     "conocida": 0.9667,
+     "habitual": 1.0,
+     "multiple": 1.0,
+     "rara": 1.0,
+     "sintesis": 1.0
+    }
+   },
+   "B4": {
+    "abstencion": {
+     "excepcion": 1.0,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 3584.0,
+     "logicos": 1948.6667,
+     "sin_compactar": 18978.1333,
+     "zlib": 237.5333
+    },
+    "cambio": 0.1333,
+    "compuesta": 0.0,
+    "conocida_despues": 0.0,
+    "contenido": {
+     "experiencias": 35.1333,
+     "senales": 8.0
+    },
+    "coste": {
+     "acumulado": {
+      "10": 40631,
+      "100": 87779,
+      "1000": 559259,
+      "10000": 5274060
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 1312.3333,
+     "consulta": 523.8667,
+     "consulta_por_solucion": 3929.0,
+     "ensayos": 0.0,
+     "escribir": 158.9333,
+     "identificar": 140.1333
+    },
+    "equivalente": 0.2852,
+    "excepcion": 0.5,
+    "falsas": 0.0,
+    "fragmento_nuevo": 0.0,
+    "misma_ruta": 0.8387,
+    "obsoleta": 0.0,
+    "otro_ambito": 0.1667,
+    "principal": 0.1667,
+    "principal_8": 0.1667,
+    "sintesis_abstiene": 1.0,
+    "soltadas": 0.5889,
+    "tipos": {
+     "alternativa": 0.0,
+     "conocida": 0.0,
+     "habitual": 1.0,
+     "multiple": 0.0,
+     "rara": 0.0,
+     "sintesis": 0.0
+    }
+   },
+   "B5": {
+    "abstencion": {
+     "excepcion": 1.0,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 3584.0,
+     "logicos": 1930.1333,
+     "sin_compactar": 18978.1333,
+     "zlib": 345.4
+    },
+    "cambio": 1.0,
+    "compuesta": 0.8333,
+    "conocida_despues": 1.0,
+    "contenido": {
+     "experiencias": 36.1333,
+     "senales": 12.1333
+    },
+    "coste": {
+     "acumulado": {
+      "10": 2066372,
+      "100": 2181212,
+      "1000": 3329612,
+      "10000": 14813612
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 1355.1333,
+     "consulta": 1276.0,
+     "consulta_por_solucion": 1595.0,
+     "ensayos": 124.5333,
+     "escribir": 158.6667,
+     "identificar": 2018359.8
+    },
+    "equivalente": 0.9889,
+    "excepcion": 1.0,
+    "falsas": 0.0,
+    "fragmento_nuevo": 1.0,
+    "misma_ruta": 0.8404,
+    "obsoleta": 0.0,
+    "otro_ambito": 1.0,
+    "principal": 1.0,
+    "principal_8": 0.5556,
+    "sintesis_abstiene": 0.0,
+    "soltadas": 0.8333,
+    "tipos": {
+     "alternativa": 1.0,
+     "conocida": 1.0,
+     "habitual": 1.0,
+     "multiple": 1.0,
+     "rara": 1.0,
+     "sintesis": 1.0
+    }
+   },
+   "B6": {
+    "abstencion": {
+     "excepcion": 0.7333,
+     "inconexa": 1.0,
+     "sin_salida": 0.7778
+    },
+    "bytes": {
+     "archivo_bytes": 3584.0,
+     "logicos": 1944.5778,
+     "sin_compactar": 18978.1333,
+     "zlib": 326.1111
+    },
+    "cambio": 0.7333,
+    "compuesta": 0.227,
+    "conocida_despues": 0.2667,
+    "contenido": {
+     "experiencias": 36.0444,
+     "senales": 5.8
+    },
+    "coste": {
+     "acumulado": {
+      "10": 50780,
+      "100": 189248,
+      "1000": 1573924,
+      "10000": 15420684
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 1619.7556,
+     "consulta": 1538.5289,
+     "consulta_por_solucion": 5613.6,
+     "ensayos": 0.0,
+     "escribir": 161.2222,
+     "identificar": 140.1333
+    },
+    "equivalente": 0.4358,
+    "excepcion": 0.5,
+    "falsas": 0.0593,
+    "fragmento_nuevo": 0.2667,
+    "misma_ruta": 0.8547,
+    "obsoleta": 0.0,
+    "otro_ambito": 0.3407,
+    "principal": 0.3444,
+    "principal_8": 0.2796,
+    "sintesis_abstiene": 0.7778,
+    "soltadas": 0.1037,
+    "tipos": {
+     "alternativa": 0.1111,
+     "conocida": 0.2667,
+     "habitual": 1.0,
+     "multiple": 0.2222,
+     "rara": 0.3333,
+     "sintesis": 0.1333
+    }
+   },
+   "B7": {
+    "abstencion": {
+     "excepcion": 1.0,
+     "inconexa": 1.0,
+     "sin_salida": 0.8667
+    },
+    "bytes": {
+     "archivo_bytes": 3584.0,
+     "logicos": 1963.3333,
+     "sin_compactar": 18978.1333,
+     "zlib": 306.1333
+    },
+    "cambio": 1.0,
+    "compuesta": 0.1212,
+    "conocida_despues": 0.0,
+    "contenido": {
+     "experiencias": 39.3333,
+     "senales": 0.0
+    },
+    "coste": {
+     "acumulado": {
+      "10": 54629,
+      "100": 227677,
+      "1000": 1958149,
+      "10000": 19262869
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 1580.6667,
+     "consulta": 1922.7467,
+     "consulta_por_solucion": 6554.8,
+     "ensayos": 0.0,
+     "escribir": 168.2667,
+     "identificar": 140.1333
+    },
+    "equivalente": 0.4593,
+    "excepcion": 0.5,
+    "falsas": 0.0267,
+    "fragmento_nuevo": 0.0,
+    "misma_ruta": 0.7625,
+    "obsoleta": 0.0,
+    "otro_ambito": 0.3667,
+    "principal": 0.3667,
+    "principal_8": 0.2111,
+    "sintesis_abstiene": 0.8667,
+    "soltadas": 0.0,
+    "tipos": {
+     "alternativa": 0.0,
+     "conocida": 0.0,
+     "habitual": 1.0,
+     "multiple": 0.1333,
+     "rara": 0.9333,
+     "sintesis": 0.1333
+    }
+   },
+   "mutilada": {
+    "abstencion": {
+     "excepcion": 1.0,
+     "inconexa": 1.0,
+     "sin_salida": 1.0
+    },
+    "bytes": {
+     "archivo_bytes": 3072.0,
+     "logicos": 1561.7333,
+     "sin_compactar": 18978.1333,
+     "zlib": 300.2
+    },
+    "cambio": 1.0,
+    "compuesta": 0.8,
+    "conocida_despues": 1.0,
+    "contenido": {
+     "experiencias": 30.0,
+     "senales": 8.0
+    },
+    "coste": {
+     "acumulado": {
+      "10": 2065736,
+      "100": 2175111,
+      "1000": 3268863,
+      "10000": 14206383
+     },
+     "adquisicion": 35093.6,
+     "aprender_despues": 1355.1333,
+     "consulta": 1215.28,
+     "consulta_por_solucion": 1822.9,
+     "ensayos": 124.5333,
+     "escribir": 130.0,
+     "identificar": 2018359.8
+    },
+    "equivalente": 0.8778,
+    "excepcion": 1.0,
+    "falsas": 0.0,
+    "fragmento_nuevo": 1.0,
+    "misma_ruta": 0.7792,
+    "obsoleta": 0.0,
+    "otro_ambito": 0.8333,
+    "principal": 0.8333,
+    "principal_8": 0.5111,
+    "sintesis_abstiene": 1.0,
+    "soltadas": 0.8333,
+    "tipos": {
+     "alternativa": 1.0,
+     "conocida": 1.0,
+     "habitual": 1.0,
+     "multiple": 1.0,
+     "rara": 1.0,
+     "sintesis": 0.0
+    }
+   }
+  }
+ },
+ "replicas": 5,
+ "seleccion": {
+  "celdas": 126.0,
+  "celdas_fuera": 121.3333,
+  "decisivas": 1.0,
+  "ensayadas": 66.0667,
+  "frecuentes_conservados": 0.3483,
+  "no_reconstruia": 0.0,
+  "raros_conservados": 0.803,
+  "senales_justificadas": 1.0,
+  "ventana": 33.3333
+ },
+ "semillas": [
+  106
+ ]
+}

@@ -1,6 +1,6 @@
 # Protocolo B · Cristalización reconstructiva
 
-**Borrador para revisión de Codex. Sin congelar.** Reservas **140–147** sin ejecutar. Depuración solo con **106**. Piezas y riesgos en [AUDIT.md](AUDIT.md).
+**Congelado por Codex antes de abrir las reservas.** Reservas **140–147** sin ejecutar. Depuración solo con **106**. Piezas y riesgos en [AUDIT.md](AUDIT.md).
 
 ## 1. Pregunta
 
@@ -27,13 +27,14 @@ Recorrido, contraste, vetos y PLR de `plasticity` y `recurrence`, **importados s
 |---|---|
 | Recurrente | `S→d1→d2`, ocho veces |
 | Redundante | Señales de ruido, repeticiones y tramos ya contenidos en otras experiencias |
-| Dependencia indispensable | `h→q→G` es la única fuente de la síntesis |
+| Dependencia indispensable | `h→q→G` es la única fuente de la síntesis. `S→v→V` solo se vivió entera |
 | Relación poco frecuente | `S→v→V`, dos veces |
 | Excepción poco frecuente | `r→K` falla cuando una señal cambia. Tres fallos |
 | Dependencia contextual | `q→G` y `p1→G` dependen cada uno de una señal |
-| Varias reconstrucciones | `h` por `p` o por `m`; `d2` por `d1` o por `m` |
+| Varias reconstrucciones | `d2` por `d1` o por `m`; `G` por `q` o por `p1` |
+| Prohibición | `m→G` termina en veto |
 | Irreconstruible | `U` inconexo y la copia `mutilada` |
-| Conocimiento distribuido | `S…h` y `h→q→G` nunca se viven juntos |
+| Conocimiento distribuido | `S→p→h` y `h→q→G` nunca se viven juntos |
 | Cambio | Tras la recarga, `d1→d2` deja de funcionar |
 
 Las relaciones *afín*, *neutra* y *adversa* cambian la frecuencia de lo útil frente a los distractores. En *adversa*, lo útil es lo menos frecuente.
@@ -60,10 +61,10 @@ Solo ensaya metas vividas. La síntesis no se ensaya, así que su conservación 
 | B4 | Poda por frecuencia | Lo más recurrente |
 | **B5** | **Cristalización por anclas** | Lo que el ensayo de omisión no pudo quitar |
 | B6 | Eliminación aleatoria | Azar. Media de 3 sorteos |
-| B7 | Cuota por trayectoria | Lo más reciente de cada trayectoria, por turnos, con todas sus señales. Control secundario |
+| B7 | Cuota por trayectoria | Lo más reciente de cada trayectoria y desenlace, por turnos y sin señales. Control secundario |
 | — | `mutilada` | B5 sin la fuente de la síntesis. Control de abstención |
 
-B4 y B6 eliminan los mismos tipos de elemento que B5. **B4, B6 y B7 nunca bajan de los bytes lógicos de B5**, así que cualquier desajuste los favorece.
+B4 y B6 eliminan los mismos tipos de elemento que B5. **B4, B6 y B7 nunca bajan de los bytes lógicos de B5**, así que cualquier desajuste los favorece. El ajuste es sobre bytes lógicos. El archivo redondea a páginas.
 
 ## 6. De la exclusión al borrado
 
@@ -77,7 +78,7 @@ El archivo íntegro no cambia durante la selección, y se comprueba con su resum
 
 ## 7. Evaluación
 
-Rutas completas, sin pasos intermedios proporcionados. Límite principal de **16 expansiones**, porque A mostró que con 8 manda el orden de búsqueda. También se informa 8.
+Rutas completas, sin pasos intermedios proporcionados. Límite principal de **16 expansiones**, que agotan la frontera de este mundo: se mide si queda el contenido, no en qué orden se encuentra. También se informa 8, donde manda el orden.
 
 - **Principal:** proporción resuelta en *habitual*, *conocida*, *rara*, *síntesis*, *alternativa* y *múltiple*.
 - **Excepción:** media entre resolver `K` cuando procede y abstenerse cuando no.
@@ -115,12 +116,26 @@ Diferencias emparejadas por semilla. «Supera» exige el margen medio y signo po
 | 2 sin 9 | Compresión por eliminación de redundancia, no reconstrucción |
 | 2 sin 8 | Conserva lo que sabe y pierde alternativas |
 | 2 sin 10 | Ahorra espacio, no trabajo |
+| La razón con zlib es mucho peor que la lógica | Parte de la reducción es redundancia del formato, no de lo aprendido |
 | B7 iguala a B5 | El ensayo de omisión no aporta sobre una cuota sencilla |
 | Falla 2 | La hipótesis de anclas no queda respaldada en este entorno |
 
-## 10. Límites
+## 10. Tamaño y ejecución
+
+5 réplicas × 3 relaciones × 8 semillas = 120 mundos, con 10 memorias cada uno. Unos 45 s previstos con 4 procesos y límite de 360 s.
+
+```powershell
+py -3.12 experiments/reconstruction/crystallization/pilot.py --ensayo [--check]
+py -3.12 experiments/reconstruction/crystallization/pilot.py --reservas          # solo con orden de Codex
+py -3.12 experiments/reconstruction/crystallization/pilot.py --reservas --check
+```
+
+`--reservas` se niega a sobrescribir `results.json`.
+
+## 11. Límites
 
 - El criterio de suficiencia está programado: conservar lo que ya se sabía reconstruir.
 - Mundos pequeños, leyes deterministas y una sola clase de excepción.
 - La reducción depende de la redundancia del mundo, que elige el evaluador. La cifra no se puede generalizar.
+- Hay seis señales binarias, así que una escena de evaluación puede coincidir con una vivida. Lo no vivido es la síntesis, el cambio y el fragmento nuevo.
 - C queda fuera: aquí no se mide si soltar el recorrido reduce la rigidez.

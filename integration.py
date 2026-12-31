@@ -12,13 +12,19 @@ from experiments/recurrence (73a6dee), and the verdict on a link from experiment
 One notion delimits objects, contrast and restrictions: the frontier, the values already seen
 with that same outcome. Within it evidence is one's own. Outside it there is ignorance, never
 success or contradiction. See experiments/restoration/AUDIT.md.
+
+Differences come before meaning. The states of one task are compared, and so are the
+comparisons. What names went through, without the names, is one more content: it has a
+reference, it can be opened, and the same contrast, frontier and objects act on it. Only
+outcomes say whether it matters. See experiments/differentiation/AUDIT.md.
 """
 from __future__ import annotations
 
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from functools import cached_property
+from itertools import product
 import json
 from math import comb, isclose, log
 
@@ -32,6 +38,9 @@ REGIONS = 4
 OPEN,CHAIN = 2,4      # Regions opened, and conditions chained, in one reading.
 SURE,AGAINST = .75,.25  # Two unanimous outcomes, for or against. Not a logical veto.
 RECENT = "recent"     # The recent half of the evidence competes as one more trait.
+REACH = 3             # Transitions compared: as many operations back as p.1 to p.3 already tell.
+RELATED = "~"         # Suffix of a family whose steps are told by roles and differences.
+HELD = ""             # Region of the relations met one step before. No caller can use this name.
 LIVE = ("pursuing","reached","unverified")
 BORDER = 2*(TRAITS*(1+REGIONS)+2)  # Both values of every trait that one state can show.
 NEUTRAL = dict(progress=.5,rate=None,cost=None,attention=[])
@@ -74,6 +83,7 @@ class Step:
     advanced: bool = False
     progress: bool = False
     cost: int = 0
+    change: dict = field(default_factory=dict)  # References to what was seen to differ on the way here.
 
     @property
     def last(self):
@@ -211,6 +221,46 @@ def roles(prefix, action):
     return (mine if mine in past else None),past
 
 
+def undergone(values):
+    """Is it the same as before? And is that answer the same as the one before it?"""
+    marks = ""
+    while len(values)>1:
+        values = [a==b for a,b in zip(values,values[1:])]
+        marks += "=" if values[-1] else "!"
+    return marks
+
+
+def differ(states, meter):
+    """What the names of these states went through, one content per depth, and each by name.
+
+    The contents tell which courses exist, never whose they are. No outcome takes part.
+    Not being shown is not a value: with "?" the course is that of being shown or not.
+    """
+    levels,names = {},{}
+    for depth in range(1,len(states)):
+        window = states[-depth-1:]
+        shown = sorted(set().union(*window))
+        meter.take(1+depth*len(shown))
+        if shown:  # Where nothing can be seen, nothing was seen to stay the same.
+            names = {name:undergone([s[name] for s in window]) if all(name in s for s in window) else
+                     "?"+undergone([name in s for s in window]) for name in shown}
+            seen,every = set(names.values()),[*map("".join,product("=!",repeat=depth))]
+            levels[str(depth)] = {m:m in seen for m in (*every,*("?"+m for m in every if "!" in m))}
+    return levels,names
+
+
+def related(step):
+    """The same step told by roles and differences. None if its operation is new in the task."""
+    mine,past = roles(step.prefix,step.action)
+    return None if mine is None else replace(
+        step,signals={},refs=step.change,prefix=tuple(map(str,past)),action=str(mine))
+
+
+def relational(conditions):
+    """Does it depend on some transformation, or only on the order of the operations?"""
+    return any(name.startswith(("r.","d.")) for name in conditions or ())
+
+
 def travelled(plan):
     """A route on the common scale. The geometric mean does not penalize length by itself."""
     return dict(progress=round(plan["rate"]*plan["score"]**(1/len(plan["steps"])),3),
@@ -238,6 +288,11 @@ class Integration:
             self.engine.db.execute(statement)
         if "border" not in {name for _,name,*_ in self.engine.db.execute("PRAGMA table_info(m13_object)")}:
             self.engine.db.execute("ALTER TABLE m13_object ADD COLUMN border TEXT")
+        # `change` is kept before the outcome. `relation` waits for it, and `held` follows it.
+        present = {name for _,name,*_ in self.engine.db.execute("PRAGMA table_info(m13_step)")}
+        for name in ("change","relation","held"):
+            if name not in present:
+                self.engine.db.execute(f"ALTER TABLE m13_step ADD COLUMN {name} TEXT")
 
     @property
     def writes(self):
@@ -304,11 +359,34 @@ class Integration:
                                        (self.engine.ctx,region,text)).fetchone()
         return refs
 
+    def _perceive(self, db, task, now, book, meter):
+        """Compare the states seen on the way here, before anyone knows what it means."""
+        if task is None or not now.prefix:
+            return {},{}
+        at = {}
+        for signals,refs,prefix,held in db.execute("""SELECT signals,refs,prefix,held FROM m13_step
+                WHERE ctx=? AND task=? AND episode IS NOT NULL ORDER BY choice""",(self.engine.ctx,task)):
+            meter.take()
+            at[len(json.loads(prefix))] = json.loads(signals),json.loads(refs),json.loads(held or "{}")
+        states,n = [(now.signals,now.refs)],len(now.prefix)
+        for k in range(n-1,max(n-1-REACH,-1),-1):
+            if k not in at:  # A forgotten state is not an equal one.
+                break
+            states.insert(0,at[k][:2])
+        levels,names = differ([{**{f"s.{k}":v for k,v in signals.items()},
+                                **{f"d.{region}.{k}":v for region,ref in refs.items()
+                                   for k,v in book.open(ref,meter).items()}} for signals,refs in states],meter)
+        if n-1 in at and at[n-1][2]:
+            levels[HELD] = at[n-1][2]
+        return levels,names
+
     def _steps(self, db, family):
+        if family.endswith(RELATED):
+            return [told for s in self._steps(db,family[:-len(RELATED)]) if (told := related(s))]
         return [Step(json.loads(s),json.loads(r),tuple(json.loads(p)),a,e,
-                     None if ok is None else bool(ok),bool(adv),bool(done),c)
-                for s,r,p,a,e,ok,adv,done,c in db.execute("""SELECT signals,refs,prefix,action,episode,
-                    local,advanced,progress,cost FROM m13_step
+                     None if ok is None else bool(ok),bool(adv),bool(done),c,json.loads(change or "{}"))
+                for s,r,p,a,e,ok,adv,done,c,change in db.execute("""SELECT signals,refs,prefix,action,episode,
+                    local,advanced,progress,cost,change FROM m13_step
                     WHERE ctx=? AND family=? AND episode IS NOT NULL ORDER BY episode""",
                     (self.engine.ctx,family))]
 
@@ -356,7 +434,9 @@ class Integration:
     def _within(here, seen, book, meter):
         """Was every present value seen in that evidence? A new reference is asked by its traits."""
         meter.take(1+len(here))
-        new = [name for name,value in here.items() if (name,value) not in seen]
+        # A relation formed after that evidence could not have been noticed in it.
+        new = [name for name,value in here.items() if (name,value) not in seen
+               and not name.startswith((f"r.{HELD}#",f"d.{HELD}."))]
         if any(not name.startswith("r.") for name in new):
             return False
         for name in new:
@@ -475,6 +555,56 @@ class Integration:
             out["complete"] = False
         return out
 
+    def _met(self, action, now, steps, book, meter):
+        """Was it ever right after such a transformation? Without live evidence nobody can tell."""
+        told = lambda change: Step({},change,())
+        seen = set()
+        for s in steps:
+            if s.action==action and s.last==now.last and s.local and s.change:
+                seen |= self._view(told(s.change),s.change,book,meter).items()
+                meter.take()
+        return not seen or self._within(told(now.change).here,seen,book,meter)
+
+    def _relate(self, action, now, steps, objects, book, meter):
+        """The question of `_judge`, told by roles and differences. It never restricts.
+
+        `steps` are already related. What no outcome has shown to depend on a transformation is
+        left to `_form`. Outside the frontier there is no reading: that is ignorance.
+        """
+        at = related(replace(now,action=action))
+        if at is None:
+            return None
+        item = self._judge(at.action,at,steps,objects,book,meter)
+        meter.take(len(steps))
+        rows = [s for s in steps if s.action==at.action and s.last==at.last and s.local is not None]
+        mine = [o for o in objects.get(at.action,()) if relational(o["conditions"]) and f"p.1={at.last}" in o["conditions"]]
+        matters = relational(item["conditions"])
+        found = item["object"] or item["contrast"]
+        side = not found or found["progress"]>=.5
+        near = [s for s in rows if not matters or s.local is side and self._holds(item["conditions"],s,book,meter)]
+        seen = {tuple(pair) for o in mine if o["id"]==item["object_id"] for pair in o["border"] or ()}
+        for s in near:
+            seen |= self._view(s,s.refs,book,meter).items()
+        shown = self._view(at,at.refs,book,meter)
+        residue = [[k,v] for k,v in shown.items() if (k,v) not in seen]
+        exact = [s for s in rows if s.here==at.here][-2:]
+        levels = lambda refs: {k:v for k,v in refs.items() if k!=HELD}
+        if matters and [s.local for s in exact]==[not side]*2:  # It is covered, and this very case denies it.
+            state,found = "exception",summary([(None,s.local,s.cost) for s in exact])
+        elif (matters and not item["own"]) or any(not k.startswith(f"d.{HELD}.") for k,_ in residue):
+            state = "unknown"
+        elif not matters:
+            state = "indifferent"
+        else:
+            state = "recognized" if any(levels(s.refs)==levels(at.refs) for s in near) else "approximate"
+        speaks = state in ("recognized","approximate","exception") and found and sure(found["progress"])
+        trusted = any(smooth(sum(ok for _,ok,_ in o["recent"]),len(o["recent"]))>=SURE for o in mine)
+        return dict(role=at.action,state=state,conditions=item["conditions"] if matters else None,
+                    object=item["object_id"],reading=found if speaks else None,residue=residue,
+                    # It is known to depend on something that this case does not settle.
+                    silent=state=="unknown" and trusted,complete=item["complete"],
+                    forms=bool(matters and item["contrast"] and item["contrast"]["progress"]>=.5))
+
     def _form(self, action, now, steps, meter):
         """The same question by roles, only from other names. A new role proposes nothing."""
         mine,past = roles(now.prefix,action)
@@ -534,7 +664,15 @@ class Integration:
         now,book = Step(signals,refs,prefix),Contents(db)
         steps,objects = self._steps(db,family),self._objects(db,family) if self.writes else {}
         judged,forms,routes,intention = {},{},[],None
-        incomplete,asked = [],False
+        incomplete,asked,names,relations,doubtful,known = [],False,{},{},[],False
+        try:
+            with ledger.part("difference",2) as meter:  # Perceived first, and kept whatever follows.
+                levels,names = self._perceive(db,task,now,book,meter)
+                work = Counter()
+                now = replace(now,change=self._refer(db,levels,work,Counter()))
+                meter.used += work["reference"]
+        except Exhausted:
+            incomplete.append("difference")
         try:
             with ledger.part("reading") as meter:
                 meter.take(len(steps)+sum(map(len,objects.values())))
@@ -542,15 +680,40 @@ class Integration:
                 with ledger.part("contrast",len(actions)-i+1) as meter:
                     judged[action] = self._judge(action,now,steps,objects,book,meter)
             settled = any(map(firm,judged.values()))  # Roles are foreign names: they would not count.
+            if now.change:
+                try:
+                    with ledger.part("relation",2) as meter:
+                        # A success after another transformation does not close the question.
+                        doubtful = [a for a in actions if firm(judged[a]) and not self._met(a,now,steps,book,meter)]
+                        known = any(firm(judged[a]) and a not in doubtful for a in actions)
+                        if not known:
+                            meter.take(len(steps))
+                            told = [x for s in steps if (x := related(s))]
+                            learned = self._objects(db,family+RELATED) if self.writes else {}
+                            meter.take(sum(map(len,learned.values())))
+                    for i,action in enumerate(() if known else actions):
+                        if not judged[action]["veto"]:
+                            asked = True
+                            with ledger.part("relation",len(actions)-i+1) as meter:
+                                relations[action] = self._relate(action,now,told,learned,book,meter)
+                except Exhausted:
+                    incomplete.append("relation")
+            told_by = {a:x for a,x in relations.items() if x}
             for i,action in enumerate(actions):
-                item = judged[action]
-                if prefix and not settled and not item["veto"] and not (item["contrast"] and sure(item["contrast"]["progress"])):
+                item,other = judged[action],told_by.get(action)
+                if other and (other["reading"] or other["silent"]):
+                    forms[action] = other["reading"]
+                elif prefix and not settled and not item["veto"] and not (item["contrast"] and sure(item["contrast"]["progress"])):
                     asked = True
                     with ledger.part("procedure",len(actions)-i+1) as meter:
                         try:
                             forms[action] = self._form(action,now,steps,meter)
                         except Exhausted:
                             incomplete.append(f"procedure:{action}")
+            strange = {a for a,x in told_by.items() if x["state"]=="unknown"}
+            if any(forms.get(a) and forms[a]["progress"]>=SURE for a in told_by if a not in strange):
+                for action in strange:  # What answers within its frontier needs no conjecture beyond another.
+                    forms[action] = None
         except Exhausted:
             incomplete.append("reading")
         judged = {a:judged.get(a) or unread(False) for a in actions}
@@ -603,6 +766,8 @@ class Integration:
                     found["procedure"] = forms[a]
                 if route:
                     found[route[0]] = travelled(route[1])
+            if a in doubtful and (known or any(x and x["reading"] for x in relations.values())):
+                foreign[a] |= {"stable","contrast","prefix"}  # Its own, but from another transformation.
         # Foreign evidence guides while nothing of one's own is sure. Then it is only reported.
         settled = any(r["progress"]>=SURE for a in actions if not judged[a]["veto"]
                       for source,r in readings[a].items() if source not in foreign[a])
@@ -632,10 +797,17 @@ class Integration:
                                       own=judged[a]["own"],ambiguous=judged[a]["ambiguous"],
                                       retained=judged[a]["retained_id"],foreign=foreign[a])
                                for a in actions},
-                     settled=settled,competition=competition,intention=intention,incomplete=incomplete,audit_work=0)
+                     settled=settled,competition=competition,intention=intention,incomplete=incomplete,audit_work=0,
+                     differences=dict(levels={k:[m for m,there in book.open(ref,Meter(WORK)).items() if there]
+                                              for k,ref in now.change.items() if k!=HELD},
+                                      names=names,refs=now.change,
+                                      held=[int(i) for i in (book.open(now.change[HELD],Meter(WORK)) if HELD in now.change else ())]),
+                     relations={a:relations.get(a) for a in actions},doubtful=doubtful)
         item = judged[action]
         shaped = item["contrast"] and item["contrast"]["progress"]>=.5
-        return action,trace,joint,(ledger,totals,item["conditions"] if shaped else None)
+        relation = relations.get(action)
+        return action,trace,joint,(ledger,totals,item["conditions"] if shaped else None,
+                                   relation["conditions"] if relation and relation["forms"] else None)
 
     def _contradicted(self, plan, now, placed, judged, steps, book, meter, incomplete):
         """Each link of a route must survive the same restriction, in its own state."""
@@ -697,14 +869,15 @@ class Integration:
 
     def record(self, db, ref, family, joint, signals, rest):
         """Keep the open step. Its credit waits for `Regulation.learn`."""
-        ledger,totals,conditions = rest
+        ledger,totals,conditions,relation = rest
         ctx = self.engine.ctx
         ledger.parts["writing"] += 1
         joint["work"] = dict(ledger.parts,total=sum(ledger.parts.values()))
-        db.execute("""INSERT INTO m13_step(choice,ctx,family,task,signals,refs,prefix,action,conditions,trace)
-            VALUES(?,?,?,?,?,?,?,?,?,?)""",(ref,ctx,family,joint["task"],_dump(signals),_dump(joint["refs"]),
-                                            json.dumps(joint["prefix"]),joint["action"],
-                                            _dump(conditions) if conditions else None,_dump(joint)))
+        db.execute("""INSERT INTO m13_step(choice,ctx,family,task,signals,refs,prefix,action,conditions,trace,
+            change,relation) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (ref,ctx,family,joint["task"],_dump(signals),_dump(joint["refs"]),json.dumps(joint["prefix"]),joint["action"],
+             _dump(conditions) if conditions else None,_dump(joint),_dump(joint["differences"]["refs"]),
+             _dump(relation) if relation else None))
         db.execute("""DELETE FROM m13_step WHERE ctx=? AND episode IS NULL AND choice NOT IN
             (SELECT id FROM m10_choice WHERE ctx=?)""",(ctx,ctx))
         db.execute("""UPDATE m13_step SET trace=NULL WHERE ctx=? AND trace IS NOT NULL AND choice NOT IN
@@ -716,11 +889,11 @@ class Integration:
     def learn(self, db, ref, episode, progress, cost, changed, local):
         """Close the step with what was observed. Returns the work, or None if it is not one."""
         ctx = self.engine.ctx
-        row = db.execute("""SELECT family,task,signals,refs,prefix,action,conditions FROM m13_step
+        row = db.execute("""SELECT family,task,signals,refs,prefix,action,conditions,change,relation FROM m13_step
             WHERE choice=? AND ctx=? AND episode IS NULL""",(ref,ctx)).fetchone()
         if not row:
             return None
-        family,task,signals,refs,prefix,action,conditions = row
+        family,task,signals,refs,prefix,action,conditions,change,relation = row
         advanced = progress or changed or local is True
         db.execute("UPDATE m13_step SET episode=?,local=?,advanced=?,progress=?,cost=? WHERE choice=?",
                    (episode,local,advanced,progress,cost,ref))
@@ -730,11 +903,18 @@ class Integration:
             ledger.parts["writing"] += db.execute("""UPDATE m13_task SET ops=json_insert(ops,'$[#]',?)
                 WHERE id=? AND status='open'""",(action,task)).rowcount
         step = Step(json.loads(signals),json.loads(refs),tuple(json.loads(prefix)),action,episode,local,
-                    advanced,progress,cost)
+                    advanced,progress,cost,json.loads(change or "{}"))
         if self.writes and local is not None:
             try:
                 with ledger.part("objects") as meter:
                     ledger.parts["writing"] += self._shape(db,family,step,json.loads(conditions or "{}"),meter)
+                if step.change and (told := related(step)):  # The same revision, one level up.
+                    held = []
+                    with ledger.part("relations") as meter:
+                        ledger.parts["writing"] += self._shape(db,family+RELATED,told,json.loads(relation or "{}"),meter,held)
+                    if held:  # What was met here is something to notice in the next step.
+                        db.execute("UPDATE m13_step SET held=? WHERE choice=?",
+                                   (_dump({str(i):local for i in held[-TRAITS:]}),ref))
             except Exhausted:
                 totals["incomplete"] += 1
         plan = db.execute("SELECT plan,status FROM m12_trace WHERE choice=? AND ctx=?",(ref,ctx)).fetchone()
@@ -750,8 +930,9 @@ class Integration:
         # A content is kept while a step or an object names it, so its return is recognized.
         db.execute("""DELETE FROM m13_ref WHERE ctx=? AND id NOT IN (
             SELECT j.value FROM m13_step s,json_each(s.refs) j WHERE s.ctx=? UNION
+            SELECT j.value FROM m13_step s,json_each(s.change) j WHERE s.ctx=? UNION
             SELECT CAST(substr(j.key,instr(j.key,'#')+1) AS INTEGER) FROM m13_object o,json_each(o.conditions) j
-            WHERE o.ctx=? AND j.key LIKE 'r.%')""",(ctx,ctx,ctx))
+            WHERE o.ctx=? AND j.key LIKE 'r.%')""",(ctx,ctx,ctx,ctx))
         self._count(db,totals+Counter({f"work.{k}":v for k,v in ledger.parts.items()}))
         return sum(ledger.parts.values())
 
@@ -766,8 +947,11 @@ class Integration:
                 found[pair] = None
         return list(map(list,found))[-BORDER:]
 
-    def _shape(self, db, family, step, conditions, meter):
-        """Revise the objects this outcome belongs to, and form one if it confirmed its reading."""
+    def _shape(self, db, family, step, conditions, meter, held=None):
+        """Revise the objects this outcome belongs to, and form one if it confirmed its reading.
+
+        `held` receives those whose conditions this step meets.
+        """
         ctx,book,n = self.engine.ctx,Contents(db),0
         known = self._objects(db,family,step.action)[step.action]
         mine = [step.episode,step.local,step.cost]
@@ -781,6 +965,8 @@ class Integration:
 
         for o in known:
             if self._holds(o["conditions"],step,book,meter):
+                if held is not None:
+                    held.append(o["id"])
                 border,recent = o["border"],[*o["recent"],mine]
                 if border is None:  # Stored before frontiers: rebuilt from what can still be read.
                     seen = covered(o["conditions"])
@@ -802,12 +988,16 @@ class Integration:
         border = self._enclose([],good,book,meter)
         side = set(map(tuple,border))
         claimed = [s for s in seen if len(conditions)==1 or s.local or self._within(s.here,side,book,meter)]
-        db.execute("""INSERT INTO m13_object(ctx,family,action,conditions,hits,misses,recent,used,border)
+        new = db.execute("""INSERT INTO m13_object(ctx,family,action,conditions,hits,misses,recent,used,border)
             VALUES(?,?,?,?,?,?,?,?,?)""",(ctx,family,step.action,_dump(conditions),len(good),len(seen)-len(good),
                                           json.dumps([[s.episode,s.local,s.cost] for s in claimed[-tr.CAPACITY:]]),
-                                          step.episode,json.dumps(border,ensure_ascii=False)))
+                                          step.episode,json.dumps(border,ensure_ascii=False))).lastrowid
+        if held is not None:
+            held.append(new)
+        base = family.removesuffix(RELATED)  # Both levels share one limit.
         db.execute("""DELETE FROM m13_object WHERE id IN (SELECT id FROM m13_object
-            WHERE ctx=? AND family=? ORDER BY used DESC,id DESC LIMIT -1 OFFSET ?)""",(ctx,family,MEMORY))
+            WHERE ctx=? AND family IN (?,?) ORDER BY used DESC,id DESC LIMIT -1 OFFSET ?)""",
+            (ctx,base,base+RELATED,MEMORY))
         return n+1
 
     def inspect(self):
@@ -815,10 +1005,11 @@ class Integration:
         size = lambda table,*fields: db.execute("SELECT count(*),COALESCE(sum("+"+".join(
             f"length(CAST(COALESCE({f},'') AS BLOB))" for f in fields)+f"),0) FROM {table} WHERE ctx=?",(ctx,)).fetchone()
         tables = dict(m13_task=("ops",),m13_ref=("region","content"),m13_object=("conditions","recent","border"),
-                      m13_step=("signals","refs","prefix","conditions","trace"))
-        objects = [o for group in self._objects(db,FAMILY).values() for o in group]
+                      m13_step=("signals","refs","prefix","conditions","trace","change","relation","held"))
+        listed = lambda family: sorted((o for group in self._objects(db,family).values() for o in group),
+                                       key=lambda o: o["id"])
         return dict(
-            tasks=self.tasks(),objects=sorted(objects,key=lambda o: o["id"]),
+            tasks=self.tasks(),objects=listed(FAMILY),relations=listed(FAMILY+RELATED),
             references=[dict(id=i,region=region,content=json.loads(content)) for i,region,content in
                         db.execute("SELECT id,region,content FROM m13_ref WHERE ctx=? ORDER BY id",(ctx,))],
             steps=[dict(choice=i,task=t,action=a,prefix=json.loads(p),local=None if ok is None else bool(ok),

@@ -7,3 +7,5 @@
 - Inicio desde la restauración. Claude audita por separado la representación temporal y la posibilidad de medir equivalencia sin revelar la respuesta. Solo dos motores, semillas 220–227 cerradas.
 
 - Desde f5c53cc, [auditoría previa](experiments/differentiation/AUDIT.md). Se conservan estados consecutivos pero faltaba comparar sus cambios. La representación temporal sin nombres será programada. Se evaluará si el contraste adquiere su significado y si los objetos resultantes vuelven a intervenir.
+
+- 4a18139 documentó la auditoría. [Implementación de Claude](experiments/differentiation/IMPLEMENTATION.md) con 20 pruebas dirigidas nuevas, 464 unitarias correctas. Se guarda el cambio antes de su resultado y se reutiliza la representación de pasos por papeles. Persisten límites de dirección, multiplicidad y valores constantes.

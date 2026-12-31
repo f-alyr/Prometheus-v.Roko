@@ -1,6 +1,6 @@
 # Diferenciación relacional · auditoría y contrato
 
-Base `212aeff`. Escrita antes de implementar, leyendo código e informes, sin ejecutar vidas ni reservas. Lo que finalmente se hizo, y lo que cambió respecto a esta propuesta, está en [IMPLEMENTATION.md](IMPLEMENTATION.md).
+Base `212aeff`. Escrita antes de implementar, leyendo código e informes, sin ejecutar vidas ni reservas. Lo que se hizo está en [IMPLEMENTATION.md](IMPLEMENTATION.md). El contrato se corrigió después de implementar, y allí se enumeran los cambios.
 
 **Conclusión.** El motor discrimina estados, pero no percibe lo que cambia entre ellos. Los estados sucesivos de una tarea ya están en `m13_step` y nadie los compara. Basta una operación nueva, **comparar**, aplicable a sus propios resultados. Todo lo demás (contraste, apertura, frontera, objetos, refutación) ya existe y puede trabajar sobre esas comparaciones.
 
@@ -36,7 +36,7 @@ El piloto no debería contar como fallo del motor lo que aquí es indistinguible
 
 1. **Un rasgo fijo con nombre nuevo no se distingue de otro rasgo fijo.** Solo informa lo que cambia.
 2. **Se pierde el sentido del cambio.** Encender y apagar son el mismo `!`. Si los nombres son arbitrarios, «abierto» y «no cerrado» también lo son.
-3. **Aparecer, desaparecer y cambiar de valor son el mismo `!`.**
+3. **Aparecer y desaparecer se distinguen de cambiar de valor, pero no entre sí.** Si un rasgo no está en todos los estados comparados, solo se sigue si se mostraba (`?!`), no su valor.
 4. **Se leen existencias, no cantidades.** Uno o tres rasgos con igual recorrido dan la misma lectura. Un ruido con el mismo recorrido que la señal la tapa.
 5. **Una acción no ejecutada aún en la tarea no tiene papel.** Con nombres nuevos, nada permite elegir entre dos acciones inéditas.
 6. **No se usa qué rasgo concreto cambió**, ni siquiera con nombres estables. Queda en la traza.
@@ -72,8 +72,9 @@ En `choice["integration"]`:
 | Campo | Contenido |
 |---|---|
 | `differences.levels` | Recorridos presentes por profundidad: `{"1":["!","="],"2":["!!","=="]}`. Vacío en el primer paso |
+| | Con `?` delante, el recorrido es el de mostrarse o no: `"?!"` |
 | `differences.names` | Residuo con nombre: recorrido de cada rasgo (`s.x`, `d.region.x`) a la mayor profundidad |
-| `differences.refs` | Referencia de cada nivel. Igual número significa igual lectura, con cualquier nombre. La clave `""` son las relaciones cumplidas en el paso anterior |
+| `differences.refs` | Referencia de cada nivel. Igual número significa igual lectura, con cualquier nombre, mientras algo guardado la nombre. Si caduca, vuelve con otro número. La clave `""` son las relaciones cumplidas en el paso anterior |
 | `differences.held` | Identificadores de esas relaciones |
 | `relations[acción]` | `null` si no se preguntó o la acción no tiene papel. Si no, los campos siguientes |
 | `.role` | Papel de la acción, por orden de aparición |
@@ -81,7 +82,10 @@ En `choice["integration"]`:
 | `.conditions` | Condiciones de la relación leída, sin nombres del dominio |
 | `.object` | Relación estabilizada que habló, o `null` si salió del contraste |
 | `.reading` | `progress`, `rate`, `cost` y `support` ofrecidos a la elección, o `null` |
-| `.residue` | Partes de este caso que la evidencia de ese papel no contiene |
+| `.residue` | Partes de este caso que la evidencia leída no contiene, como pares `[nombre, valor]` |
+| `.silent` | `true` si hay una relación fiable para ese papel y este caso queda fuera: tampoco habla `_form` |
+| `.complete` | `false` si se agotó su parte del presupuesto |
+| `.forms` | `true` si un acierto puede estabilizar estas condiciones |
 | `doubtful` | Acciones con respaldo propio seguro, pero nunca acertadas bajo esta transformación |
 
 | `state` | Significa |
@@ -89,16 +93,16 @@ En `choice["integration"]`:
 | `recognized` | Esta misma transformación ya tuvo ese resultado |
 | `approximate` | El conjunto es nuevo o ya no es comprobable. Sus partes son conocidas |
 | `unknown` | Hay partes nunca vistas, o no hay evidencia. Es ignorancia, no fracaso |
-| `exception` | Una relación lo cubre, pero este mismo caso falló las dos últimas veces |
+| `exception` | Una relación lo cubre, pero este mismo caso la contradijo las dos últimas veces. Vale en ambos sentidos |
 | `indifferent` | Todo es conocido y ninguna transformación ha importado hasta ahora |
 
-En `inspect()["integration"]["relations"]` están las relaciones estabilizadas: `id`, `action` (papel), `conditions`, `hits`, `misses`, `recent`, `border` y `used`. Una condición `d..N` nombra la relación `N`: es una relación de relaciones.
+En `inspect()["integration"]["relations"]` están las relaciones estabilizadas: `id`, `action` (papel), `conditions`, `hits`, `misses`, `recent`, `border` y `used`. Una condición `d..N` nombra la relación `N`, y `r.#M` el conjunto de relaciones cumplidas en el paso anterior (contenido de `M` en `references`): son relaciones de relaciones.
 
 La lectura entra en la elección con la fuente `procedure`. Las ocho capacidades y su cobertura no cambian de nombre.
 
 ## Presupuestos
 
-Sin cambios en `WORK`, `MEMORY`, `CAPACITY`, `CHAIN`, `OPEN`, `SURE` ni `AGAINST`. Comparar y relacionar se cobra del mismo límite por decisión, como `work.difference` y `work.relation`. Las relaciones comparten con los objetos el tope de 64 filas.
+Sin cambios en `WORK`, `MEMORY`, `CAPACITY`, `CHAIN`, `OPEN`, `SURE` ni `AGAINST`. Comparar y relacionar se cobra del mismo límite por decisión, como `work.difference` y `work.relation`. Revisar relaciones al aprender se cobra como `relations`. Las relaciones comparten con los objetos el tope de 64 filas.
 
 ## Riesgos
 

@@ -2,7 +2,7 @@
 
 Base verificada [f020ff6](https://github.com/f-alyr/Prometheus-v.Roko/blob/f020ff6/PROGRESO_EXPERIMENTAL.md). Congelación 503ef66, resultados 6161a65 en 1248 mundos y 489 pruebas registradas y recogidas localmente. PLR en vigilia. Main 4c813a2. Sin fusiones.
 
-**Estado y continuación** — B medida. En reproducción independiente y validación de regresiones.
+**Estado y continuación** — B cerrada. C evaluará influencia temporal con contraste fijo y ocho expansiones.
 
 ## Bitácora
 
@@ -14,3 +14,4 @@ Base verificada [f020ff6](https://github.com/f-alyr/Prometheus-v.Roko/blob/f020f
 - d8d1648 cerró A. [Propuesta B](experiments/reconstruction/crystallization/PROTOCOL.md). Claude propone probar omisiones sobre metas vividas y validar síntesis inéditas por separado. Borrado solo en copias temporales, conteo del archivo tras VACUUM y contenido lógico. Comparar frecuencia, azar y cuota por recorrido.
 - a516270 publicó el borrador. [Depuración B](experiments/reconstruction/crystallization/PRELIMINARY.md) solo 106. Se ajustaron mundo y cuota B7 antes de congelar. Revisada la destrucción de copias completas antes de consultar memorias reducidas en otro proceso. 17 pruebas nuevas. Mantener umbral de amortización a 1000 consultas y reportar zlib junto a SQLite. Sin cambios de márgenes.
 - 52fd028 congeló B. [Datos B](experiments/reconstruction/crystallization/results.json) en 120 mundos. B5 resuelve 100 % con 16 expansiones y conserva 18,9 % de bytes de archivo (47,4 % con zlib). B6 29,4 %. No eliminó relaciones distintas. No se amortiza a 1000 consultas. Pendiente verificar flexibilidad con presupuesto escaso en C.
+- 9f3914c publicó B. [Informe B](experiments/reconstruction/crystallization/README.md). Coincidencia en 37,89 s, 522 pruebas aprobadas. Anclas parcialmente respaldadas. A ocho expansiones B5 56,5 % frente a B1 48 %. Umbral de amortización incumplido, equilibrio estimado en 1069 consultas.

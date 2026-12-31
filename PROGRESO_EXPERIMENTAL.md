@@ -11,3 +11,5 @@
 - Tras el diseño a9ed980, 62 pruebas y ensayo 139. [Protocolo final congelado](experiments/learning_dynamics/PROTOCOL.md) antes de abrir 240–247. Cambios de desarrollo registrados, incluido el control de evidencia caducada. Siete figuras previstas. Motores sin cambios.
 
 - b2b9931 fijó el protocolo. [Datos de 272 ejecuciones](experiments/learning_dynamics/results.json) y [curvas](experiments/learning_dynamics/curves) reproducidas desde los datos. L17 y L18 conformes. La generalización mejora con exposición diversa pero fallan los contracasos. En curso réplica completa e informe.
+
+- 037f028 publicó observaciones y curvas. [Informe de Claude revisado por Codex](experiments/learning_dynamics/README.md). Se recalcularon las 18 pruebas de criterio, regímenes, transiciones y resúmenes desde las 272 corridas. Coincidencia completa. Pendiente la repetición con motores.

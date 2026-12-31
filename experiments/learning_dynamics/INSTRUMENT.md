@@ -1,6 +1,6 @@
 # Dinámica del aprendizaje · instrumento y datos
 
-**Estado: instrumento listo, reservas 240–247 sin abrir.** Aquí no hay resultados. El diseño, los criterios y los límites están en [PROTOCOL.md](PROTOCOL.md).
+Las reservas 240–247 se ejecutaron después del cierre. Consulta el [informe](README.md) y las [curvas](curves). El diseño, los criterios y los límites están en [PROTOCOL.md](PROTOCOL.md).
 
 ## Comandos
 
@@ -9,7 +9,7 @@ Desde la raíz del repositorio, con historial completo de git:
 ```
 py -3.12 -m pytest -q experiments/learning_dynamics                 # instrumento
 py -3.12 experiments/learning_dynamics/pilot.py --ensayo            # semilla 139, imprime y no guarda nada
-py -3.12 experiments/learning_dynamics/pilot.py --reservas          # CERRADO: exige orden expresa del usuario. Crea results.json
+py -3.12 experiments/learning_dynamics/pilot.py --reservas          # solo desde el cierre b2b9931 si no existe results.json
 py -3.12 experiments/learning_dynamics/pilot.py --reservas --check  # réplica: «Idéntico» o «DIFERENTE», sin escribir
 ```
 

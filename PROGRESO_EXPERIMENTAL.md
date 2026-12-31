@@ -9,3 +9,5 @@
 - ce2baee inició la rama. [Diseño preliminar de Claude](experiments/learning_dynamics/PROTOCOL.md) con sondas fijas y contrastes pareados de información, dosis, orden y retorno. El criterio de transición contempla falsas alarmas. Instrumentación y verificación en curso.
 
 - Tras el diseño a9ed980, 62 pruebas y ensayo 139. [Protocolo final congelado](experiments/learning_dynamics/PROTOCOL.md) antes de abrir 240–247. Cambios de desarrollo registrados, incluido el control de evidencia caducada. Siete figuras previstas. Motores sin cambios.
+
+- b2b9931 fijó el protocolo. [Datos de 272 ejecuciones](experiments/learning_dynamics/results.json) y [curvas](experiments/learning_dynamics/curves) reproducidas desde los datos. L17 y L18 conformes. La generalización mejora con exposición diversa pero fallan los contracasos. En curso réplica completa e informe.

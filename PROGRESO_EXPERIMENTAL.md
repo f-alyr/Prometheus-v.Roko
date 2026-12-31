@@ -2,7 +2,7 @@
 
 **Alcance** Restauración conjunta mediante los recursos existentes. Se conservan los presupuestos, umbrales y límites de memoria. Sin ablaciones ni fusiones.
 
-**Estado** Protocolo congelado. Evaluación pareada de las reservas 180–187.
+**Estado** Resultados preliminares registrados. Réplica independiente en curso.
 
 ## Referencias verificadas
 
@@ -15,3 +15,4 @@
 - Desde f32ffe4, [auditoría de Claude](experiments/restoration/AUDIT.md) y [protocolo preliminar](experiments/restoration/PROTOCOL.md). Pérdidas parciales en la integración, entre ellas respaldo dependiente de episodios y desempate arbitrario. Pendiente verificar si corregirlas mejora la conducta.
 - c33abe5 publicó el diseño. Claude implementó motor, piloto y pruebas del instrumento antes de agotar su cuota. Codex resolvió tres regresiones en la delimitación de objetos y verificó retención revisable y empates. 499 pruebas pasan. Ensayo 109 sin infracciones de integridad ni alcance.
 - 957763e contiene ambos componentes. [Implementación final](experiments/restoration/IMPLEMENTATION.md) y huella en el protocolo. Sin ajustes posteriores. Pendientes resultados y réplica.
+- 3309701 congeló la comparación. [Datos de las 16 vidas](experiments/restoration/results.json). Retención y variaciones mejoran, vetos erróneos de 18 a 1 llegadas. Excepciones y coste específico de rutas no satisfacen sus márgenes.

@@ -2,7 +2,7 @@
 
 Base verificada [f020ff6](https://github.com/f-alyr/Prometheus-v.Roko/blob/f020ff6/PROGRESO_EXPERIMENTAL.md). Congelación 503ef66, resultados 6161a65 en 1248 mundos y 489 pruebas registradas y recogidas localmente. PLR en vigilia. Main 4c813a2. Sin fusiones.
 
-**Estado y continuación** — C medida. Repetición independiente en curso. Falta cierre comparativo.
+**Estado y continuación** — Cerrado. Tres reproducciones coincidentes. Sin integración ni fusiones.
 
 ## Bitácora
 
@@ -18,3 +18,4 @@ Base verificada [f020ff6](https://github.com/f-alyr/Prometheus-v.Roko/blob/f020f
 - 4f916fc cerró B. [Diseño C](experiments/reconstruction/selective_ignorance/PROTOCOL.md). Claude propone igualar temporalmente prioridades en cada nodo sin alterar el archivo. La preferencia por rutas cortas puede provenir del desempate. Este control no prueba selección autónoma. Gemelos con y sin dominio previo.
 - da92e21 publicó el borrador. [Ensayo C](experiments/reconstruction/selective_ignorance/PRELIMINARY.md) en 107. Tras depurar se exige transferencia positiva no vacía. Se mantiene C5, la anchura queda como diagnóstico. 14 pruebas nuevas. Riesgo detectado en frontera ampliada, la memoria reducida puede perder evidencia de veto junto con la relación. Impide recomendar integración sin garantías adicionales.
 - 9bca2df congeló C. [Datos C](experiments/reconstruction/selective_ignorance/results.json). C4 gana 10,5 puntos de flexibilidad frente a C1. C5 añade 1,6 y pierde 16,9 de conservación frente a C1. Los archivos reducidos pierden entre 95,83 % y 100 % de evidencias de veto según corpus. Bloquea integración. Sin rutas prohibidas aceptadas en estas pruebas.
+- e027af2 publicó C. Reproducción en 151,37 s y 536 pruebas aprobadas. [Informe final, diez respuestas y comandos](experiments/reconstruction/README.md). Protocolos y pilotos sin cambios desde cada congelación. Ignorancia selectiva no respaldada con esta regla. Próxima pregunta abierta, si se retiene evidencia negativa cuando reaparece una relación. Reproducir cada piloto con --reservas --check desde la raíz antes de cualquier nueva iteración independiente.

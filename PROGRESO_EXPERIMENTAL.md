@@ -2,7 +2,7 @@
 
 **Alcance** Restauración conjunta mediante los recursos existentes. Se conservan los presupuestos, umbrales y límites de memoria. Sin ablaciones ni fusiones.
 
-**Estado** Auditoría e instrumentación en curso. Solo desarrollo 109. Reservas 180–187 cerradas.
+**Estado** Implementación conjunta y preparación del instrumento. Reservas cerradas.
 
 ## Referencias verificadas
 
@@ -12,3 +12,4 @@
 ## Historial
 
 - Investigación y correcciones encargadas a Claude. Evaluación separada del desarrollo, con dos motores integrados y las mismas experiencias. Codex revisa la compatibilidad, congela y verifica.
+- Desde f32ffe4, [auditoría de Claude](experiments/restoration/AUDIT.md) y [protocolo preliminar](experiments/restoration/PROTOCOL.md). Pérdidas parciales en la integración, entre ellas respaldo dependiente de episodios y desempate arbitrario. Pendiente verificar si corregirlas mejora la conducta.

@@ -1,6 +1,6 @@
 # Integración cognitiva
 
-**Estado.** Implementada, con pruebas unitarias. Capa opcional, apagada por defecto. Su rendimiento está sin evaluar. Antecedentes en la [auditoría](AUDITORIA_INTEGRACION.md) y el [plan](PLAN_INTEGRACION.md).
+**Estado.** Implementada, con pruebas unitarias. Capa opcional, apagada por defecto. [Evaluación conjunta reproducida](experiments/integration/README.md). Antecedentes en la [auditoría](AUDITORIA_INTEGRACION.md) y el [plan](PLAN_INTEGRACION.md).
 
 ## 1. Contrato de uso
 
@@ -96,7 +96,7 @@ Un objeto cuya procedencia ha caducado deja de usarse. Con `write_enabled=False`
 
 ## 4. Comprobaciones
 
-- **Pruebas dirigidas.** 145 correctas, 48 de ellas en [tests/test_integration.py](tests/test_integration.py). La suite completa no se ejecutó en esta etapa.
+- **Pruebas dirigidas.** 145 correctas, 48 de ellas en [tests/test_integration.py](tests/test_integration.py). Tras corregir la atribución en búsquedas sin respuesta pasaron los 50 casos dirigidos y la suite completa de 477 pruebas.
 - **Opción apagada.** En 12 secuencias aleatorias de regulación y 24 de diálogo, las elecciones, las respuestas y el volcado de SQLite coincidieron con `4c813a2`.
 - **Incidencia en la elección siguiente.** Las pruebas comparan la misma situación con y sin meta vigente, reflexión, experiencia de roles o apertura de regiones. En los cuatro casos cambia la acción.
 - **Coste en datos sintéticos.** No es una evaluación de rendimiento:

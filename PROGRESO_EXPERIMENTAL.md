@@ -2,7 +2,7 @@
 
 **Alcance** Implementación autorizada tras revisión de c66fd80 y evaluación conjunta en esta rama. Se conserva el núcleo con sus dinámicas actuales. Se excluyen latencia reversible experimental, cristalización reconstructiva, ignorancia selectiva y nuevos mecanismos de descanso.
 
-**Estado** Datos reservados disponibles. En reproducción independiente. Sin cambios tras congelación.
+**Estado** Concluida la integración experimental y la comparación reproducible. Pendiente revisión del autor. Sin fusión.
 
 ## Referencias verificadas
 
@@ -23,3 +23,4 @@
 - d39e3c5 fijó el motor. [Preliminar](experiments/integration/PRELIMINARY.md) en 108. 24 frente a 60 tareas completas sobre 80, con retención final nula en ambos. Codex confirmó la huella y repitió 108. Pasaron 477 pruebas de esta rama, que parte de main y no arrastra las suites experimentales anteriores. La representación del detalle difiere entre motores. Sin evidencia reservada aún.
 - 2531b77 fijó el instrumento. [Protocolo congelado](experiments/integration/PROTOCOL.md). Se conservan los márgenes publicados. Informar frecuencias y también las exigencias originales del plan sobre coste, ganancia y excepción. Ejecutar py -3.12 experiments/integration/pilot.py --reservas y repetir con --reservas --check.
 - 6c61546 congeló el protocolo. [Resultados por vida y tarea](experiments/integration/results.json). Las huellas coinciden. Medición inicial de Claude, 241/640 tareas frente a 470/640, mejora en 8/8 parejas. Coste lógico por tarea resuelta relativo 0,507 y 132 continuaciones de meta con peso. La memoria física crece. Pendientes contraste por fase y reproducción.
+- ee69025 publicó las vidas. [Informe comparativo](experiments/integration/README.md) y [uso](INTEGRACION.md). Codex reprodujo con py -3.12 experiments/integration/pilot.py --reservas --check y verificó las huellas y recuentos de 1280 tareas autónomas. 477 pruebas aprobadas. Coste por solución −49,3 %, trabajo total +1,8 %, bytes +49,6 %. Aportes de las ocho capacidades en 8/8 vidas. Pendientes retención final (4/48), excepción al primer intento (2/52) y mayor coste en rutas. Sin atribución causal individual ni cambios al modelo después de congelar.

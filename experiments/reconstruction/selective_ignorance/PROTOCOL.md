@@ -1,6 +1,6 @@
 # Protocolo C · Ignorancia selectiva
 
-**Borrador, sin congelar.** Reservas **150–157** sin ejecutar. Depuración solo con **107**. Piezas y riesgos en [AUDIT.md](AUDIT.md).
+**Congelado por Codex antes de abrir las reservas.** Reservas **150–157** sin ejecutar. Depuración solo con **107**. Piezas y riesgos en [AUDIT.md](AUDIT.md).
 
 ## 1. Pregunta
 
@@ -26,6 +26,7 @@ Son dos cosas y se miden por separado:
 | **C5** | **Cristal con influencia liberada** | **El mismo archivo que C4** | Todas las alternativas de un nodo valen igual |
 | C6 | Azar | El mismo archivo que C4 | Azar, media de 8 sorteos |
 | `C1s`, `C6c` | Diagnósticos | C1 | Liberada y azar |
+| `C5a`, `C1a` | Diagnósticos | C4 y C1 | Otra forma de neutralidad: recorrido en anchura |
 
 Vetos, contraste, frontera y presupuesto son iguales en C4, C5 y C6. La liberación dura una pregunta, se aplica a **todas** y es un control programado. No demuestra que el motor sepa cuándo soltar.
 
@@ -74,6 +75,7 @@ Límite principal de **8 expansiones**, donde manda el orden. Con 16, diagnósti
 - **Dependencia histórica:** rutas válidas contenidas enteras en una experiencia vivida.
 - **Diversidad:** rutas válidas distintas por memoria.
 - **Dependencia del azar:** C4, C5 y C1 frente al azar sobre su misma memoria.
+- **Pérdida al cristalizar:** relaciones y vetos que el cristal ya no contiene, y ensayos que la memoria completa no supera. Diagnóstico del evaluador.
 - **Coste:** adquisición, identificación, escritura, aprendizaje del cambio, consulta, consulta por solución y acumulado con 1000 y 10 000 consultas. C5 se cobra como si leyera la historia, aunque no la use.
 
 Sintetizar cuenta como válido aunque no sea novedoso.
@@ -91,7 +93,7 @@ Diferencias emparejadas por semilla. «Supera» exige el margen medio y signo po
 | 4 | Conserva lo sabido | C5 conserva C1 con margen 0,05 |
 | 5 | Menos persistencia | La de C1 supera a la de C5 en 0,05 |
 | 6 | No es explorar al azar | C5 supera a C6 en 0,05 |
-| 7 | Transfiere | Positiva: C5 conserva C1 con margen 0,05. Negativa: la de C5 no excede la de C1 en más de 0,05 |
+| 7 | Transfiere | Positiva: C5 conserva C1 con margen 0,05 y aporta al menos 0,05. Negativa: la de C5 no excede la de C1 en más de 0,05 |
 | 8 | No acepta más errores | Falsas de C5 ≤ falsas de C1 + 0,02 |
 | 9 | Encuentra lo más corto | Economía de C5 supera a la de C1 en 0,05 |
 | 10 | Crecer no rigidiza | De `pequeno` a `grande_redundante`, C5 pierde al menos 0,05 menos que C1 |
@@ -107,7 +109,9 @@ Diferencias emparejadas por semilla. «Supera» exige el margen medio y signo po
 | 1 y 3 sin 2 | La flexibilidad viene de cristalizar. Soltar no aporta |
 | 2 sin 4 | Soltar cambia conocimiento por flexibilidad |
 | 2 sin 6 | Explorar distinto basta. No se atribuye a las anclas |
-| 5 en C4 igual que en C5 | La persistencia depende de lo almacenado, no del orden |
+| 5 en C4 igual que en C5 | En el cristal, soltar no reduce más la persistencia. `C1s` dice si soltar basta sin cristalizar |
+| 5 sin mejora en `obsoleta` y `parcial` | Yerra menos porque se abstiene, no porque se adapte |
+| `C5a` contradice a C5 | El resultado depende de la regla neutral elegida |
 | `C1s` iguala a C5 | Basta con soltar. No hace falta cristalizar |
 | 9 | Efecto en parte programado: el recorrido desempata por longitud |
 | 5 con `aislado` peor que C1 | Adaptarse antes cuesta fragilidad ante un fallo suelto |
@@ -126,6 +130,7 @@ py -3.12 experiments/reconstruction/selective_ignorance/pilot.py --reservas --ch
 
 ## 9. Límites
 
+- El cristal solo protege lo que la memoria completa reconstruye con 16 expansiones. Aquí la frontera es mayor que en B, y puede perder relaciones.
 - Soltar es una intervención del evaluador, no una decisión del motor.
 - Mundos pequeños y leyes deterministas. `aislado` es la única aproximación al ruido.
 - «Otro dominio» significa otro origen y otros ámbitos, con nodos compartidos. No exige traducir vocabularios.

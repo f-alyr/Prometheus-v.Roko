@@ -15,6 +15,7 @@ Completa la [auditoría general](../AUDIT.md) y la [de B](../crystallization/AUD
 - **[E]** `look` no recibe la meta. Lo más seguido se explora antes, sirva o no.
 - **[E]** Con recorrido por defecto (`grade=1`) solo cuenta `p`. `w` se neutraliza también, para que no quede una vía abierta.
 - **[I]** La inercia ante un cambio **no** está en el orden, sino en el contraste: muchos éxitos antiguos pesan frente a pocos fallos nuevos. Soltar el orden no debería corregirla. Cristalizar sí puede, porque quita repeticiones.
+- **[E, semilla 107]** Esa previsión falló en parte: con 8 expansiones, soltar en la memoria completa también reduce la persistencia, porque el hábito deja de proponerse el primero. Ver [PRELIMINARY](PRELIMINARY.md).
 
 Por eso hacen falta dos factores separados: **qué se conserva** y **si lo conservado ordena la búsqueda**.
 

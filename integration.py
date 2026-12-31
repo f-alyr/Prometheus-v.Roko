@@ -619,9 +619,6 @@ class Integration:
             WHERE choice=? AND ctx=? AND episode IS NULL""",(ref,ctx)).fetchone()
         if not row:
             return None
-        if local is None:
-            # A change without progress may be a step or a detour. It is left undetermined.
-            local = True if progress else None if changed else False
         family,task,signals,refs,prefix,action,conditions = row
         advanced = progress or changed or local is True
         db.execute("UPDATE m13_step SET episode=?,local=?,advanced=?,progress=?,cost=? WHERE choice=?",

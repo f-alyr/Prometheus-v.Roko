@@ -365,12 +365,12 @@ class Regulation:
         return self.last
 
     def learn(self, choice: dict, progress: bool, cost: int, *, successor=_UNOBSERVED,
-              local: bool | None = None):
+              local=_UNOBSERVED):
         """Record the observed outcome. A choice is credited once, and only in its context.
 
         `local` is the observed consequence of an integrated step, apart from its progress.
         """
-        if local is not None and type(local) is not bool:
+        if local is not _UNOBSERVED and local is not None and type(local) is not bool:
             raise ValueError("La consecuencia local debe ser booleana o desconocida")
         if successor is not _UNOBSERVED and successor is not None:
             _booleans(successor)
@@ -402,8 +402,10 @@ class Regulation:
             work = None
             if self.integration:
                 changed = successor is not _UNOBSERVED and successor is not None and successor!=choice["signals"]
-                work = self.integration.learn(db,choice["id"],episode,progress,cost,changed,local)
-            if local is not None and work is None:
+                # Explicit None means unknown, unlike an omitted local observation.
+                evidence = (True if progress else None if changed else False) if local is _UNOBSERVED else local
+                work = self.integration.learn(db,choice["id"],episode,progress,cost,changed,evidence)
+            if local is not _UNOBSERVED and work is None:
                 raise ValueError("Solo un paso integrado admite una consecuencia local")
             # Forget superseded repetitions first, so a frequent state cannot erase a rare one.
             db.execute("""DELETE FROM m10_episode WHERE id IN (SELECT id FROM (

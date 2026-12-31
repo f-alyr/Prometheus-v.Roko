@@ -24,10 +24,10 @@ def r():
         yield Regulation(m,integrated=True)
 
 
-def do(r, signals, action, progress, successor=OMITTED, local=None, cost=1, **options):
+def do(r, signals, action, progress, successor=OMITTED, local=OMITTED, cost=1, **options):
     """Live one step by making its action the only admissible one."""
     choice = r.choose("query",signals,(action,),**options)
-    r.learn(choice,progress,cost,local=local,**({} if successor is OMITTED else {"successor":successor}))
+    r.learn(choice,progress,cost,**({} if local is OMITTED else {"local":local}),**({} if successor is OMITTED else {"successor":successor}))
     return choice
 
 
@@ -498,7 +498,7 @@ def test_dialogue_uses_one_task_per_question_and_keeps_words_out(monkeypatch):
         monkeypatch.setattr(r,"_evoke",lambda *args: None)
         assert r.ask("¿palabra secreta?").state=="unknown"
         state = r.regulation.inspect()["integration"]
-        assert [(s["action"],s["local"]) for s in state["steps"]]==[("evoke",False),("explore",False)]
+        assert [(s["action"],s["local"]) for s in state["steps"]]==[("evoke",False),("explore",None)]
         assert state["steps"][1]["prefix"]==["evoke"]
         assert state["tasks"][0]["status"]=="closed" and state["tasks"][0]["outcome"] is False
         r.ask("¿palabra secreta?")
@@ -566,3 +566,15 @@ def test_dialogue_does_not_execute_a_vetoed_choice(monkeypatch,blocked):
         assert not r.regulation.pending()
         assert len(r.regulation.history())==blocked-1
         assert r.regulation.tasks()[0]["status"]=="closed"
+
+
+@pytest.mark.parametrize("misses",[5,7])
+def test_unanswered_questions_do_not_inhibit_search_for_a_known_fact(misses):
+    with AssociativeEngine() as engine:
+        for person,city in (("ana","quito"),("luis","lima"),("eva","roma")):
+            engine.teach(f"donde vive {person}",f"{person} vive en {city}")
+        r = Regulator(engine,reflective=True,integrated=True)
+        r.require_model()
+        for i in range(misses):
+            assert r.ask(f"¿dato ausente {i}?").state=="unknown"
+        assert r.ask("¿donde vive ana?").state in ("observed","memory")

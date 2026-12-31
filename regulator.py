@@ -233,7 +233,12 @@ class Regulator:
             else:
                 self.regulation.learn(orientation,recovered(answer),answer.cost+overhead)
         if progress is not None:
-            self.regulation.learn(choice,progress,cost,**({"successor":None} if orientation else {}))
+            feedback = {"successor":None} if orientation else {}
+            if joint and not progress and choice["action"]=="explore":
+                # Failure to find a fact is not a refutation of searching for a different
+                # fact. The activity signals deliberately omit the question itself.
+                feedback["local"] = None
+            self.regulation.learn(choice,progress,cost,**feedback)
         elif answer.trial and choice["action"]=="explore":
             self._trial = answer.trial,choice,cost
         if joint and not self._trial:  # A hypothesis keeps its task open until it is resolved.

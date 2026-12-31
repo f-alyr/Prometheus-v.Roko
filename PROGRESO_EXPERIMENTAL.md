@@ -2,7 +2,7 @@
 
 **Alcance** Implementación autorizada tras revisión de c66fd80 y evaluación conjunta en esta rama. Se conserva el núcleo con sus dinámicas actuales. Se excluyen latencia reversible experimental, cristalización reconstructiva, ignorancia selectiva y nuevos mecanismos de descanso.
 
-**Estado** Pruebas dirigidas aprobadas. Pendiente acoplar la evaluación y comprobar diálogo completo.
+**Estado** Motor y CLI listos para validación. Pendiente ensayo final del instrumento.
 
 ## Referencias verificadas
 
@@ -19,3 +19,4 @@
 - a8bddac registró el encargo. [Protocolo preliminar](experiments/integration/PROTOCOL.md). Dos procesos independientes por semilla, mundos emparejados, 106 tareas por vida incluidas demostraciones y cuatro sesiones de diálogo. Revisar igualdad de presupuestos, continuidad de metas y definiciones de uso efectivo antes de congelar.
 - c3e15f4 publicó el diseño preliminar. Claude conectó Regulation con el registro SQLite de pasos, contraste, roles, prefijación y continuación de metas verificadas. Se usa attend para distribuir atención y select para elegir. Codex sustituyó la instrumentación contrafactual propuesta por observación de la única decisión real. Compilación correcta. Las reservas siguen cerradas.
 - 255d7ef conectó la capa. Se corrigió la abstención en el primer paso y en la exploración posterior. No se ejecuta ni acredita una acción vetada. Pasaron 48 casos de tests/test_integration.py, incluidos reanudación de meta, refutación, fronteras y separación de resultados. Sin reservas.
+- cad40ad protegió la abstención. Claude detectó una regresión en diálogo. Explorar sin hallar respuesta no demuestra que explorar sea incorrecto para otra pregunta. Ahora local=None explícito conserva esa incertidumbre. [Contrato](INTEGRACION.md). Pasaron 50 pruebas dirigidas, con recuperación de un hecho tras 5 y 7 consultas fallidas.

@@ -1,6 +1,6 @@
 # Auditoría de integración cognitiva
 
-Lectura de código, informes y resultados guardados. No se ejecutó el motor ni ninguna prueba. El diseño se entrega por separado en PLAN_INTEGRACION.md.
+Lectura de código, informes y resultados guardados. No se ejecutó el motor ni ninguna prueba. Ver el [plan de integración](PLAN_INTEGRACION.md).
 
 **Conclusión.**
 
@@ -61,7 +61,7 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 - **Piloto.** `pertinent` (`invariance/pilot.py:169`) encadena hasta cuatro rasgos que **cambian** el resultado dentro del entorno que dejan los anteriores. Solo lee.
 - **Diferencia.** `predict` mide cuánto se repite un resultado. `pertinent` mide si un rasgo lo altera.
 - **Evidencia.** En el flujo `fuerza`, la precisión equilibrada explícita pasó de 61,2 % a 90,9 %. De seis criterios solo abrió el de pertinencia: **no** abrieron rasgos comunes, invariancia, transferencia estricta, adaptación ni coste.
-- **Límite.** Es voraz y va rasgo a rasgo. No detecta una condición que solo aparece al combinar dos señales (`reconstruction/sufficiency`, corpus `paridad_40`).
+- **Límite.** Es voraz y va rasgo a rasgo. Puede fallar si la condición solo aparece al combinar dos señales (`reconstruction/sufficiency`, corpus `paridad_40`).
 
 ### 4.2 Contraste e inhibición
 
@@ -75,9 +75,9 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 | `select` ([metacognition.py:90](metacognition.py#L90)) | Repetición sin progreso en el mismo estado exacto |
 | `_observed` y `trajectory.reflect` | Enlace contradicho, sin recurrencia o sin cambio |
 
-- **Piloto.** `contrast` (`invariance/pilot.py:146`) descarta un rasgo si su ganancia no supera `log(1+candidatos)`. `Motor.supported` (`plasticity/pilot.py:260`) pregunta si cada enlace de una ruta funcionó en el contexto actual.
+- **Piloto.** `contrast` calcula ganancias y `pertinent` (`invariance/pilot.py:169`) exige que la ganancia elegida supere `log(1+candidatos)` cuando la compuerta está activa. `Motor.supported` (`plasticity/pilot.py:260`) pregunta si cada enlace de una ruta funcionó en el contexto actual.
 - **Evidencia.** Con contraste, ninguna ruta falsa aceptada. Sin él, 14,8 %.
-- **Límite.** Una condición necesita unos cuatro éxitos y cuatro fallos para detectarse (`plasticity/AUDIT.md`, §4).
+- **Límite.** En ese piloto se estimaron unos cuatro éxitos y cuatro fallos para detectar una condición (`plasticity/AUDIT.md`, §4).
 - **Fuera de alcance.** `Mind.latent`, `Keep.out` y la rama de `Keep.answer` que reenciende lo inhibido son la latencia reversible excluida.
 
 ### 4.3 Abstracción referencial
@@ -132,7 +132,7 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 | `localized` | No | No | Sí | No |
 | `invariance` | No | No | Evidencia y árbitro. El contraste es propio | No |
 | `retention` | No | No | Evidencia. El contraste es propio | No |
-| `recurrence` | No | No | **No.** Solo para decidir su sueño experimental | No |
+| `recurrence` | No | No | **No.** En la variante con sueño, para decidirlo | No |
 | `consolidation` | No | No | No. Solo para decidir consolidaciones | No |
 | `plasticity` y las tres fases de `reconstruction` | No | No | No | No |
 
@@ -156,7 +156,7 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 
 | Pieza de piloto | Pieza estable | Relación |
 |---|---|---|
-| `describe` y `target` con roles | `abstraction.shape` | La numeración es la misma. Reutilizar `shape` |
+| `describe` y `target` con roles | `abstraction.shape` | Misma numeración por aparición. Adaptar la entrada a tuplas de un elemento y traducir el rol de salida |
 | `smooth(n,n)` | `trajectory.strength(n)` | Iguales con evidencia unánime |
 | `SURE` = 0,75 | `strength(2)` = 0,75; `NEUTRAL` = 0,725 | Valor compatible. `NEUTRAL` regula otra cosa: no unificar |
 | `Object` fiable | `m11_criterion` activo | Parecidos. El criterio cubre pares y desplaza una expectativa. El objeto propone una operación |
@@ -170,8 +170,8 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 1. **Estados exactos frente a rasgos pertinentes** (4.7). También afecta a la llegada a la meta: `_settle` compara por igualdad.
 2. **Dos identidades de referencia** (4.3).
 3. **Quién decide.** Hoy la reflexión sustituye a `select` y al segundo orden cuando encuentra ruta ([metacognition.py:304](metacognition.py#L304)). Un cuarto criterio necesita una precedencia explícita.
-4. **Contrato de predicción.** `choose` y el segundo orden leen `progress`, `rate` y `cost`. `pertinent` solo da `progress`.
-5. **Orden temporal.** `pertinent` usa la mitad reciente como rasgo. `choose` agrupa por estado antes de predecir y pierde ese orden.
+4. **Contrato de predicción.** `choose` y el segundo orden leen `progress`, `rate` y `cost`. `pertinent` devuelve `progress`, `path` y `loose`, sin `rate` ni `cost`.
+5. **Orden temporal.** `pertinent` usa la mitad reciente como rasgo. El agregado `episodes` pierde ese orden. Reutilizar `rows` antes de agrupar, teniendo en cuenta que SQL ya limita la evidencia reciente por acción y estado ([metacognition.py](metacognition.py#L273)).
 6. **Límites de `Regulation`:** 16 rasgos, 8 acciones, nombres de 64 caracteres y cuatro familias cerradas.
 7. **Doble crédito.** Una decisión admite un solo `learn`. Los objetos, las notas y las metas deben acreditarse en esa misma transacción.
 
@@ -190,7 +190,7 @@ Cinco condiciones de activación que cambian la lectura del mapa:
 
 ## 10. Dictámenes previos que condicionan la integración
 
-La integración es una decisión del autor. Los pilotos no la recomendaban:
+La implementación sigue pendiente de autorización. Los pilotos no la recomendaban:
 
 - `invariance`: exigía abrir P, G y A para llevar la pertinencia al núcleo. Solo abrió P.
 - `referential`: «No se recomienda integrar la tabla en el núcleo por el ahorro observado».
@@ -208,8 +208,7 @@ Por eso el plan propone una capa **opcional, desactivada por defecto y con compa
 | Tabla de referencias con identidad única | 3, 4 |
 | Detalle declarado detrás de las señales | 4 |
 | Regla de precedencia entre estable, objeto, contraste y reflexión | Todas |
-| Proyección de estados a rasgos pertinentes para componer | 1, 7, 8 |
-| Llegada parcial a una meta | 8 |
+| Proyección de estados y llegada parcial, fuera del diseño inicial por riesgo de confundir estados con excepciones distintas | 1, 7, 8 |
 | Reanudación desde SQLite | 3, 5, 6 |
 | Evidencia de ejecución autónoma y de las ocho capacidades juntas | Todas |
 

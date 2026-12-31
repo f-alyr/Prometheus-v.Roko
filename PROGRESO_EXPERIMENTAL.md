@@ -2,7 +2,7 @@
 
 **Alcance** Implementación autorizada tras revisión de c66fd80 y evaluación conjunta en esta rama. Se conserva el núcleo con sus dinámicas actuales. Se excluyen latencia reversible experimental, cristalización reconstructiva, ignorancia selectiva y nuevos mecanismos de descanso.
 
-**Estado** Motor y CLI listos para validación. Pendiente ensayo final del instrumento.
+**Estado** Depuración completada. Revisar marcas de versión y congelar antes de abrir reservas.
 
 ## Referencias verificadas
 
@@ -20,3 +20,4 @@
 - c3e15f4 publicó el diseño preliminar. Claude conectó Regulation con el registro SQLite de pasos, contraste, roles, prefijación y continuación de metas verificadas. Se usa attend para distribuir atención y select para elegir. Codex sustituyó la instrumentación contrafactual propuesta por observación de la única decisión real. Compilación correcta. Las reservas siguen cerradas.
 - 255d7ef conectó la capa. Se corrigió la abstención en el primer paso y en la exploración posterior. No se ejecuta ni acredita una acción vetada. Pasaron 48 casos de tests/test_integration.py, incluidos reanudación de meta, refutación, fronteras y separación de resultados. Sin reservas.
 - cad40ad protegió la abstención. Claude detectó una regresión en diálogo. Explorar sin hallar respuesta no demuestra que explorar sea incorrecto para otra pregunta. Ahora local=None explícito conserva esa incertidumbre. [Contrato](INTEGRACION.md). Pasaron 50 pruebas dirigidas, con recuperación de un hecho tras 5 y 7 consultas fallidas.
+- d39e3c5 fijó el motor. [Preliminar](experiments/integration/PRELIMINARY.md) en 108. 24 frente a 60 tareas completas sobre 80, con retención final nula en ambos. Codex confirmó la huella y repitió 108. Pasaron 477 pruebas de esta rama, que parte de main y no arrastra las suites experimentales anteriores. La representación del detalle difiere entre motores. Sin evidencia reservada aún.

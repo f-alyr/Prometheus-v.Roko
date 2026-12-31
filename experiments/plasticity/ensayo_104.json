@@ -1,0 +1,7139 @@
+{
+ "criterios": {
+  "1_mejora_vigilia": {
+   "abre": true,
+   "criterios": {
+    "global_": {
+     "abre": true,
+     "diferencia": 0.444,
+     "positivas": 1,
+     "semillas": 1
+    }
+   }
+  },
+  "2_no_es_explorar_mas": {
+   "abre": false,
+   "criterios": {
+    "global_": {
+     "abre": false,
+     "diferencia": 0.0,
+     "positivas": 0,
+     "semillas": 1
+    },
+    "neutro": {
+     "abre": false,
+     "diferencia": 0.0,
+     "positivas": 0,
+     "semillas": 1
+    }
+   }
+  },
+  "3_localizar": {
+   "abre": false,
+   "criterios": {
+    "capacidad": {
+     "abre": true,
+     "perdida": 0.0
+    },
+    "coste": {
+     "abre": false,
+     "menores": 0,
+     "razon": 1.0
+    }
+   }
+  },
+  "4_contraste": {
+   "abre": true,
+   "criterios": {
+    "protege": {
+     "abre": true,
+     "diferencia": 0.201,
+     "positivas": 1,
+     "semillas": 1
+    },
+    "validez": {
+     "abre": true,
+     "valor": 1.0
+    }
+   }
+  },
+  "5_supera_azar": {
+   "abre": false,
+   "criterios": {
+    "global_": {
+     "abre": false,
+     "diferencia": 0.011,
+     "positivas": 1,
+     "semillas": 1
+    },
+    "neutro": {
+     "abre": false,
+     "diferencia": -0.045,
+     "positivas": 0,
+     "semillas": 1
+    }
+   }
+  },
+  "6_conserva": {
+   "abre": true,
+   "criterios": {
+    "memoria": {
+     "abre": true
+    },
+    "suficiente": {
+     "abre": true
+    }
+   }
+  },
+  "control": {
+   "abre": true,
+   "rutas_con_veto": 0.0,
+   "sintesis_sin_fuente": 0.0
+  },
+  "lectura": {
+   "contraste_insuficiente": false,
+   "interpretable": true,
+   "no_mejor_que_azar": false,
+   "perjudica_en_adverso": {
+    "abre": false,
+    "diferencia": 0.0,
+    "positivas": 0,
+    "semillas": 1
+   },
+   "por_relacion": {
+    "adverso": {
+     "B": {
+      "abre": false,
+      "diferencia": 0.0,
+      "positivas": 0,
+      "semillas": 1
+     },
+     "E": {
+      "abre": false,
+      "diferencia": -0.116,
+      "positivas": 0,
+      "semillas": 1
+     }
+    },
+    "afin": {
+     "B": {
+      "abre": false,
+      "diferencia": 0.0,
+      "positivas": 0,
+      "semillas": 1
+     },
+     "E": {
+      "abre": true,
+      "diferencia": 0.195,
+      "positivas": 1,
+      "semillas": 1
+     }
+    },
+    "neutro": {
+     "B": {
+      "abre": false,
+      "diferencia": 0.0,
+      "positivas": 0,
+      "semillas": 1
+     },
+     "E": {
+      "abre": false,
+      "diferencia": -0.045,
+      "positivas": 0,
+      "semillas": 1
+     }
+    }
+   },
+   "solo_afin": false,
+   "solo_explorar_mas": true,
+   "ventaja_diferencial": false
+  }
+ },
+ "media": {
+  "A": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 349.0,
+    "contexto": 0.0,
+    "contrastadas": 0.1667,
+    "contraste": 0.0,
+    "ejecutadas": 0.1667,
+    "enlaces": 0.0,
+    "exp": 0.0,
+    "falsas": 0.0,
+    "generadas": 0.1667,
+    "principal": 0.0,
+    "profundidad": 0.0,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 1.0,
+    "tipos": {
+     "cambio_con": 0.0,
+     "conocida": 0.0,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 71854.8,
+    "trabajo": 0.0,
+    "validez": 1.0,
+    "vetados": 0.0,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 374.5,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 76301.1,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 385.8,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 64577.7,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 286.6,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 74685.5,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 349.0,
+    "contexto": 0.0,
+    "contrastadas": 0.1667,
+    "contraste": 0.0,
+    "ejecutadas": 0.1667,
+    "enlaces": 0.0,
+    "exp": 0.0,
+    "falsas": 0.0,
+    "generadas": 0.1667,
+    "principal": 0.0,
+    "profundidad": 0.0,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 1.0,
+    "tipos": {
+     "cambio_con": 0.0,
+     "conocida": 0.0,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 62761.7,
+    "trabajo": 0.0,
+    "validez": 1.0,
+    "vetados": 0.0,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 349.0,
+    "contexto": 0.0,
+    "contrastadas": 0.1667,
+    "contraste": 0.0,
+    "ejecutadas": 0.1667,
+    "enlaces": 0.0,
+    "exp": 0.0,
+    "falsas": 0.0,
+    "generadas": 0.1667,
+    "principal": 0.0,
+    "profundidad": 0.0,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 1.0,
+    "tipos": {
+     "cambio_con": 0.0,
+     "conocida": 0.0,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 67308.2,
+    "trabajo": 0.0,
+    "validez": 1.0,
+    "vetados": 0.0,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 0.0,
+     "validez": 1.0
+    }
+   }
+  },
+  "B": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6704.9,
+    "contexto": 2426.8218,
+    "contrastadas": 0.5903,
+    "contraste": 40.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.8287,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37350.3,
+    "trabajo": 2549.3125,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1366.0972,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.838,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5139,
+      "suficiente": 1.0
+     },
+     "trabajo": 2834.9236,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.3727,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2549.3125,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8234.7,
+     "contexto": 2466.8819,
+     "contrastadas": 0.4583,
+     "contraste": 24.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 10.3958,
+     "exp": 6.4861,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47848.6,
+     "trabajo": 2568.1111,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5266.8,
+     "contexto": 2377.9097,
+     "contrastadas": 0.8125,
+     "contraste": 67.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 13.1528,
+     "exp": 5.8403,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26965.5,
+     "trabajo": 2532.5278,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7327.3,
+     "contexto": 2435.6736,
+     "contrastadas": 0.5,
+     "contraste": 29.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 11.9375,
+     "exp": 6.2222,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9444,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42338.5,
+     "trabajo": 2547.2986,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6601.7,
+    "contexto": 2390.9167,
+    "contrastadas": 0.5903,
+    "contraste": 36.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6458,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33350.0,
+    "trabajo": 2509.1528,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6653.3,
+    "contexto": 2408.8692,
+    "contrastadas": 0.5903,
+    "contraste": 38.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7373,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35350.1,
+    "trabajo": 2529.2326,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    }
+   }
+  },
+  "C0": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6743.5,
+    "contexto": 2425.125,
+    "contrastadas": 0.5903,
+    "contraste": 40.662,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.8356,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37572.3,
+    "trabajo": 2548.6944,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.75,
+      "conocida": 0.9444,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1380.0741,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3148,
+     "tipos": {
+      "cambio_con": 0.4722,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3717.3148,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8333,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5,
+      "suficiente": 1.0
+     },
+     "trabajo": 2827.2639,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0787,
+     "tipos": {
+      "cambio_con": 0.0694,
+      "conocida": 0.1667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2336.0139,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4398,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2548.6944,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8592.4,
+     "contexto": 2464.1042,
+     "contrastadas": 0.4306,
+     "contraste": 21.6042,
+     "ejecutadas": 0.3056,
+     "enlaces": 10.2917,
+     "exp": 6.5417,
+     "falsas": 0.0,
+     "generadas": 0.4306,
+     "principal": 0.2778,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.8333,
+     "tipos": {
+      "cambio_con": 0.375,
+      "conocida": 0.4583,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 50006.9,
+     "trabajo": 2563.0417,
+     "validez": 1.0,
+     "vetados": 0.3056,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5181.5,
+     "contexto": 2368.5417,
+     "contrastadas": 0.8333,
+     "contraste": 70.0625,
+     "ejecutadas": 0.5,
+     "enlaces": 13.1736,
+     "exp": 5.8194,
+     "falsas": 0.0,
+     "generadas": 0.8333,
+     "principal": 0.6667,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.0,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26578.8,
+     "trabajo": 2526.4722,
+     "validez": 1.0,
+     "vetados": 0.6389,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7353.4,
+     "contexto": 2442.7292,
+     "contrastadas": 0.5069,
+     "contraste": 30.3194,
+     "ejecutadas": 0.3542,
+     "enlaces": 12.0417,
+     "exp": 6.25,
+     "falsas": 0.0,
+     "generadas": 0.5069,
+     "principal": 0.375,
+     "profundidad": 1.9722,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42364.7,
+     "trabajo": 2556.5694,
+     "validez": 1.0,
+     "vetados": 0.3333,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6643.0,
+    "contexto": 2390.6574,
+    "contrastadas": 0.5903,
+    "contraste": 37.2176,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.6435,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33551.4,
+    "trabajo": 2509.8356,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6693.2,
+    "contexto": 2407.8912,
+    "contrastadas": 0.5903,
+    "contraste": 38.9398,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.7396,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35561.9,
+    "trabajo": 2529.265,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1523.6528,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1523.6528,
+     "validez": 1.0
+    }
+   }
+  },
+  "C0.25": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6715.6,
+    "contexto": 2429.4375,
+    "contrastadas": 0.5949,
+    "contraste": 41.2292,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.8634,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37360.9,
+    "trabajo": 2553.456,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.75,
+      "conocida": 0.9444,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1374.3843,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8333,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5,
+      "suficiente": 1.0
+     },
+     "trabajo": 2836.6644,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0787,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1806,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.5602,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2553.456,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8592.4,
+     "contexto": 2464.1042,
+     "contrastadas": 0.4306,
+     "contraste": 21.6042,
+     "ejecutadas": 0.3056,
+     "enlaces": 10.2917,
+     "exp": 6.5417,
+     "falsas": 0.0,
+     "generadas": 0.4306,
+     "principal": 0.2778,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.8333,
+     "tipos": {
+      "cambio_con": 0.375,
+      "conocida": 0.4583,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 50006.9,
+     "trabajo": 2563.0417,
+     "validez": 1.0,
+     "vetados": 0.3056,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5207.2,
+     "contexto": 2381.1597,
+     "contrastadas": 0.8333,
+     "contraste": 70.0625,
+     "ejecutadas": 0.5,
+     "enlaces": 13.2431,
+     "exp": 5.8333,
+     "falsas": 0.0,
+     "generadas": 0.8333,
+     "principal": 0.6667,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.0,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26604.5,
+     "trabajo": 2539.2986,
+     "validez": 1.0,
+     "vetados": 0.6458,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7216.1,
+     "contexto": 2443.0486,
+     "contrastadas": 0.5208,
+     "contraste": 32.0208,
+     "ejecutadas": 0.3611,
+     "enlaces": 12.0556,
+     "exp": 6.2222,
+     "falsas": 0.0,
+     "generadas": 0.5208,
+     "principal": 0.3889,
+     "profundidad": 1.9653,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.1667,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 41554.0,
+     "trabajo": 2558.0278,
+     "validez": 1.0,
+     "vetados": 0.3611,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6610.9,
+    "contexto": 2393.0741,
+    "contrastadas": 0.5949,
+    "contraste": 37.7269,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6736,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33359.2,
+    "trabajo": 2512.7338,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6663.2,
+    "contexto": 2411.2558,
+    "contrastadas": 0.5949,
+    "contraste": 39.478,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7685,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35360.1,
+    "trabajo": 2533.0949,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1520.7917,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1520.7917,
+     "validez": 1.0
+    }
+   }
+  },
+  "C0.5": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6705.1,
+    "contexto": 2426.8403,
+    "contrastadas": 0.5903,
+    "contraste": 40.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.831,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37350.4,
+    "trabajo": 2549.3681,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1366.2083,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8333,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5,
+      "suficiente": 1.0
+     },
+     "trabajo": 2834.5231,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.5255,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2549.3681,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8234.8,
+     "contexto": 2466.8819,
+     "contrastadas": 0.4583,
+     "contraste": 24.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 10.3958,
+     "exp": 6.4861,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47848.7,
+     "trabajo": 2568.1528,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5266.8,
+     "contexto": 2377.9097,
+     "contrastadas": 0.8125,
+     "contraste": 67.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 13.1528,
+     "exp": 5.8403,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26965.5,
+     "trabajo": 2532.5278,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7327.6,
+     "contexto": 2435.7292,
+     "contrastadas": 0.5,
+     "contraste": 29.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 11.9444,
+     "exp": 6.2292,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9444,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42338.9,
+     "trabajo": 2547.4236,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6601.8,
+    "contexto": 2390.9352,
+    "contrastadas": 0.5903,
+    "contraste": 36.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6481,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33350.1,
+    "trabajo": 2509.2083,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6653.4,
+    "contexto": 2408.8877,
+    "contrastadas": 0.5903,
+    "contraste": 38.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7396,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35350.3,
+    "trabajo": 2529.2882,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.5833,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.5833,
+     "validez": 1.0
+    }
+   }
+  },
+  "C0.75": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6704.9,
+    "contexto": 2426.8218,
+    "contrastadas": 0.5903,
+    "contraste": 40.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.8287,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37350.3,
+    "trabajo": 2549.3125,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1366.0972,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8333,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5,
+      "suficiente": 1.0
+     },
+     "trabajo": 2834.4676,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.3727,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2549.3125,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8234.7,
+     "contexto": 2466.8819,
+     "contrastadas": 0.4583,
+     "contraste": 24.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 10.3958,
+     "exp": 6.4861,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47848.6,
+     "trabajo": 2568.1111,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5266.8,
+     "contexto": 2377.9097,
+     "contrastadas": 0.8125,
+     "contraste": 67.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 13.1528,
+     "exp": 5.8403,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26965.5,
+     "trabajo": 2532.5278,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7327.3,
+     "contexto": 2435.6736,
+     "contrastadas": 0.5,
+     "contraste": 29.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 11.9375,
+     "exp": 6.2222,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9444,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42338.5,
+     "trabajo": 2547.2986,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6601.7,
+    "contexto": 2390.9167,
+    "contrastadas": 0.5903,
+    "contraste": 36.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6458,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33350.0,
+    "trabajo": 2509.1528,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6653.3,
+    "contexto": 2408.8692,
+    "contrastadas": 0.5903,
+    "contraste": 38.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7373,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35350.1,
+    "trabajo": 2529.2326,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    }
+   }
+  },
+  "Cs": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 7764.1,
+    "contexto": 2884.4884,
+    "contrastadas": 0.5903,
+    "contraste": 43.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 13.6644,
+    "exp": 6.5185,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 2.1829,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 38409.5,
+    "trabajo": 3019.3727,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 0.0
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1599.6806,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 4439.0648,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8333,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5,
+      "suficiente": 1.0
+     },
+     "trabajo": 3304.5278,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2803.5301,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3019.3727,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 9612.7,
+     "contexto": 2956.9444,
+     "contrastadas": 0.4583,
+     "contraste": 27.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 12.2292,
+     "exp": 6.8194,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 2.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 49226.6,
+     "trabajo": 3070.7153,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 0.0
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6044.8,
+     "contexto": 2813.6597,
+     "contrastadas": 0.8125,
+     "contraste": 70.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 14.9861,
+     "exp": 6.1736,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 2.2708,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 27743.5,
+     "trabajo": 2980.4444,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 0.0
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8490.2,
+     "contexto": 2882.8611,
+     "contrastadas": 0.5,
+     "contraste": 32.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 13.7778,
+     "exp": 6.5625,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 2.2778,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 43501.5,
+     "trabajo": 3006.9583,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 0.0
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 7660.8,
+    "contexto": 2848.5833,
+    "contrastadas": 0.5903,
+    "contraste": 39.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 13.4815,
+    "exp": 6.5185,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 2.1829,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 34409.1,
+    "trabajo": 2979.213,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 0.0
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 7712.5,
+    "contexto": 2866.5359,
+    "contrastadas": 0.5903,
+    "contraste": 41.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 13.5729,
+    "exp": 6.5185,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 2.1829,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 36409.3,
+    "trabajo": 2999.2928,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 0.0
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1764.8889,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1764.8889,
+     "validez": 1.0
+    }
+   }
+  },
+  "D0": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6743.1,
+    "contexto": 2425.125,
+    "contrastadas": 0.5903,
+    "contraste": 40.662,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.8403,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37572.0,
+    "trabajo": 2548.5532,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.75,
+      "conocida": 0.9444,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1379.7917,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3148,
+     "tipos": {
+      "cambio_con": 0.4722,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3717.3148,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.838,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5139,
+      "suficiente": 1.0
+     },
+     "trabajo": 2840.0926,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0787,
+     "tipos": {
+      "cambio_con": 0.0694,
+      "conocida": 0.1667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2336.0139,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4398,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2548.5532,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8592.4,
+     "contexto": 2464.1042,
+     "contrastadas": 0.4306,
+     "contraste": 21.6042,
+     "ejecutadas": 0.3056,
+     "enlaces": 10.2917,
+     "exp": 6.5417,
+     "falsas": 0.0,
+     "generadas": 0.4306,
+     "principal": 0.2778,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.8333,
+     "tipos": {
+      "cambio_con": 0.375,
+      "conocida": 0.4583,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 50006.9,
+     "trabajo": 2563.0417,
+     "validez": 1.0,
+     "vetados": 0.3056,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5181.5,
+     "contexto": 2368.5417,
+     "contrastadas": 0.8333,
+     "contraste": 70.0625,
+     "ejecutadas": 0.5,
+     "enlaces": 13.1736,
+     "exp": 5.8194,
+     "falsas": 0.0,
+     "generadas": 0.8333,
+     "principal": 0.6667,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.0,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26578.8,
+     "trabajo": 2526.4722,
+     "validez": 1.0,
+     "vetados": 0.6389,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7352.2,
+     "contexto": 2442.7292,
+     "contrastadas": 0.5069,
+     "contraste": 30.3194,
+     "ejecutadas": 0.3542,
+     "enlaces": 12.0556,
+     "exp": 6.25,
+     "falsas": 0.0,
+     "generadas": 0.5069,
+     "principal": 0.375,
+     "profundidad": 1.9722,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42363.5,
+     "trabajo": 2556.1458,
+     "validez": 1.0,
+     "vetados": 0.3333,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6642.8,
+    "contexto": 2390.6574,
+    "contrastadas": 0.5903,
+    "contraste": 37.2176,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.6481,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33551.3,
+    "trabajo": 2509.7685,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6692.9,
+    "contexto": 2407.8912,
+    "contrastadas": 0.5903,
+    "contraste": 38.9398,
+    "ejecutadas": 0.3866,
+    "enlaces": 11.7442,
+    "exp": 6.2037,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4398,
+    "profundidad": 1.8588,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3194,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35561.6,
+    "trabajo": 2529.1609,
+    "validez": 1.0,
+    "vetados": 0.4259,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1522.8056,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1522.8056,
+     "validez": 1.0
+    }
+   }
+  },
+  "D0.25": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6715.6,
+    "contexto": 2429.4375,
+    "contrastadas": 0.5949,
+    "contraste": 41.2292,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.8634,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37360.9,
+    "trabajo": 2553.456,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.75,
+      "conocida": 0.9444,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1374.3843,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.838,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5139,
+      "suficiente": 1.0
+     },
+     "trabajo": 2837.2083,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0787,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1806,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.5602,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2553.456,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8592.4,
+     "contexto": 2464.1042,
+     "contrastadas": 0.4306,
+     "contraste": 21.6042,
+     "ejecutadas": 0.3056,
+     "enlaces": 10.2917,
+     "exp": 6.5417,
+     "falsas": 0.0,
+     "generadas": 0.4306,
+     "principal": 0.2778,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.8333,
+     "tipos": {
+      "cambio_con": 0.375,
+      "conocida": 0.4583,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 50006.9,
+     "trabajo": 2563.0417,
+     "validez": 1.0,
+     "vetados": 0.3056,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5207.2,
+     "contexto": 2381.1597,
+     "contrastadas": 0.8333,
+     "contraste": 70.0625,
+     "ejecutadas": 0.5,
+     "enlaces": 13.2431,
+     "exp": 5.8333,
+     "falsas": 0.0,
+     "generadas": 0.8333,
+     "principal": 0.6667,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.0,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26604.5,
+     "trabajo": 2539.2986,
+     "validez": 1.0,
+     "vetados": 0.6458,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7216.1,
+     "contexto": 2443.0486,
+     "contrastadas": 0.5208,
+     "contraste": 32.0208,
+     "ejecutadas": 0.3611,
+     "enlaces": 12.0556,
+     "exp": 6.2222,
+     "falsas": 0.0,
+     "generadas": 0.5208,
+     "principal": 0.3889,
+     "profundidad": 1.9653,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.1667,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 41554.0,
+     "trabajo": 2558.0278,
+     "validez": 1.0,
+     "vetados": 0.3611,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6610.9,
+    "contexto": 2393.0741,
+    "contrastadas": 0.5949,
+    "contraste": 37.7269,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6736,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33359.2,
+    "trabajo": 2512.7338,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6663.2,
+    "contexto": 2411.2558,
+    "contrastadas": 0.5949,
+    "contraste": 39.478,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7685,
+    "exp": 6.1991,
+    "falsas": 0.0,
+    "generadas": 0.5949,
+    "principal": 0.4444,
+    "profundidad": 1.8565,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.625,
+     "conocida": 0.7083,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35360.1,
+    "trabajo": 2533.0949,
+    "validez": 1.0,
+    "vetados": 0.4375,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1520.7917,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4722,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1520.7917,
+     "validez": 1.0
+    }
+   }
+  },
+  "D0.5": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6705.1,
+    "contexto": 2426.8403,
+    "contrastadas": 0.5903,
+    "contraste": 40.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.831,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37350.4,
+    "trabajo": 2549.3681,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1366.2083,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.838,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5139,
+      "suficiente": 1.0
+     },
+     "trabajo": 2835.0718,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.5255,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2549.3681,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8234.8,
+     "contexto": 2466.8819,
+     "contrastadas": 0.4583,
+     "contraste": 24.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 10.3958,
+     "exp": 6.4861,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47848.7,
+     "trabajo": 2568.1528,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5266.8,
+     "contexto": 2377.9097,
+     "contrastadas": 0.8125,
+     "contraste": 67.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 13.1528,
+     "exp": 5.8403,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26965.5,
+     "trabajo": 2532.5278,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7327.6,
+     "contexto": 2435.7292,
+     "contrastadas": 0.5,
+     "contraste": 29.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 11.9444,
+     "exp": 6.2292,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9444,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42338.9,
+     "trabajo": 2547.4236,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6601.8,
+    "contexto": 2390.9352,
+    "contrastadas": 0.5903,
+    "contraste": 36.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6481,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33350.1,
+    "trabajo": 2509.2083,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6653.4,
+    "contexto": 2408.8877,
+    "contrastadas": 0.5903,
+    "contraste": 38.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7396,
+    "exp": 6.1852,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35350.3,
+    "trabajo": 2529.2882,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.5833,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.5833,
+     "validez": 1.0
+    }
+   }
+  },
+  "D0.75": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6704.9,
+    "contexto": 2426.8218,
+    "contrastadas": 0.5903,
+    "contraste": 40.2176,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.8287,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37350.3,
+    "trabajo": 2549.3125,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1366.0972,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3732.5278,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.838,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.5139,
+      "suficiente": 1.0
+     },
+     "trabajo": 2835.0208,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2333.3727,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2549.3125,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8234.7,
+     "contexto": 2466.8819,
+     "contrastadas": 0.4583,
+     "contraste": 24.0,
+     "ejecutadas": 0.3194,
+     "enlaces": 10.3958,
+     "exp": 6.4861,
+     "falsas": 0.0,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47848.6,
+     "trabajo": 2568.1111,
+     "validez": 1.0,
+     "vetados": 0.3264,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 5266.8,
+     "contexto": 2377.9097,
+     "contrastadas": 0.8125,
+     "contraste": 67.2083,
+     "ejecutadas": 0.4931,
+     "enlaces": 13.1528,
+     "exp": 5.8403,
+     "falsas": 0.0,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.9375,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26965.5,
+     "trabajo": 2532.5278,
+     "validez": 1.0,
+     "vetados": 0.625,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7327.3,
+     "contexto": 2435.6736,
+     "contrastadas": 0.5,
+     "contraste": 29.4444,
+     "ejecutadas": 0.3542,
+     "enlaces": 11.9375,
+     "exp": 6.2222,
+     "falsas": 0.0,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9444,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42338.5,
+     "trabajo": 2547.2986,
+     "validez": 1.0,
+     "vetados": 0.3889,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6601.7,
+    "contexto": 2390.9167,
+    "contrastadas": 0.5903,
+    "contraste": 36.7986,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.6458,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33350.0,
+    "trabajo": 2509.1528,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6653.3,
+    "contexto": 2408.8692,
+    "contrastadas": 0.5903,
+    "contraste": 38.5081,
+    "ejecutadas": 0.3889,
+    "enlaces": 11.7373,
+    "exp": 6.1829,
+    "falsas": 0.0,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.8495,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35350.1,
+    "trabajo": 2529.2326,
+    "validez": 1.0,
+    "vetados": 0.4468,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1499.3333,
+     "validez": 1.0
+    }
+   }
+  },
+  "E": {
+   "con_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6785.2,
+    "contexto": 2424.594,
+    "contrastadas": 0.6036,
+    "contraste": 43.1076,
+    "ejecutadas": 0.3834,
+    "enlaces": 11.5321,
+    "exp": 5.98,
+    "falsas": 0.0,
+    "generadas": 0.6036,
+    "principal": 0.4334,
+    "profundidad": 1.8961,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 3.2917,
+    "tipos": {
+     "cambio_con": 0.6302,
+     "conocida": 0.6198,
+     "sintesis": 0.0503,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37870.0,
+    "trabajo": 2543.2407,
+    "validez": 1.0,
+    "vetados": 0.4569,
+    "vigilia": 58.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.0,
+     "principal": 0.5289,
+     "tipos": {
+      "cambio_con": 0.7396,
+      "conocida": 0.7535,
+      "sintesis": 0.0938,
+      "suficiente": 1.0
+     },
+     "trabajo": 1395.4277,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.338,
+     "tipos": {
+      "cambio_con": 0.5208,
+      "conocida": 0.4861,
+      "sintesis": 0.0069,
+      "suficiente": 1.0
+     },
+     "trabajo": 3691.0538,
+     "validez": 1.0
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.0,
+     "principal": 0.8316,
+     "tipos": {
+      "cambio_con": 0.9288,
+      "conocida": 0.9358,
+      "sintesis": 0.6302,
+      "suficiente": 1.0
+     },
+     "trabajo": 2881.5341,
+     "validez": 1.0
+    },
+    "4": {
+     "falsas": 0.0,
+     "principal": 0.206,
+     "tipos": {
+      "cambio_con": 0.2951,
+      "conocida": 0.3177,
+      "sintesis": 0.0052,
+      "suficiente": 1.0
+     },
+     "trabajo": 2379.0819,
+     "validez": 1.0
+    },
+    "8": {
+     "falsas": 0.0,
+     "principal": 0.4334,
+     "tipos": {
+      "cambio_con": 0.6302,
+      "conocida": 0.6198,
+      "sintesis": 0.0503,
+      "suficiente": 1.0
+     },
+     "trabajo": 2543.2407,
+     "validez": 1.0
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 1.0,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7289.3,
+     "contexto": 2577.8689,
+     "contrastadas": 0.5868,
+     "contraste": 36.8707,
+     "ejecutadas": 0.3776,
+     "enlaces": 11.5252,
+     "exp": 6.0495,
+     "falsas": 0.0,
+     "generadas": 0.5868,
+     "principal": 0.4219,
+     "profundidad": 1.8958,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.3333,
+     "tipos": {
+      "cambio_con": 0.6042,
+      "conocida": 0.6042,
+      "sintesis": 0.0573,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 40801.7,
+     "trabajo": 2690.0486,
+     "validez": 1.0,
+     "vetados": 0.4453,
+     "vigilia": 62.4167
+    },
+    "afin": {
+     "abstenciones": 1.0,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6260.2,
+     "contexto": 2290.0165,
+     "contrastadas": 0.6224,
+     "contraste": 48.7535,
+     "ejecutadas": 0.3958,
+     "enlaces": 11.4939,
+     "exp": 5.9036,
+     "falsas": 0.0,
+     "generadas": 0.6224,
+     "principal": 0.4583,
+     "profundidad": 1.901,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.2917,
+     "tipos": {
+      "cambio_con": 0.6562,
+      "conocida": 0.6615,
+      "sintesis": 0.0573,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33288.4,
+     "trabajo": 2413.6936,
+     "validez": 1.0,
+     "vetados": 0.4505,
+     "vigilia": 64.2917
+    },
+    "neutro": {
+     "abstenciones": 1.0,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6831.7,
+     "contexto": 2405.8967,
+     "contrastadas": 0.6016,
+     "contraste": 43.6988,
+     "ejecutadas": 0.3767,
+     "enlaces": 11.5773,
+     "exp": 5.987,
+     "falsas": 0.0,
+     "generadas": 0.6016,
+     "principal": 0.4201,
+     "profundidad": 1.8915,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.25,
+     "tipos": {
+      "cambio_con": 0.6302,
+      "conocida": 0.5938,
+      "sintesis": 0.0365,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 39745.5,
+     "trabajo": 2525.98,
+     "validez": 1.0,
+     "vetados": 0.4748,
+     "vigilia": 47.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 1.0,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6702.5,
+    "contexto": 2388.9161,
+    "contrastadas": 0.5946,
+    "contraste": 37.4048,
+    "ejecutadas": 0.3817,
+    "enlaces": 11.2627,
+    "exp": 5.9227,
+    "falsas": 0.0,
+    "generadas": 0.5946,
+    "principal": 0.43,
+    "profundidad": 1.8562,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 3.0,
+    "tipos": {
+     "cambio_con": 0.6389,
+     "conocida": 0.651,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33957.8,
+    "trabajo": 2499.8704,
+    "validez": 1.0,
+    "vetados": 0.4363,
+    "vigilia": 58.1597
+   },
+   "todo": {
+    "abstenciones": 1.0,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6743.9,
+    "contexto": 2406.7551,
+    "contrastadas": 0.5991,
+    "contraste": 40.2562,
+    "ejecutadas": 0.3825,
+    "enlaces": 11.3974,
+    "exp": 5.9514,
+    "falsas": 0.0,
+    "generadas": 0.5991,
+    "principal": 0.4317,
+    "profundidad": 1.8762,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 3.3056,
+    "tipos": {
+     "cambio_con": 0.6345,
+     "conocida": 0.6354,
+     "sintesis": 0.0252,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35918.3,
+    "trabajo": 2521.5556,
+    "validez": 1.0,
+    "vetados": 0.4466,
+    "vigilia": 58.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.0,
+     "principal": 0.4861,
+     "tipos": {
+      "cambio_con": 0.7188,
+      "conocida": 0.6667,
+      "sintesis": 0.0729,
+      "suficiente": 1.0
+     },
+     "trabajo": 1534.6632,
+     "validez": 1.0
+    },
+    "compatible": {
+     "falsas": 0.0,
+     "principal": 0.4861,
+     "tipos": {
+      "cambio_con": 0.7188,
+      "conocida": 0.6667,
+      "sintesis": 0.0729,
+      "suficiente": 1.0
+     },
+     "trabajo": 1534.6632,
+     "validez": 1.0
+    }
+   }
+  },
+  "F": {
+   "con_fuente": {
+    "abstenciones": 0.7014,
+    "adquisicion": 11917.6389,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6494.7,
+    "contexto": 2391.3657,
+    "contrastadas": 0.0,
+    "contraste": 0.0,
+    "ejecutadas": 0.5903,
+    "enlaces": 11.3148,
+    "exp": 5.8218,
+    "falsas": 0.2014,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.7847,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 37140.1,
+    "trabajo": 2470.5741,
+    "validez": 0.6588,
+    "vetados": 0.3542,
+    "vigilia": 55.1597
+   },
+   "densidad": {
+    "2": {
+     "falsas": 0.2407,
+     "principal": 0.5648,
+     "tipos": {
+      "cambio_con": 0.7222,
+      "conocida": 0.9722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1297.4491,
+     "validez": 0.651
+    },
+    "8": {
+     "falsas": 0.162,
+     "principal": 0.3241,
+     "tipos": {
+      "cambio_con": 0.5,
+      "conocida": 0.4722,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 3643.6991,
+     "validez": 0.6698
+    }
+   },
+   "limite": {
+    "16": {
+     "falsas": 0.3333,
+     "principal": 0.6667,
+     "tipos": {
+      "cambio_con": 1.0,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2606.3519,
+     "validez": 0.6
+    },
+    "4": {
+     "falsas": 0.0185,
+     "principal": 0.0833,
+     "tipos": {
+      "cambio_con": 0.0556,
+      "conocida": 0.1944,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2329.4444,
+     "validez": 0.9184
+    },
+    "8": {
+     "falsas": 0.2014,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 2470.5741,
+     "validez": 0.6588
+    }
+   },
+   "relacion": {
+    "adverso": {
+     "abstenciones": 0.7917,
+     "adquisicion": 12654.4375,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 8146.1,
+     "contexto": 2466.0486,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.4583,
+     "enlaces": 10.3056,
+     "exp": 6.3819,
+     "falsas": 0.1389,
+     "generadas": 0.4583,
+     "principal": 0.3056,
+     "profundidad": 1.6667,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.9167,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.5,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 47760.0,
+     "trabajo": 2542.8056,
+     "validez": 0.697,
+     "vetados": 0.2847,
+     "vigilia": 59.4167
+    },
+    "afin": {
+     "abstenciones": 0.5208,
+     "adquisicion": 10698.6597,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 4906.0,
+     "contexto": 2277.5833,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.8125,
+     "enlaces": 11.875,
+     "exp": 5.0903,
+     "falsas": 0.3194,
+     "generadas": 0.8125,
+     "principal": 0.6528,
+     "profundidad": 1.7569,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.9583,
+     "tipos": {
+      "cambio_con": 0.9583,
+      "conocida": 1.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 26604.7,
+     "trabajo": 2357.6319,
+     "validez": 0.6068,
+     "vetados": 0.4583,
+     "vigilia": 61.2917
+    },
+    "neutro": {
+     "abstenciones": 0.7917,
+     "adquisicion": 12399.8194,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7217.1,
+     "contexto": 2430.4653,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.5,
+     "enlaces": 11.7639,
+     "exp": 5.9931,
+     "falsas": 0.1458,
+     "generadas": 0.5,
+     "principal": 0.375,
+     "profundidad": 1.9306,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.125,
+     "tipos": {
+      "cambio_con": 0.4583,
+      "conocida": 0.6667,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 42228.4,
+     "trabajo": 2511.2847,
+     "validez": 0.7083,
+     "vetados": 0.3194,
+     "vigilia": 44.7708
+    }
+   },
+   "sin_fuente": {
+    "abstenciones": 0.5972,
+    "adquisicion": 10402.1204,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6433.2,
+    "contexto": 2367.9375,
+    "contrastadas": 0.0,
+    "contraste": 0.0,
+    "ejecutadas": 0.5903,
+    "enlaces": 11.1968,
+    "exp": 5.8218,
+    "falsas": 0.2014,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.7847,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 33181.5,
+    "trabajo": 2446.625,
+    "validez": 0.6588,
+    "vetados": 0.3542,
+    "vigilia": 55.1597
+   },
+   "todo": {
+    "abstenciones": 0.6389,
+    "adquisicion": 11159.8796,
+    "agotado": 0.0,
+    "consulta_por_resuelto": 6464.0,
+    "contexto": 2379.6516,
+    "contrastadas": 0.0,
+    "contraste": 0.0,
+    "ejecutadas": 0.5903,
+    "enlaces": 11.2558,
+    "exp": 5.8218,
+    "falsas": 0.2014,
+    "generadas": 0.5903,
+    "principal": 0.4444,
+    "profundidad": 1.7847,
+    "rutas_con_veto": 0.0,
+    "rutas_validas_distintas": 2.3333,
+    "tipos": {
+     "cambio_con": 0.6111,
+     "conocida": 0.7222,
+     "sintesis": 0.0,
+     "suficiente": 1.0
+    },
+    "total_por_resuelto": 35160.8,
+    "trabajo": 2458.5995,
+    "validez": 0.6588,
+    "vetados": 0.3542,
+    "vigilia": 55.1597
+   },
+   "transferencia": {
+    "ausente": {
+     "falsas": 0.1389,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1461.4167,
+     "validez": 0.7368
+    },
+    "compatible": {
+     "falsas": 0.1389,
+     "principal": 0.4444,
+     "tipos": {
+      "cambio_con": 0.4167,
+      "conocida": 0.9167,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "trabajo": 1461.4167,
+     "validez": 0.7368
+    }
+   }
+  }
+ },
+ "medidas": {
+  "bytes_por_mundo": 339443,
+  "dentro_de_presupuesto": true,
+  "mundos": 156,
+  "segundos_adquirir": 9.9,
+  "segundos_consultar": 3.79,
+  "segundos_de_proceso": 13.75,
+  "segundos_total": 5.47
+ },
+ "por_semilla": {
+  "104": {
+   "A": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 349.0,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 71854.8,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 374.5,
+      "contexto": 0.0,
+      "contrastadas": 0.1667,
+      "contraste": 0.0,
+      "ejecutadas": 0.1667,
+      "enlaces": 0.0,
+      "exp": 0.0,
+      "falsas": 0.0,
+      "generadas": 0.1667,
+      "principal": 0.0,
+      "profundidad": 0.0,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 76301.1,
+      "trabajo": 0.0,
+      "validez": 1.0,
+      "vetados": 0.0,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 385.8,
+      "contexto": 0.0,
+      "contrastadas": 0.1667,
+      "contraste": 0.0,
+      "ejecutadas": 0.1667,
+      "enlaces": 0.0,
+      "exp": 0.0,
+      "falsas": 0.0,
+      "generadas": 0.1667,
+      "principal": 0.0,
+      "profundidad": 0.0,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 64577.7,
+      "trabajo": 0.0,
+      "validez": 1.0,
+      "vetados": 0.0,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 286.6,
+      "contexto": 0.0,
+      "contrastadas": 0.1667,
+      "contraste": 0.0,
+      "ejecutadas": 0.1667,
+      "enlaces": 0.0,
+      "exp": 0.0,
+      "falsas": 0.0,
+      "generadas": 0.1667,
+      "principal": 0.0,
+      "profundidad": 0.0,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 74685.5,
+      "trabajo": 0.0,
+      "validez": 1.0,
+      "vetados": 0.0,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 349.0,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 62761.7,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 349.0,
+     "contexto": 0.0,
+     "contrastadas": 0.1667,
+     "contraste": 0.0,
+     "ejecutadas": 0.1667,
+     "enlaces": 0.0,
+     "exp": 0.0,
+     "falsas": 0.0,
+     "generadas": 0.1667,
+     "principal": 0.0,
+     "profundidad": 0.0,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 1.0,
+     "tipos": {
+      "cambio_con": 0.0,
+      "conocida": 0.0,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 67308.2,
+     "trabajo": 0.0,
+     "validez": 1.0,
+     "vetados": 0.0,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.0,
+      "tipos": {
+       "cambio_con": 0.0,
+       "conocida": 0.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 0.0,
+      "validez": 1.0
+     }
+    }
+   },
+   "B": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6704.9,
+     "contexto": 2426.8218,
+     "contrastadas": 0.5903,
+     "contraste": 40.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.8287,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37350.3,
+     "trabajo": 2549.3125,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1366.0972,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.838,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5139,
+       "suficiente": 1.0
+      },
+      "trabajo": 2834.9236,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.3727,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2549.3125,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8234.7,
+      "contexto": 2466.8819,
+      "contrastadas": 0.4583,
+      "contraste": 24.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 10.3958,
+      "exp": 6.4861,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47848.6,
+      "trabajo": 2568.1111,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5266.8,
+      "contexto": 2377.9097,
+      "contrastadas": 0.8125,
+      "contraste": 67.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 13.1528,
+      "exp": 5.8403,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26965.5,
+      "trabajo": 2532.5278,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7327.3,
+      "contexto": 2435.6736,
+      "contrastadas": 0.5,
+      "contraste": 29.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 11.9375,
+      "exp": 6.2222,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9444,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42338.5,
+      "trabajo": 2547.2986,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6601.7,
+     "contexto": 2390.9167,
+     "contrastadas": 0.5903,
+     "contraste": 36.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6458,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33350.0,
+     "trabajo": 2509.1528,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6653.3,
+     "contexto": 2408.8692,
+     "contrastadas": 0.5903,
+     "contraste": 38.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7373,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35350.1,
+     "trabajo": 2529.2326,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     }
+    }
+   },
+   "C0": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6743.5,
+     "contexto": 2425.125,
+     "contrastadas": 0.5903,
+     "contraste": 40.662,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.8356,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37572.3,
+     "trabajo": 2548.6944,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.75,
+       "conocida": 0.9444,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1380.0741,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3148,
+      "tipos": {
+       "cambio_con": 0.4722,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3717.3148,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8333,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5,
+       "suficiente": 1.0
+      },
+      "trabajo": 2827.2639,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0787,
+      "tipos": {
+       "cambio_con": 0.0694,
+       "conocida": 0.1667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2336.0139,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4398,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7083,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2548.6944,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8592.4,
+      "contexto": 2464.1042,
+      "contrastadas": 0.4306,
+      "contraste": 21.6042,
+      "ejecutadas": 0.3056,
+      "enlaces": 10.2917,
+      "exp": 6.5417,
+      "falsas": 0.0,
+      "generadas": 0.4306,
+      "principal": 0.2778,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.8333,
+      "tipos": {
+       "cambio_con": 0.375,
+       "conocida": 0.4583,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 50006.9,
+      "trabajo": 2563.0417,
+      "validez": 1.0,
+      "vetados": 0.3056,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5181.5,
+      "contexto": 2368.5417,
+      "contrastadas": 0.8333,
+      "contraste": 70.0625,
+      "ejecutadas": 0.5,
+      "enlaces": 13.1736,
+      "exp": 5.8194,
+      "falsas": 0.0,
+      "generadas": 0.8333,
+      "principal": 0.6667,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.0,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26578.8,
+      "trabajo": 2526.4722,
+      "validez": 1.0,
+      "vetados": 0.6389,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7353.4,
+      "contexto": 2442.7292,
+      "contrastadas": 0.5069,
+      "contraste": 30.3194,
+      "ejecutadas": 0.3542,
+      "enlaces": 12.0417,
+      "exp": 6.25,
+      "falsas": 0.0,
+      "generadas": 0.5069,
+      "principal": 0.375,
+      "profundidad": 1.9722,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42364.7,
+      "trabajo": 2556.5694,
+      "validez": 1.0,
+      "vetados": 0.3333,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6643.0,
+     "contexto": 2390.6574,
+     "contrastadas": 0.5903,
+     "contraste": 37.2176,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.6435,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33551.4,
+     "trabajo": 2509.8356,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6693.2,
+     "contexto": 2407.8912,
+     "contrastadas": 0.5903,
+     "contraste": 38.9398,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.7396,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35561.9,
+     "trabajo": 2529.265,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1523.6528,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1523.6528,
+      "validez": 1.0
+     }
+    }
+   },
+   "C0.25": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6715.6,
+     "contexto": 2429.4375,
+     "contrastadas": 0.5949,
+     "contraste": 41.2292,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.8634,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37360.9,
+     "trabajo": 2553.456,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.75,
+       "conocida": 0.9444,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1374.3843,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8333,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5,
+       "suficiente": 1.0
+      },
+      "trabajo": 2836.6644,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0787,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1806,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.5602,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.625,
+       "conocida": 0.7083,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2553.456,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8592.4,
+      "contexto": 2464.1042,
+      "contrastadas": 0.4306,
+      "contraste": 21.6042,
+      "ejecutadas": 0.3056,
+      "enlaces": 10.2917,
+      "exp": 6.5417,
+      "falsas": 0.0,
+      "generadas": 0.4306,
+      "principal": 0.2778,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.8333,
+      "tipos": {
+       "cambio_con": 0.375,
+       "conocida": 0.4583,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 50006.9,
+      "trabajo": 2563.0417,
+      "validez": 1.0,
+      "vetados": 0.3056,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5207.2,
+      "contexto": 2381.1597,
+      "contrastadas": 0.8333,
+      "contraste": 70.0625,
+      "ejecutadas": 0.5,
+      "enlaces": 13.2431,
+      "exp": 5.8333,
+      "falsas": 0.0,
+      "generadas": 0.8333,
+      "principal": 0.6667,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.0,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26604.5,
+      "trabajo": 2539.2986,
+      "validez": 1.0,
+      "vetados": 0.6458,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7216.1,
+      "contexto": 2443.0486,
+      "contrastadas": 0.5208,
+      "contraste": 32.0208,
+      "ejecutadas": 0.3611,
+      "enlaces": 12.0556,
+      "exp": 6.2222,
+      "falsas": 0.0,
+      "generadas": 0.5208,
+      "principal": 0.3889,
+      "profundidad": 1.9653,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.1667,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 41554.0,
+      "trabajo": 2558.0278,
+      "validez": 1.0,
+      "vetados": 0.3611,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6610.9,
+     "contexto": 2393.0741,
+     "contrastadas": 0.5949,
+     "contraste": 37.7269,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6736,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33359.2,
+     "trabajo": 2512.7338,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6663.2,
+     "contexto": 2411.2558,
+     "contrastadas": 0.5949,
+     "contraste": 39.478,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7685,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35360.1,
+     "trabajo": 2533.0949,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1520.7917,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1520.7917,
+      "validez": 1.0
+     }
+    }
+   },
+   "C0.5": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6705.1,
+     "contexto": 2426.8403,
+     "contrastadas": 0.5903,
+     "contraste": 40.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.831,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37350.4,
+     "trabajo": 2549.3681,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1366.2083,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8333,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5,
+       "suficiente": 1.0
+      },
+      "trabajo": 2834.5231,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.5255,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2549.3681,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8234.8,
+      "contexto": 2466.8819,
+      "contrastadas": 0.4583,
+      "contraste": 24.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 10.3958,
+      "exp": 6.4861,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47848.7,
+      "trabajo": 2568.1528,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5266.8,
+      "contexto": 2377.9097,
+      "contrastadas": 0.8125,
+      "contraste": 67.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 13.1528,
+      "exp": 5.8403,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26965.5,
+      "trabajo": 2532.5278,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7327.6,
+      "contexto": 2435.7292,
+      "contrastadas": 0.5,
+      "contraste": 29.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 11.9444,
+      "exp": 6.2292,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9444,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42338.9,
+      "trabajo": 2547.4236,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6601.8,
+     "contexto": 2390.9352,
+     "contrastadas": 0.5903,
+     "contraste": 36.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6481,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33350.1,
+     "trabajo": 2509.2083,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6653.4,
+     "contexto": 2408.8877,
+     "contrastadas": 0.5903,
+     "contraste": 38.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7396,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35350.3,
+     "trabajo": 2529.2882,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.5833,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.5833,
+      "validez": 1.0
+     }
+    }
+   },
+   "C0.75": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6704.9,
+     "contexto": 2426.8218,
+     "contrastadas": 0.5903,
+     "contraste": 40.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.8287,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37350.3,
+     "trabajo": 2549.3125,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1366.0972,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8333,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5,
+       "suficiente": 1.0
+      },
+      "trabajo": 2834.4676,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.3727,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2549.3125,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8234.7,
+      "contexto": 2466.8819,
+      "contrastadas": 0.4583,
+      "contraste": 24.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 10.3958,
+      "exp": 6.4861,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47848.6,
+      "trabajo": 2568.1111,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5266.8,
+      "contexto": 2377.9097,
+      "contrastadas": 0.8125,
+      "contraste": 67.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 13.1528,
+      "exp": 5.8403,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26965.5,
+      "trabajo": 2532.5278,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7327.3,
+      "contexto": 2435.6736,
+      "contrastadas": 0.5,
+      "contraste": 29.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 11.9375,
+      "exp": 6.2222,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9444,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42338.5,
+      "trabajo": 2547.2986,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6601.7,
+     "contexto": 2390.9167,
+     "contrastadas": 0.5903,
+     "contraste": 36.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6458,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33350.0,
+     "trabajo": 2509.1528,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6653.3,
+     "contexto": 2408.8692,
+     "contrastadas": 0.5903,
+     "contraste": 38.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7373,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35350.1,
+     "trabajo": 2529.2326,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     }
+    }
+   },
+   "Cs": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7764.1,
+     "contexto": 2884.4884,
+     "contrastadas": 0.5903,
+     "contraste": 43.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 13.6644,
+     "exp": 6.5185,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 2.1829,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 38409.5,
+     "trabajo": 3019.3727,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 0.0
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1599.6806,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 4439.0648,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8333,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5,
+       "suficiente": 1.0
+      },
+      "trabajo": 3304.5278,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2803.5301,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3019.3727,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 9612.7,
+      "contexto": 2956.9444,
+      "contrastadas": 0.4583,
+      "contraste": 27.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 12.2292,
+      "exp": 6.8194,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 2.0,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 49226.6,
+      "trabajo": 3070.7153,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 0.0
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 6044.8,
+      "contexto": 2813.6597,
+      "contrastadas": 0.8125,
+      "contraste": 70.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 14.9861,
+      "exp": 6.1736,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 2.2708,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 27743.5,
+      "trabajo": 2980.4444,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 0.0
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8490.2,
+      "contexto": 2882.8611,
+      "contrastadas": 0.5,
+      "contraste": 32.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 13.7778,
+      "exp": 6.5625,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 2.2778,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 43501.5,
+      "trabajo": 3006.9583,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 0.0
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7660.8,
+     "contexto": 2848.5833,
+     "contrastadas": 0.5903,
+     "contraste": 39.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 13.4815,
+     "exp": 6.5185,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 2.1829,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 34409.1,
+     "trabajo": 2979.213,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 0.0
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 7712.5,
+     "contexto": 2866.5359,
+     "contrastadas": 0.5903,
+     "contraste": 41.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 13.5729,
+     "exp": 6.5185,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 2.1829,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 36409.3,
+     "trabajo": 2999.2928,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 0.0
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1764.8889,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1764.8889,
+      "validez": 1.0
+     }
+    }
+   },
+   "D0": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6743.1,
+     "contexto": 2425.125,
+     "contrastadas": 0.5903,
+     "contraste": 40.662,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.8403,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37572.0,
+     "trabajo": 2548.5532,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.75,
+       "conocida": 0.9444,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1379.7917,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3148,
+      "tipos": {
+       "cambio_con": 0.4722,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3717.3148,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.838,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5139,
+       "suficiente": 1.0
+      },
+      "trabajo": 2840.0926,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0787,
+      "tipos": {
+       "cambio_con": 0.0694,
+       "conocida": 0.1667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2336.0139,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4398,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7083,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2548.5532,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8592.4,
+      "contexto": 2464.1042,
+      "contrastadas": 0.4306,
+      "contraste": 21.6042,
+      "ejecutadas": 0.3056,
+      "enlaces": 10.2917,
+      "exp": 6.5417,
+      "falsas": 0.0,
+      "generadas": 0.4306,
+      "principal": 0.2778,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.8333,
+      "tipos": {
+       "cambio_con": 0.375,
+       "conocida": 0.4583,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 50006.9,
+      "trabajo": 2563.0417,
+      "validez": 1.0,
+      "vetados": 0.3056,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5181.5,
+      "contexto": 2368.5417,
+      "contrastadas": 0.8333,
+      "contraste": 70.0625,
+      "ejecutadas": 0.5,
+      "enlaces": 13.1736,
+      "exp": 5.8194,
+      "falsas": 0.0,
+      "generadas": 0.8333,
+      "principal": 0.6667,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.0,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26578.8,
+      "trabajo": 2526.4722,
+      "validez": 1.0,
+      "vetados": 0.6389,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7352.2,
+      "contexto": 2442.7292,
+      "contrastadas": 0.5069,
+      "contraste": 30.3194,
+      "ejecutadas": 0.3542,
+      "enlaces": 12.0556,
+      "exp": 6.25,
+      "falsas": 0.0,
+      "generadas": 0.5069,
+      "principal": 0.375,
+      "profundidad": 1.9722,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42363.5,
+      "trabajo": 2556.1458,
+      "validez": 1.0,
+      "vetados": 0.3333,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6642.8,
+     "contexto": 2390.6574,
+     "contrastadas": 0.5903,
+     "contraste": 37.2176,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.6481,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33551.3,
+     "trabajo": 2509.7685,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6692.9,
+     "contexto": 2407.8912,
+     "contrastadas": 0.5903,
+     "contraste": 38.9398,
+     "ejecutadas": 0.3866,
+     "enlaces": 11.7442,
+     "exp": 6.2037,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4398,
+     "profundidad": 1.8588,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3194,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35561.6,
+     "trabajo": 2529.1609,
+     "validez": 1.0,
+     "vetados": 0.4259,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1522.8056,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1522.8056,
+      "validez": 1.0
+     }
+    }
+   },
+   "D0.25": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6715.6,
+     "contexto": 2429.4375,
+     "contrastadas": 0.5949,
+     "contraste": 41.2292,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.8634,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37360.9,
+     "trabajo": 2553.456,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.75,
+       "conocida": 0.9444,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1374.3843,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.838,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5139,
+       "suficiente": 1.0
+      },
+      "trabajo": 2837.2083,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0787,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1806,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.5602,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.625,
+       "conocida": 0.7083,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2553.456,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8592.4,
+      "contexto": 2464.1042,
+      "contrastadas": 0.4306,
+      "contraste": 21.6042,
+      "ejecutadas": 0.3056,
+      "enlaces": 10.2917,
+      "exp": 6.5417,
+      "falsas": 0.0,
+      "generadas": 0.4306,
+      "principal": 0.2778,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.8333,
+      "tipos": {
+       "cambio_con": 0.375,
+       "conocida": 0.4583,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 50006.9,
+      "trabajo": 2563.0417,
+      "validez": 1.0,
+      "vetados": 0.3056,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5207.2,
+      "contexto": 2381.1597,
+      "contrastadas": 0.8333,
+      "contraste": 70.0625,
+      "ejecutadas": 0.5,
+      "enlaces": 13.2431,
+      "exp": 5.8333,
+      "falsas": 0.0,
+      "generadas": 0.8333,
+      "principal": 0.6667,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.0,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26604.5,
+      "trabajo": 2539.2986,
+      "validez": 1.0,
+      "vetados": 0.6458,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7216.1,
+      "contexto": 2443.0486,
+      "contrastadas": 0.5208,
+      "contraste": 32.0208,
+      "ejecutadas": 0.3611,
+      "enlaces": 12.0556,
+      "exp": 6.2222,
+      "falsas": 0.0,
+      "generadas": 0.5208,
+      "principal": 0.3889,
+      "profundidad": 1.9653,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.1667,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 41554.0,
+      "trabajo": 2558.0278,
+      "validez": 1.0,
+      "vetados": 0.3611,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6610.9,
+     "contexto": 2393.0741,
+     "contrastadas": 0.5949,
+     "contraste": 37.7269,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6736,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33359.2,
+     "trabajo": 2512.7338,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6663.2,
+     "contexto": 2411.2558,
+     "contrastadas": 0.5949,
+     "contraste": 39.478,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7685,
+     "exp": 6.1991,
+     "falsas": 0.0,
+     "generadas": 0.5949,
+     "principal": 0.4444,
+     "profundidad": 1.8565,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.625,
+      "conocida": 0.7083,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35360.1,
+     "trabajo": 2533.0949,
+     "validez": 1.0,
+     "vetados": 0.4375,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1520.7917,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4722,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1520.7917,
+      "validez": 1.0
+     }
+    }
+   },
+   "D0.5": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6705.1,
+     "contexto": 2426.8403,
+     "contrastadas": 0.5903,
+     "contraste": 40.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.831,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37350.4,
+     "trabajo": 2549.3681,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1366.2083,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.838,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5139,
+       "suficiente": 1.0
+      },
+      "trabajo": 2835.0718,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.5255,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2549.3681,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8234.8,
+      "contexto": 2466.8819,
+      "contrastadas": 0.4583,
+      "contraste": 24.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 10.3958,
+      "exp": 6.4861,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47848.7,
+      "trabajo": 2568.1528,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5266.8,
+      "contexto": 2377.9097,
+      "contrastadas": 0.8125,
+      "contraste": 67.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 13.1528,
+      "exp": 5.8403,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26965.5,
+      "trabajo": 2532.5278,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7327.6,
+      "contexto": 2435.7292,
+      "contrastadas": 0.5,
+      "contraste": 29.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 11.9444,
+      "exp": 6.2292,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9444,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42338.9,
+      "trabajo": 2547.4236,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6601.8,
+     "contexto": 2390.9352,
+     "contrastadas": 0.5903,
+     "contraste": 36.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6481,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33350.1,
+     "trabajo": 2509.2083,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6653.4,
+     "contexto": 2408.8877,
+     "contrastadas": 0.5903,
+     "contraste": 38.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7396,
+     "exp": 6.1852,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35350.3,
+     "trabajo": 2529.2882,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.5833,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.5833,
+      "validez": 1.0
+     }
+    }
+   },
+   "D0.75": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6704.9,
+     "contexto": 2426.8218,
+     "contrastadas": 0.5903,
+     "contraste": 40.2176,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.8287,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37350.3,
+     "trabajo": 2549.3125,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1366.0972,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3732.5278,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.838,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.5139,
+       "suficiente": 1.0
+      },
+      "trabajo": 2835.0208,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2333.3727,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2549.3125,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8234.7,
+      "contexto": 2466.8819,
+      "contrastadas": 0.4583,
+      "contraste": 24.0,
+      "ejecutadas": 0.3194,
+      "enlaces": 10.3958,
+      "exp": 6.4861,
+      "falsas": 0.0,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47848.6,
+      "trabajo": 2568.1111,
+      "validez": 1.0,
+      "vetados": 0.3264,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 5266.8,
+      "contexto": 2377.9097,
+      "contrastadas": 0.8125,
+      "contraste": 67.2083,
+      "ejecutadas": 0.4931,
+      "enlaces": 13.1528,
+      "exp": 5.8403,
+      "falsas": 0.0,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.9375,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26965.5,
+      "trabajo": 2532.5278,
+      "validez": 1.0,
+      "vetados": 0.625,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7327.3,
+      "contexto": 2435.6736,
+      "contrastadas": 0.5,
+      "contraste": 29.4444,
+      "ejecutadas": 0.3542,
+      "enlaces": 11.9375,
+      "exp": 6.2222,
+      "falsas": 0.0,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9444,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42338.5,
+      "trabajo": 2547.2986,
+      "validez": 1.0,
+      "vetados": 0.3889,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6601.7,
+     "contexto": 2390.9167,
+     "contrastadas": 0.5903,
+     "contraste": 36.7986,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.6458,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33350.0,
+     "trabajo": 2509.1528,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6653.3,
+     "contexto": 2408.8692,
+     "contrastadas": 0.5903,
+     "contraste": 38.5081,
+     "ejecutadas": 0.3889,
+     "enlaces": 11.7373,
+     "exp": 6.1829,
+     "falsas": 0.0,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.8495,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35350.1,
+     "trabajo": 2529.2326,
+     "validez": 1.0,
+     "vetados": 0.4468,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1499.3333,
+      "validez": 1.0
+     }
+    }
+   },
+   "E": {
+    "con_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6785.2,
+     "contexto": 2424.594,
+     "contrastadas": 0.6036,
+     "contraste": 43.1076,
+     "ejecutadas": 0.3834,
+     "enlaces": 11.5321,
+     "exp": 5.98,
+     "falsas": 0.0,
+     "generadas": 0.6036,
+     "principal": 0.4334,
+     "profundidad": 1.8961,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.2917,
+     "tipos": {
+      "cambio_con": 0.6302,
+      "conocida": 0.6198,
+      "sintesis": 0.0503,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37870.0,
+     "trabajo": 2543.2407,
+     "validez": 1.0,
+     "vetados": 0.4569,
+     "vigilia": 58.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.0,
+      "principal": 0.5289,
+      "tipos": {
+       "cambio_con": 0.7396,
+       "conocida": 0.7535,
+       "sintesis": 0.0938,
+       "suficiente": 1.0
+      },
+      "trabajo": 1395.4277,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.338,
+      "tipos": {
+       "cambio_con": 0.5208,
+       "conocida": 0.4861,
+       "sintesis": 0.0069,
+       "suficiente": 1.0
+      },
+      "trabajo": 3691.0538,
+      "validez": 1.0
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.0,
+      "principal": 0.8316,
+      "tipos": {
+       "cambio_con": 0.9288,
+       "conocida": 0.9358,
+       "sintesis": 0.6302,
+       "suficiente": 1.0
+      },
+      "trabajo": 2881.5341,
+      "validez": 1.0
+     },
+     "4": {
+      "falsas": 0.0,
+      "principal": 0.206,
+      "tipos": {
+       "cambio_con": 0.2951,
+       "conocida": 0.3177,
+       "sintesis": 0.0052,
+       "suficiente": 1.0
+      },
+      "trabajo": 2379.0819,
+      "validez": 1.0
+     },
+     "8": {
+      "falsas": 0.0,
+      "principal": 0.4334,
+      "tipos": {
+       "cambio_con": 0.6302,
+       "conocida": 0.6198,
+       "sintesis": 0.0503,
+       "suficiente": 1.0
+      },
+      "trabajo": 2543.2407,
+      "validez": 1.0
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 1.0,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7289.3,
+      "contexto": 2577.8689,
+      "contrastadas": 0.5868,
+      "contraste": 36.8707,
+      "ejecutadas": 0.3776,
+      "enlaces": 11.5252,
+      "exp": 6.0495,
+      "falsas": 0.0,
+      "generadas": 0.5868,
+      "principal": 0.4219,
+      "profundidad": 1.8958,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.3333,
+      "tipos": {
+       "cambio_con": 0.6042,
+       "conocida": 0.6042,
+       "sintesis": 0.0573,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 40801.7,
+      "trabajo": 2690.0486,
+      "validez": 1.0,
+      "vetados": 0.4453,
+      "vigilia": 62.4167
+     },
+     "afin": {
+      "abstenciones": 1.0,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 6260.2,
+      "contexto": 2290.0165,
+      "contrastadas": 0.6224,
+      "contraste": 48.7535,
+      "ejecutadas": 0.3958,
+      "enlaces": 11.4939,
+      "exp": 5.9036,
+      "falsas": 0.0,
+      "generadas": 0.6224,
+      "principal": 0.4583,
+      "profundidad": 1.901,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.2917,
+      "tipos": {
+       "cambio_con": 0.6562,
+       "conocida": 0.6615,
+       "sintesis": 0.0573,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 33288.4,
+      "trabajo": 2413.6936,
+      "validez": 1.0,
+      "vetados": 0.4505,
+      "vigilia": 64.2917
+     },
+     "neutro": {
+      "abstenciones": 1.0,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 6831.7,
+      "contexto": 2405.8967,
+      "contrastadas": 0.6016,
+      "contraste": 43.6988,
+      "ejecutadas": 0.3767,
+      "enlaces": 11.5773,
+      "exp": 5.987,
+      "falsas": 0.0,
+      "generadas": 0.6016,
+      "principal": 0.4201,
+      "profundidad": 1.8915,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 3.25,
+      "tipos": {
+       "cambio_con": 0.6302,
+       "conocida": 0.5938,
+       "sintesis": 0.0365,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 39745.5,
+      "trabajo": 2525.98,
+      "validez": 1.0,
+      "vetados": 0.4748,
+      "vigilia": 47.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 1.0,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6702.5,
+     "contexto": 2388.9161,
+     "contrastadas": 0.5946,
+     "contraste": 37.4048,
+     "ejecutadas": 0.3817,
+     "enlaces": 11.2627,
+     "exp": 5.9227,
+     "falsas": 0.0,
+     "generadas": 0.5946,
+     "principal": 0.43,
+     "profundidad": 1.8562,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.0,
+     "tipos": {
+      "cambio_con": 0.6389,
+      "conocida": 0.651,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33957.8,
+     "trabajo": 2499.8704,
+     "validez": 1.0,
+     "vetados": 0.4363,
+     "vigilia": 58.1597
+    },
+    "todo": {
+     "abstenciones": 1.0,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6743.9,
+     "contexto": 2406.7551,
+     "contrastadas": 0.5991,
+     "contraste": 40.2562,
+     "ejecutadas": 0.3825,
+     "enlaces": 11.3974,
+     "exp": 5.9514,
+     "falsas": 0.0,
+     "generadas": 0.5991,
+     "principal": 0.4317,
+     "profundidad": 1.8762,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 3.3056,
+     "tipos": {
+      "cambio_con": 0.6345,
+      "conocida": 0.6354,
+      "sintesis": 0.0252,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35918.3,
+     "trabajo": 2521.5556,
+     "validez": 1.0,
+     "vetados": 0.4466,
+     "vigilia": 58.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.0,
+      "principal": 0.4861,
+      "tipos": {
+       "cambio_con": 0.7188,
+       "conocida": 0.6667,
+       "sintesis": 0.0729,
+       "suficiente": 1.0
+      },
+      "trabajo": 1534.6632,
+      "validez": 1.0
+     },
+     "compatible": {
+      "falsas": 0.0,
+      "principal": 0.4861,
+      "tipos": {
+       "cambio_con": 0.7188,
+       "conocida": 0.6667,
+       "sintesis": 0.0729,
+       "suficiente": 1.0
+      },
+      "trabajo": 1534.6632,
+      "validez": 1.0
+     }
+    }
+   },
+   "F": {
+    "con_fuente": {
+     "abstenciones": 0.7014,
+     "adquisicion": 11917.6389,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6494.7,
+     "contexto": 2391.3657,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.5903,
+     "enlaces": 11.3148,
+     "exp": 5.8218,
+     "falsas": 0.2014,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.7847,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 37140.1,
+     "trabajo": 2470.5741,
+     "validez": 0.6588,
+     "vetados": 0.3542,
+     "vigilia": 55.1597
+    },
+    "densidad": {
+     "2": {
+      "falsas": 0.2407,
+      "principal": 0.5648,
+      "tipos": {
+       "cambio_con": 0.7222,
+       "conocida": 0.9722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1297.4491,
+      "validez": 0.651
+     },
+     "8": {
+      "falsas": 0.162,
+      "principal": 0.3241,
+      "tipos": {
+       "cambio_con": 0.5,
+       "conocida": 0.4722,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 3643.6991,
+      "validez": 0.6698
+     }
+    },
+    "limite": {
+     "16": {
+      "falsas": 0.3333,
+      "principal": 0.6667,
+      "tipos": {
+       "cambio_con": 1.0,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2606.3519,
+      "validez": 0.6
+     },
+     "4": {
+      "falsas": 0.0185,
+      "principal": 0.0833,
+      "tipos": {
+       "cambio_con": 0.0556,
+       "conocida": 0.1944,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2329.4444,
+      "validez": 0.9184
+     },
+     "8": {
+      "falsas": 0.2014,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.6111,
+       "conocida": 0.7222,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 2470.5741,
+      "validez": 0.6588
+     }
+    },
+    "relacion": {
+     "adverso": {
+      "abstenciones": 0.7917,
+      "adquisicion": 12654.4375,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 8146.1,
+      "contexto": 2466.0486,
+      "contrastadas": 0.0,
+      "contraste": 0.0,
+      "ejecutadas": 0.4583,
+      "enlaces": 10.3056,
+      "exp": 6.3819,
+      "falsas": 0.1389,
+      "generadas": 0.4583,
+      "principal": 0.3056,
+      "profundidad": 1.6667,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 1.9167,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.5,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 47760.0,
+      "trabajo": 2542.8056,
+      "validez": 0.697,
+      "vetados": 0.2847,
+      "vigilia": 59.4167
+     },
+     "afin": {
+      "abstenciones": 0.5208,
+      "adquisicion": 10698.6597,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 4906.0,
+      "contexto": 2277.5833,
+      "contrastadas": 0.0,
+      "contraste": 0.0,
+      "ejecutadas": 0.8125,
+      "enlaces": 11.875,
+      "exp": 5.0903,
+      "falsas": 0.3194,
+      "generadas": 0.8125,
+      "principal": 0.6528,
+      "profundidad": 1.7569,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.9583,
+      "tipos": {
+       "cambio_con": 0.9583,
+       "conocida": 1.0,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 26604.7,
+      "trabajo": 2357.6319,
+      "validez": 0.6068,
+      "vetados": 0.4583,
+      "vigilia": 61.2917
+     },
+     "neutro": {
+      "abstenciones": 0.7917,
+      "adquisicion": 12399.8194,
+      "agotado": 0.0,
+      "consulta_por_resuelto": 7217.1,
+      "contexto": 2430.4653,
+      "contrastadas": 0.0,
+      "contraste": 0.0,
+      "ejecutadas": 0.5,
+      "enlaces": 11.7639,
+      "exp": 5.9931,
+      "falsas": 0.1458,
+      "generadas": 0.5,
+      "principal": 0.375,
+      "profundidad": 1.9306,
+      "rutas_con_veto": 0.0,
+      "rutas_validas_distintas": 2.125,
+      "tipos": {
+       "cambio_con": 0.4583,
+       "conocida": 0.6667,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "total_por_resuelto": 42228.4,
+      "trabajo": 2511.2847,
+      "validez": 0.7083,
+      "vetados": 0.3194,
+      "vigilia": 44.7708
+     }
+    },
+    "sin_fuente": {
+     "abstenciones": 0.5972,
+     "adquisicion": 10402.1204,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6433.2,
+     "contexto": 2367.9375,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.5903,
+     "enlaces": 11.1968,
+     "exp": 5.8218,
+     "falsas": 0.2014,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.7847,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 33181.5,
+     "trabajo": 2446.625,
+     "validez": 0.6588,
+     "vetados": 0.3542,
+     "vigilia": 55.1597
+    },
+    "todo": {
+     "abstenciones": 0.6389,
+     "adquisicion": 11159.8796,
+     "agotado": 0.0,
+     "consulta_por_resuelto": 6464.0,
+     "contexto": 2379.6516,
+     "contrastadas": 0.0,
+     "contraste": 0.0,
+     "ejecutadas": 0.5903,
+     "enlaces": 11.2558,
+     "exp": 5.8218,
+     "falsas": 0.2014,
+     "generadas": 0.5903,
+     "principal": 0.4444,
+     "profundidad": 1.7847,
+     "rutas_con_veto": 0.0,
+     "rutas_validas_distintas": 2.3333,
+     "tipos": {
+      "cambio_con": 0.6111,
+      "conocida": 0.7222,
+      "sintesis": 0.0,
+      "suficiente": 1.0
+     },
+     "total_por_resuelto": 35160.8,
+     "trabajo": 2458.5995,
+     "validez": 0.6588,
+     "vetados": 0.3542,
+     "vigilia": 55.1597
+    },
+    "transferencia": {
+     "ausente": {
+      "falsas": 0.1389,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1461.4167,
+      "validez": 0.7368
+     },
+     "compatible": {
+      "falsas": 0.1389,
+      "principal": 0.4444,
+      "tipos": {
+       "cambio_con": 0.4167,
+       "conocida": 0.9167,
+       "sintesis": 0.0,
+       "suficiente": 1.0
+      },
+      "trabajo": 1461.4167,
+      "validez": 0.7368
+     }
+    }
+   }
+  }
+ },
+ "replicas": 12,
+ "semillas": [
+  104
+ ]
+}
